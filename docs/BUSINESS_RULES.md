@@ -152,3 +152,9 @@ Compare scenarios only on the same line coverage, cost basis, FX assumptions, di
 ## 11. Change and approval
 
 Corrections, revised supplier submissions, qualification changes, and FX changes must be recorded with before/after values, reason, actor, and timestamp. Dependent calculations are recalculated or marked stale. An award's approval is a buyer action; it does not authorize automatic supplier notification or purchase-order creation.
+
+## 12. Synthetic test dataset boundaries
+
+The generated annual scenario is fictional. Its independently authored quote/questionnaire ground truth and award-scenario expectations live under `backend/tests/fixtures/ground_truth/`. These files may be read by tests only; they are never seed input for quote, questionnaire-response, normalized-quote, qualification-decision, or award tables. Source documents live under `backend/fixtures/source_documents/` and are the only supplier-response evidence intended for future ingestion tests.
+
+The test scenario deliberately includes an inexpensive supplier that fails the mandatory quality-process test, an incomplete 27-line offer with a conditional discount, a complete USD offer, a capacity-limited image quote with ambiguous fields, and a per-kg email with no SKU weights. Any scenario result in test files is an oracle for test assertions only, not a buyer-approved or live recommendation.

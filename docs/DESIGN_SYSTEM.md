@@ -1,6 +1,6 @@
 # SourceIQ Design System
 
-**Status:** Proposed UI guidance; a basic desktop-first application shell exists, while the sourcing workflow screens remain future work.  
+**Status:** The desktop-first shell and split-screen conversational RFx draft are implemented. Supplier intake, evidence review, comparison, analyst, and award screens remain future work.
 **Audience:** Category Buyer first; VP of Procurement reviewing the same decision evidence.
 
 ## 1. Design principles

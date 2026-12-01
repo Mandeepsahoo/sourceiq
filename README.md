@@ -1,14 +1,18 @@
 # SourceIQ
 
-SourceIQ is an AI-native strategic sourcing platform concept for corrugated packaging procurement. This repository is being built incrementally; it currently contains the product documentation and the application foundation.
+SourceIQ is an AI-native strategic sourcing platform prototype for corrugated packaging procurement. This repository is being built incrementally; it contains the product documentation, application foundation, conversational RFx creation workflow, database schema, and synthetic annual RFx reference dataset.
 
 ## Current implementation
 
 - React + TypeScript frontend using Vite, Tailwind CSS, and shadcn/ui-configured components.
 - FastAPI backend with SQLModel, SQLite, and Pydantic settings.
-- A desktop-first sourcing-event shell and an empty RFx creation flow.
+- A desktop-first sourcing-event shell and split-screen conversational RFx co-pilot with editable scope, line item, questionnaire, and terms tabs.
 - A health endpoint and event create/list endpoints so the UI can demonstrate a real frontend-to-backend connection.
-- No suppliers, quotations, AI extraction, or generated analyst answers are included at this stage.
+- OpenAI Responses API integration using structured output and schema-validated draft-update function calls; conversations and draft state persist in SQLite.
+- Buyer spreadsheet import (.xlsx), source/assumption provenance, missing-field publication blocking, explicit buyer confirmation, and versioned published snapshots.
+- Buyer-side database records for one synthetic annual corrugated RFx, 30 line requirements, five fictional supplier profiles, 15 questionnaire definitions, and historical spend records.
+- Five actual synthetic supplier response source files plus questionnaire and supporting documents.
+- No extracted supplier quotations, seeded award results, AI extraction, or generated analyst answers are stored in the application database.
 
 Read [the product requirements](./docs/PRD.md), [architecture](./docs/ARCHITECTURE.md), [business rules](./docs/BUSINESS_RULES.md), and [phased build plan](./docs/BUILD_PLAN.md) before extending the application.
 
@@ -16,8 +20,9 @@ Read [the product requirements](./docs/PRD.md), [architecture](./docs/ARCHITECTU
 
 - Windows 10/11 with PowerShell.
 - Node.js 20.19+ or 22.12+ and npm.
-- Python 3.11+ (64-bit) and the Python launcher (`py`) recommended.
-- No OpenAI key is needed for this foundation phase.
+- Python 3.11+ (64-bit).
+- An OpenAI API key and a model available to the account are needed for live co-pilot conversations and spreadsheet interpretation.
+- API credentials are server-side only; do not put them in frontend variables.
 
 ## Install dependencies (PowerShell)
 
@@ -36,6 +41,30 @@ python -m venv .venv
 ```
 
 Use Python 3.11 or newer. The database is created automatically at `backend\data\sourceiq.db` when the API starts.
+
+## Generate the synthetic dataset
+
+From a PowerShell terminal:
+
+```powershell
+Set-Location F:\sourceiq\backend
+$env:DATABASE_URL = "sqlite:///./data/sourceiq.db"
+..\.venv\Scripts\python.exe -m scripts.generate_demo_data
+```
+
+The command writes source documents under `backend\fixtures\source_documents`, independent test-only ground truth under `backend\tests\fixtures\ground_truth`, and idempotently seeds only buyer requirements, supplier master profiles, questionnaire definitions, and historical spend into SQLite. The expected extraction values and test-only award scenario oracle are not inserted into the database and must never be read by runtime AI extraction.
+
+## Reset the demo database
+
+The reset script recreates the configured database in its pre-response state. It requires an explicit confirmation flag and does not delete source documents:
+
+```powershell
+Set-Location F:\sourceiq\backend
+$env:DATABASE_URL = "sqlite:///./data/sourceiq.db"
+..\.venv\Scripts\python.exe -m scripts.reset_demo --confirm
+```
+
+This removes all database records, including any responses, corrections, or analysis runs, and reseeds the synthetic buyer-side reference data. Do not use it against a database containing data you need.
 
 ## Start the application (two PowerShell terminals)
 
@@ -68,9 +97,9 @@ It opens backend and frontend development servers in separate terminal windows. 
 
 1. Start both servers using the instructions above.
 2. The sidebar/header connection indicator should change to **API connected**.
-3. Open **Sourcing events**. The page loads its event list from `GET /api/events`; initially the list is empty.
-4. Choose **Create RFx**, enter a title, and create the draft. The UI sends it to `POST /api/events`.
-5. Return to Sourcing events and confirm the draft appears. Refresh the browser; it should remain because it is stored in SQLite.
+3. Open **Sourcing events**. The page loads the seeded annual RFx from `GET /api/events`.
+4. Choose **Create RFx** and describe a buyer requirement to the co-pilot. Its conversation and RFx changes are saved in SQLite.
+5. Confirm the new line item appears in the right-hand draft; refresh the page to verify the conversation and draft are restored.
 6. Open `http://127.0.0.1:8000/api/health` or `http://127.0.0.1:8000/docs` to inspect the backend directly.
 
 To confirm the frontend proxy path, open browser developer tools → Network and inspect the `/api/events` and `/api/health` requests. They are same-origin requests to Vite and are forwarded to FastAPI.
@@ -79,7 +108,7 @@ To confirm the frontend proxy path, open browser developer tools → Network and
 
 Backend settings are read from environment variables, with optional values from the repository-root `.env` file:
 
-The checked-in `.env.example` contains non-secret defaults. To create a local settings file only when one does not already exist:
+The checked-in `.env.example` contains placeholders and non-secret defaults. Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the repository-root `.env` file before using AI. Never commit `.env` or put the key in frontend variables. To create the local file only when one does not already exist:
 
 ```powershell
 Set-Location F:\sourceiq
@@ -91,8 +120,42 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 | `APP_NAME` | `SourceIQ API` | FastAPI application title |
 | `DATABASE_URL` | `sqlite:///./data/sourceiq.db` | SQLite URL; relative file paths resolve from the backend working directory |
 | `CORS_ORIGINS` | `["http://localhost:5173"]` | JSON array of allowed browser origins |
+| `OPENAI_API_KEY` | — | Secret API key for server-side OpenAI Responses API calls |
+| `OPENAI_MODEL` | — | Model identifier accessible to the configured account |
+| `RFX_BUSINESS_TIMEZONE` | `Asia/Kolkata` | Timezone used to interpret local RFx timestamps and display deadlines |
+| `RFX_DATE_ONLY_DEADLINE_HOUR` | `17` | Proposed local hour for date-only deadlines; remains an unconfirmed assumption |
 
-No secrets or AI credentials are required for the foundation. The existing `.env` file is ignored; do not commit it or put credentials in frontend variables.
+Delivery dates are calendar dates. Response deadlines are stored as UTC instants and shown in the configured business timezone. If a buyer supplies only a deadline date, SourceIQ proposes 17:00 local time, marks that time as unconfirmed, and blocks publication until the buyer confirms it. Timestamps without an offset are interpreted in the configured business timezone; timestamps with offsets preserve their specified instant.
+
+The existing `.env` file is ignored by Git.
+
+## Test OpenAI API connectivity
+
+The script sends one short real Responses API request using the model and key in `.env`. It reports the model and response but never prints the key:
+
+```powershell
+Set-Location F:\sourceiq\backend
+..\.venv\Scripts\python.exe -m scripts.test_openai_connection
+```
+
+## Create an RFx with the co-pilot
+
+1. Run the frontend and backend, then open `http://127.0.0.1:5173/events/new`.
+2. Describe the sourcing need in natural language. The co-pilot uses the configured model; it is not a scripted demo.
+3. Check that requirements appear in the right-hand draft. The conversation, updates, and questionnaire are persisted.
+4. Import a buyer requirement `.xlsx` from the composer to have the model map spreadsheet rows into line items. Review all values and fill missing quantities/specifications.
+5. Review the proposed-assumption panel. AI suggestions remain unconfirmed until explicitly approved; direct edits are recorded as buyer-provided.
+6. Fill the fields listed in the readiness panel. Publishing is blocked while required fields or unapproved assumptions remain.
+7. Choose **Review & publish** and confirm the browser prompt to create an immutable versioned snapshot.
+
+### Manual acceptance scenarios
+
+- **Unseen natural-language requirement:** start a new draft and ask for an arbitrary line item with its quantity, unit, specifications, and delivery requirement. Verify it appears in the Line items tab and after a browser refresh. The line and chat should be present in SQLite through the API response for that conversation.
+- **Unknown quantity:** request a line without quantity. Confirm the quantity stays blank, a clarification is asked or the missing-field blocker appears, and publish remains disabled.
+- **Spreadsheet import:** upload an `.xlsx` with a missing quantity. Confirm other cells are mapped, the quantity remains unknown, and the draft asks for that information rather than filling it.
+- **Date-only deadline:** enter a date without a time. Confirm SourceIQ proposes 17:00 in the configured business timezone, stores the equivalent UTC instant, marks the time assumption as unconfirmed, and requires approval before publishing. Refresh and verify that the displayed business-local time is unchanged.
+- **Assumptions:** ask the co-pilot to propose a term. Confirm it appears as unapproved and publishing stays blocked until you approve or replace it.
+- **Versioned publish:** complete all required values, clear assumption blockers, publish and confirm. Verify the draft changes to a published version and its content remains visible after refresh.
 
 ## Run checks
 
@@ -105,6 +168,8 @@ npm run build
 Set-Location F:\sourceiq\backend
 ..\.venv\Scripts\python.exe -m pytest tests -q
 ```
+
+Current datetime regression run: 31 backend tests passed (one existing Starlette/httpx deprecation warning); the frontend TypeScript production build passed. A live configured-model run generated and persisted a detailed RFx deadline, changed the commercial duration from 12 to 18 months, and imported all 30 lines from the synthetic buyer-side requirement data.
 
 ## Documentation
 

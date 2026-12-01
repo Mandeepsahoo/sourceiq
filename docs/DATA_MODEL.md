@@ -1,6 +1,6 @@
 # SourceIQ Data Model
 
-**Status:** Partially implemented schema: the `SourcingEvent` table supports empty draft records; the remaining entities below are proposed and not implemented.  
+**Status:** The logical schema is implemented in SQLModel. Buyer-created conversations and RFx drafts persist in SQLite. The synthetic demo seed still populates only buyer requirements, vendors, questionnaire definitions, and historical spend; supplier-response and analysis tables remain empty in the pre-response database.
 **Database:** SQLite through SQLModel. See [ARCHITECTURE.md](./ARCHITECTURE.md) and [BUSINESS_RULES.md](./BUSINESS_RULES.md).
 
 ## 1. Design principles
@@ -19,6 +19,7 @@
 RFQ ──< RFQVersion ──< RFQLine
                     ├─< RFQQuestion
                     └─< Invitation >── Vendor
+RFQ ──< RFxConversation ──< RFxConversationMessage
 
 RFQVersion ──< Submission >── Vendor
                  ├─< Attachment
@@ -55,18 +56,33 @@ Immutable snapshot of requirements used to solicit and compare quotes.
 - `commercial_basis` and explicit terms
 - `published_at`, `created_by`
 - `supersedes_version_id` (optional)
+- field-level provenance identifying buyer-provided values, proposed assumptions, and buyer-approved assumptions
 
 Published content should not be edited in place. A material change creates a new version; submissions and analysis identify the version they answered.
+
+### Procurement dates and timestamps
+
+`delivery_date` is a calendar date and remains a `date`; it is not converted through UTC. `response_deadline` is an instant stored as UTC. An ISO timestamp with an offset keeps its instant, while a timestamp without an offset is interpreted in the configured RFx business timezone (default `Asia/Kolkata`). A date-only response deadline is provisionally set to 17:00 in that timezone, recorded as a separate unconfirmed assumption, and blocks publication until a buyer confirms it. The UI displays deadlines in the configured business timezone.
+
+Persisted timestamp columns use timezone-aware application types and UTC values. SQLite does not retain timezone metadata in its native datetime representation, so the SQLAlchemy type restores UTC awareness when loading rows; existing naive SQLite timestamps are interpreted as UTC. No database reset or data rewrite is required.
 
 ### RFQLine
 
 - `id`, `rfq_version_id`, stable `line_code`
 - canonical description and required specifications (for example dimensions, ply, material/strength)
-- requested quantity and canonical UOM
+- requested quantity and canonical UOM; quantity may be unknown in an editable draft but is required before publication
 - optional known conversion attributes, such as SKU-specific weight, only when supplied/approved
 - required delivery conditions and line-level evaluation constraints
 
 Do not populate unspecified weights or specifications with invented values.
+
+### RFxConversation and RFxConversationMessage
+
+Persist the conversational drafting session and its buyer/assistant messages against the sourcing event and working version. The working event, lines, questionnaire, terms, and field provenance are the source of truth for the live draft; the chat history is retained to support subsequent turns and traceability. The AI integration uses validated function calls for draft changes. Proposed values remain unconfirmed until a buyer approves them or directly edits the field.
+
+### Publication snapshot
+
+Publishing requires complete required fields, no unresolved proposed assumptions, and explicit buyer confirmation. The service copies event/version fields, line items, questionnaire definitions, and provenance into a new immutable published version. The working draft version is marked superseded; supplier responses will bind to the published version.
 
 ### RFQQuestion
 
@@ -146,6 +162,12 @@ Raw quote data remains unchanged if the FX assumption or conversion changes. Rec
 `AwardScenario` stores objective, constraints, eligibility policy, calculation version, completeness, totals, and approval state.
 
 `Allocation` links an award scenario to a requested RFQ line, vendor, accepted quote, quantity, calculated cost, and evidence reference. Unawarded lines must be represented explicitly in the scenario result.
+
+## 3.1 Seeded synthetic event
+
+The reproducible generator creates one draft annual corrugated-packaging RFQ with 30 distinct line specifications and quantities, five fictional supplier master records, 15 buyer-defined questionnaire questions, and 30 historical-spend lines. Historical annual extended spend is computed from each record's quantity and historical unit rate and reconciles to **INR 40,000,000.00**.
+
+The same seed intentionally creates no invitation, submission, attachment link, extraction run, extracted quote, questionnaire response, normalized quote, analysis run, award, or allocation. Actual response source files are stored separately as fixtures; they are not attached as if a supplier had responded.
 
 ## 4. Data types and constraints
 

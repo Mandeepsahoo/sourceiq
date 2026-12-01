@@ -1,6 +1,6 @@
 # SourceIQ AI Workflows
 
-**Status:** Proposed behavior; actual AI calls are a mandatory future implementation requirement.  
+**Status:** Conversational RFx drafting is implemented with real Responses API calls and structured validation. Document extraction, conversational sourcing analysis, and remaining AI workflows are still requirements, not implemented.
 **Related:** [ARCHITECTURE.md](./ARCHITECTURE.md), [BUSINESS_RULES.md](./BUSINESS_RULES.md), and [EDGE_CASES.md](./EDGE_CASES.md).
 
 ## 1. AI's job and limits

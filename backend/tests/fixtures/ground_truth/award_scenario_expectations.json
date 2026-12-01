@@ -1,0 +1,56 @@
+{
+  "test_only": true,
+  "not_for_runtime_or_award_api": true,
+  "basis": "Pre-tax material cost; full-year quantities; no unpriced freight or tax included.",
+  "qualification_assumptions": {
+    "SYN-01": "fail",
+    "SYN-02": "pass_after_buyer_review",
+    "SYN-03": "pass_after_buyer_review",
+    "SYN-04": "pass_after_buyer_review_of_attestation; certificate remains unverified",
+    "SYN-05": "pending"
+  },
+  "single_vendor": {
+    "vendor_code": "SYN-03",
+    "complete": true,
+    "quote_currency": "USD",
+    "fx_inr_per_usd": "86.00",
+    "cost_inr": "46789504.00"
+  },
+  "qualified_split": {
+    "complete": true,
+    "cost_inr": "41680896.00",
+    "allocated_vendor_summary": {
+      "SYN-02": {
+        "line_count": 27,
+        "quantity": "496800",
+        "cost_inr": "35852240.00"
+      },
+      "SYN-04": {
+        "line_count": 3,
+        "quantity": "91200",
+        "cost_inr": "5828656.00"
+      }
+    },
+    "juniper_selected_line_codes": [
+      "CTN-028",
+      "CTN-029",
+      "CTN-030"
+    ],
+    "juniper_capacity": "91200",
+    "juniper_allocated_quantity": "91200"
+  },
+  "cheapest_supplier_is_not_eligible": {
+    "vendor_code": "SYN-01",
+    "cheapest_rate_basis": "INR per 100 pieces; one piece is one finished carton",
+    "eligibility": "failed mandatory quality-process attestation in test truth",
+    "lowest_on_each_comparable_line": true
+  },
+  "conditional_pdf_discount_applied": false,
+  "v02_missing_lines": [
+    "CTN-028",
+    "CTN-029",
+    "CTN-030"
+  ],
+  "v05_per_kg_conversion": "blocked; no SKU-specific weights are supplied",
+  "split_is_less_than_single": true
+}

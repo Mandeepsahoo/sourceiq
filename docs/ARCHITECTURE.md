@@ -1,6 +1,6 @@
 # SourceIQ Technical Architecture
 
-**Status:** Local-prototype architecture; the frontend/backend foundation is implemented, while sourcing workflows remain future work.  
+**Status:** Local-prototype architecture; the frontend/backend foundation and conversational RFx creation workflow are implemented. Supplier intake, extraction, comparison, and sourcing analysis remain future work.
 **Primary source:** [ASSIGNMENT.md](./ASSIGNMENT.md).  
 **Requested stack:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Python, FastAPI, SQLModel, SQLite, Pydantic, OpenAI Responses API, OpenPyXL, PyMuPDF, python-docx, Pillow, OR-Tools, and Pytest.
 

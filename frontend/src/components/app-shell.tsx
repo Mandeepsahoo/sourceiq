@@ -58,7 +58,7 @@ function ConnectionStatus() {
 
 export function AppShell() {
   const location = useLocation();
-  const pageTitle = location.pathname === "/events/new" ? "Create RFx" : "Sourcing events";
+  const pageTitle = location.pathname === "/events/new" ? "RFx co-pilot" : "Sourcing events";
 
   return (
     <div className="min-h-screen bg-background text-foreground">

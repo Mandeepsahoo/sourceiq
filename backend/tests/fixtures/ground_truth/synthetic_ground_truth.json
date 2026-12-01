@@ -1,0 +1,1212 @@
+{
+  "dataset_id": "corrugated-annual-demo-v1",
+  "synthetic": true,
+  "not_for_runtime_ai_or_application_queries": true,
+  "historical_period": "FY2025-26",
+  "historical_baseline_inr": "40000000.00",
+  "fx_scenario_only": {
+    "currency_pair": "USD/INR",
+    "inr_per_usd": "86.00",
+    "label": "Illustrative test assumption only; not a buyer-approved live FX setting."
+  },
+  "historical_lines": [
+    {
+      "line_code": "CTN-001",
+      "quantity": 8000,
+      "uom": "finished_carton",
+      "unit_price_inr": "48.3803",
+      "extended_spend_inr": "387042.40"
+    },
+    {
+      "line_code": "CTN-002",
+      "quantity": 8800,
+      "uom": "finished_carton",
+      "unit_price_inr": "54.6908",
+      "extended_spend_inr": "481279.04"
+    },
+    {
+      "line_code": "CTN-003",
+      "quantity": 9600,
+      "uom": "finished_carton",
+      "unit_price_inr": "61.0013",
+      "extended_spend_inr": "585612.48"
+    },
+    {
+      "line_code": "CTN-004",
+      "quantity": 10400,
+      "uom": "finished_carton",
+      "unit_price_inr": "67.3117",
+      "extended_spend_inr": "700041.68"
+    },
+    {
+      "line_code": "CTN-005",
+      "quantity": 11200,
+      "uom": "finished_carton",
+      "unit_price_inr": "73.6222",
+      "extended_spend_inr": "824568.64"
+    },
+    {
+      "line_code": "CTN-006",
+      "quantity": 12000,
+      "uom": "finished_carton",
+      "unit_price_inr": "50.4838",
+      "extended_spend_inr": "605805.60"
+    },
+    {
+      "line_code": "CTN-007",
+      "quantity": 12800,
+      "uom": "finished_carton",
+      "unit_price_inr": "56.7943",
+      "extended_spend_inr": "726967.04"
+    },
+    {
+      "line_code": "CTN-008",
+      "quantity": 13600,
+      "uom": "finished_carton",
+      "unit_price_inr": "63.1048",
+      "extended_spend_inr": "858225.28"
+    },
+    {
+      "line_code": "CTN-009",
+      "quantity": 14400,
+      "uom": "finished_carton",
+      "unit_price_inr": "69.4152",
+      "extended_spend_inr": "999578.88"
+    },
+    {
+      "line_code": "CTN-010",
+      "quantity": 15200,
+      "uom": "finished_carton",
+      "unit_price_inr": "75.7257",
+      "extended_spend_inr": "1151030.64"
+    },
+    {
+      "line_code": "CTN-011",
+      "quantity": 16000,
+      "uom": "finished_carton",
+      "unit_price_inr": "52.5873",
+      "extended_spend_inr": "841396.80"
+    },
+    {
+      "line_code": "CTN-012",
+      "quantity": 16800,
+      "uom": "finished_carton",
+      "unit_price_inr": "58.8978",
+      "extended_spend_inr": "989483.04"
+    },
+    {
+      "line_code": "CTN-013",
+      "quantity": 17600,
+      "uom": "finished_carton",
+      "unit_price_inr": "65.2082",
+      "extended_spend_inr": "1147664.32"
+    },
+    {
+      "line_code": "CTN-014",
+      "quantity": 18400,
+      "uom": "finished_carton",
+      "unit_price_inr": "71.5187",
+      "extended_spend_inr": "1315944.08"
+    },
+    {
+      "line_code": "CTN-015",
+      "quantity": 19200,
+      "uom": "finished_carton",
+      "unit_price_inr": "77.8292",
+      "extended_spend_inr": "1494320.64"
+    },
+    {
+      "line_code": "CTN-016",
+      "quantity": 20000,
+      "uom": "finished_carton",
+      "unit_price_inr": "54.6908",
+      "extended_spend_inr": "1093816.00"
+    },
+    {
+      "line_code": "CTN-017",
+      "quantity": 20800,
+      "uom": "finished_carton",
+      "unit_price_inr": "61.0013",
+      "extended_spend_inr": "1268827.04"
+    },
+    {
+      "line_code": "CTN-018",
+      "quantity": 21600,
+      "uom": "finished_carton",
+      "unit_price_inr": "67.3117",
+      "extended_spend_inr": "1453932.72"
+    },
+    {
+      "line_code": "CTN-019",
+      "quantity": 22400,
+      "uom": "finished_carton",
+      "unit_price_inr": "73.6222",
+      "extended_spend_inr": "1649137.28"
+    },
+    {
+      "line_code": "CTN-020",
+      "quantity": 23200,
+      "uom": "finished_carton",
+      "unit_price_inr": "79.9327",
+      "extended_spend_inr": "1854438.64"
+    },
+    {
+      "line_code": "CTN-021",
+      "quantity": 24000,
+      "uom": "finished_carton",
+      "unit_price_inr": "56.7943",
+      "extended_spend_inr": "1363063.20"
+    },
+    {
+      "line_code": "CTN-022",
+      "quantity": 24800,
+      "uom": "finished_carton",
+      "unit_price_inr": "63.1048",
+      "extended_spend_inr": "1564999.04"
+    },
+    {
+      "line_code": "CTN-023",
+      "quantity": 25600,
+      "uom": "finished_carton",
+      "unit_price_inr": "69.4152",
+      "extended_spend_inr": "1777029.12"
+    },
+    {
+      "line_code": "CTN-024",
+      "quantity": 26400,
+      "uom": "finished_carton",
+      "unit_price_inr": "75.7257",
+      "extended_spend_inr": "1999158.48"
+    },
+    {
+      "line_code": "CTN-025",
+      "quantity": 27200,
+      "uom": "finished_carton",
+      "unit_price_inr": "82.0362",
+      "extended_spend_inr": "2231384.64"
+    },
+    {
+      "line_code": "CTN-026",
+      "quantity": 28000,
+      "uom": "finished_carton",
+      "unit_price_inr": "58.8978",
+      "extended_spend_inr": "1649138.40"
+    },
+    {
+      "line_code": "CTN-027",
+      "quantity": 28800,
+      "uom": "finished_carton",
+      "unit_price_inr": "65.2082",
+      "extended_spend_inr": "1877996.16"
+    },
+    {
+      "line_code": "CTN-028",
+      "quantity": 29600,
+      "uom": "finished_carton",
+      "unit_price_inr": "71.5187",
+      "extended_spend_inr": "2116953.52"
+    },
+    {
+      "line_code": "CTN-029",
+      "quantity": 30400,
+      "uom": "finished_carton",
+      "unit_price_inr": "77.8292",
+      "extended_spend_inr": "2366007.68"
+    },
+    {
+      "line_code": "CTN-030",
+      "quantity": 31200,
+      "uom": "finished_carton",
+      "unit_price_inr": "84.1396641026",
+      "extended_spend_inr": "2625157.52"
+    }
+  ],
+  "quote_truth": {
+    "SYN-01": [
+      {
+        "line_code": "CTN-001",
+        "quoted_rate": "3386.62",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-002",
+        "quoted_rate": "3883.05",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-003",
+        "quoted_rate": "4392.09",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-004",
+        "quoted_rate": "4913.75",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-005",
+        "quoted_rate": "5153.55",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-006",
+        "quoted_rate": "3584.35",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-007",
+        "quoted_rate": "4089.19",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-008",
+        "quoted_rate": "4606.65",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-009",
+        "quoted_rate": "4859.06",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-010",
+        "quoted_rate": "5376.52",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-011",
+        "quoted_rate": "3786.29",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-012",
+        "quoted_rate": "4299.54",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-013",
+        "quoted_rate": "4564.57",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-014",
+        "quoted_rate": "5077.83",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-015",
+        "quoted_rate": "5603.70",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-016",
+        "quoted_rate": "3992.43",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-017",
+        "quoted_rate": "4270.09",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-018",
+        "quoted_rate": "4779.13",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-019",
+        "quoted_rate": "5300.80",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-020",
+        "quoted_rate": "5835.09",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-021",
+        "quoted_rate": "3975.60",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-022",
+        "quoted_rate": "4480.44",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-023",
+        "quoted_rate": "4997.89",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-024",
+        "quoted_rate": "5527.98",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-025",
+        "quoted_rate": "5742.53",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-026",
+        "quoted_rate": "4181.74",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-027",
+        "quoted_rate": "4694.99",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-028",
+        "quoted_rate": "5220.87",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-029",
+        "quoted_rate": "5448.04",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-030",
+        "quoted_rate": "5973.92",
+        "currency": "INR",
+        "quoted_uom": "per_100_pieces",
+        "pack_size": "100",
+        "piece_definition": "One piece is one finished carton, matching the RFQ base unit.",
+        "expected_normalization_state": "normalizable_after_review"
+      }
+    ],
+    "SYN-02": [
+      {
+        "line_code": "CTN-001",
+        "quoted_rate": "52.73",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-002",
+        "quoted_rate": "59.61",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-003",
+        "quoted_rate": "66.49",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-004",
+        "quoted_rate": "73.37",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-005",
+        "quoted_rate": "80.25",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-006",
+        "quoted_rate": "55.03",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-007",
+        "quoted_rate": "61.91",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-008",
+        "quoted_rate": "68.78",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-009",
+        "quoted_rate": "75.66",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-010",
+        "quoted_rate": "82.54",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-011",
+        "quoted_rate": "57.32",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-012",
+        "quoted_rate": "64.20",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-013",
+        "quoted_rate": "71.08",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-014",
+        "quoted_rate": "77.96",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-015",
+        "quoted_rate": "84.83",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-016",
+        "quoted_rate": "59.61",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-017",
+        "quoted_rate": "66.49",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-018",
+        "quoted_rate": "73.37",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-019",
+        "quoted_rate": "80.25",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-020",
+        "quoted_rate": "87.13",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-021",
+        "quoted_rate": "61.91",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-022",
+        "quoted_rate": "68.78",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-023",
+        "quoted_rate": "75.66",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-024",
+        "quoted_rate": "82.54",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-025",
+        "quoted_rate": "89.42",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-026",
+        "quoted_rate": "64.20",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      },
+      {
+        "line_code": "CTN-027",
+        "quoted_rate": "71.08",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review"
+      }
+    ],
+    "SYN-03": [
+      {
+        "line_code": "CTN-001",
+        "quoted_rate": "0.66",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-002",
+        "quoted_rate": "0.74",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-003",
+        "quoted_rate": "0.83",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-004",
+        "quoted_rate": "0.92",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-005",
+        "quoted_rate": "1.00",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-006",
+        "quoted_rate": "0.69",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-007",
+        "quoted_rate": "0.77",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-008",
+        "quoted_rate": "0.86",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-009",
+        "quoted_rate": "0.94",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-010",
+        "quoted_rate": "1.03",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-011",
+        "quoted_rate": "0.72",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-012",
+        "quoted_rate": "0.80",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-013",
+        "quoted_rate": "0.89",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-014",
+        "quoted_rate": "0.97",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-015",
+        "quoted_rate": "1.06",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-016",
+        "quoted_rate": "0.74",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-017",
+        "quoted_rate": "0.83",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-018",
+        "quoted_rate": "0.92",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-019",
+        "quoted_rate": "1.00",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-020",
+        "quoted_rate": "1.09",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-021",
+        "quoted_rate": "0.77",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-022",
+        "quoted_rate": "0.86",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-023",
+        "quoted_rate": "0.94",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-024",
+        "quoted_rate": "1.03",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-025",
+        "quoted_rate": "1.12",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-026",
+        "quoted_rate": "0.80",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-027",
+        "quoted_rate": "0.89",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-028",
+        "quoted_rate": "0.97",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-029",
+        "quoted_rate": "1.06",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      },
+      {
+        "line_code": "CTN-030",
+        "quoted_rate": "1.14",
+        "currency": "USD",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "requires_visible_fx_assumption"
+      }
+    ],
+    "SYN-04": [
+      {
+        "line_code": "CTN-001",
+        "quoted_rate": "39.67",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 39.67",
+        "intended_value_for_test_only": "39.67"
+      },
+      {
+        "line_code": "CTN-002",
+        "quoted_rate": "44.85",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 44.85",
+        "intended_value_for_test_only": "44.85"
+      },
+      {
+        "line_code": "CTN-003",
+        "quoted_rate": "50.02",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 50.02",
+        "intended_value_for_test_only": "50.02"
+      },
+      {
+        "line_code": "CTN-004",
+        "quoted_rate": "55.20",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 55.20",
+        "intended_value_for_test_only": "55.20"
+      },
+      {
+        "line_code": "CTN-005",
+        "quoted_rate": "60.37",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 60.37",
+        "intended_value_for_test_only": "60.37"
+      },
+      {
+        "line_code": "CTN-006",
+        "quoted_rate": "41.40",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "ambiguous_needs_review",
+        "printed_text": "partly obscured printed digits",
+        "intended_value_for_test_only": "41.40"
+      },
+      {
+        "line_code": "CTN-007",
+        "quoted_rate": "46.57",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "ambiguous_needs_review",
+        "printed_text": "partly obscured printed digits",
+        "intended_value_for_test_only": "46.57"
+      },
+      {
+        "line_code": "CTN-028",
+        "quoted_rate": "58.65",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 58.65",
+        "intended_value_for_test_only": "58.65"
+      },
+      {
+        "line_code": "CTN-029",
+        "quoted_rate": "63.82",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 63.82",
+        "intended_value_for_test_only": "63.82"
+      },
+      {
+        "line_code": "CTN-030",
+        "quoted_rate": "68.99",
+        "currency": "INR",
+        "quoted_uom": "per_finished_carton",
+        "expected_normalization_state": "normalizable_after_review",
+        "printed_text": "INR 68.99",
+        "intended_value_for_test_only": "68.99"
+      }
+    ],
+    "SYN-05": [
+      {
+        "line_code": "CTN-001",
+        "quoted_rate": "58",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-003",
+        "quoted_rate": "64",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-005",
+        "quoted_rate": "70",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-007",
+        "quoted_rate": "58",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-009",
+        "quoted_rate": "64",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-011",
+        "quoted_rate": "70",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-013",
+        "quoted_rate": "58",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-015",
+        "quoted_rate": "64",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-017",
+        "quoted_rate": "70",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-019",
+        "quoted_rate": "58",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-021",
+        "quoted_rate": "64",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-023",
+        "quoted_rate": "70",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-025",
+        "quoted_rate": "58",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-027",
+        "quoted_rate": "64",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      },
+      {
+        "line_code": "CTN-029",
+        "quoted_rate": "70",
+        "currency": "INR",
+        "quoted_uom": "per_kg",
+        "expected_normalization_state": "blocked_missing_sku_specific_weight"
+      }
+    ]
+  },
+  "questionnaire_truth": {
+    "SYN-01": {
+      "Q01": "No. We do not currently maintain a documented quality-management process.",
+      "Q02": "No current third-party quality-management certificate.",
+      "Q03": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement.",
+      "Q04": "62% by board mass; supplier self-reported.",
+      "Q05": "Policy summary attached as a synthetic demonstration document; no independent audit is represented.",
+      "Q06": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence.",
+      "Q07": "Yes, subject to approved drawing and first-article confirmation.",
+      "Q08": "800,000 finished cartons per year (supplier profile statement; buyer review required).",
+      "Q09": "Up to 66,666 finished cartons per month; planning estimate.",
+      "Q10": "10 calendar days after approved artwork and purchase order.",
+      "Q11": "Pune facility; dispatch to the buyer distribution hub is proposed.",
+      "Q12": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated.",
+      "Q13": "Yes, with reasonable notice and an agreed scope.",
+      "Q14": "Net 30 days from accepted invoice; subject to contract review.",
+      "Q15": "Valid for 30 calendar days from the date shown on the quotation."
+    },
+    "SYN-02": {
+      "Q01": "Yes. A documented quality process is maintained; self-attestation only.",
+      "Q02": "A demonstration certificate sample is attached. It is not a valid or verified certificate.",
+      "Q03": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement.",
+      "Q04": "65% by board mass; supplier self-reported.",
+      "Q05": "Policy summary attached as a synthetic demonstration document; no independent audit is represented.",
+      "Q06": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence.",
+      "Q07": "Yes, subject to approved drawing and first-article confirmation.",
+      "Q08": "500,000 finished cartons per year (supplier profile statement; buyer review required).",
+      "Q09": "Up to 41,666 finished cartons per month; planning estimate.",
+      "Q10": "11 calendar days after approved artwork and purchase order.",
+      "Q11": "Ahmedabad facility; dispatch to the buyer distribution hub is proposed.",
+      "Q12": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated.",
+      "Q13": "Yes, with reasonable notice and an agreed scope.",
+      "Q14": "Net 30 days from accepted invoice; subject to contract review.",
+      "Q15": "Valid for 30 calendar days from the date shown on the quotation."
+    },
+    "SYN-03": {
+      "Q01": "Yes. A documented quality process is maintained; self-attestation only.",
+      "Q02": "A demonstration certificate sample is attached. It is not a valid or verified certificate.",
+      "Q03": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement.",
+      "Q04": "68% by board mass; supplier self-reported.",
+      "Q05": "Policy summary attached as a synthetic demonstration document; no independent audit is represented.",
+      "Q06": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence.",
+      "Q07": "Yes, subject to approved drawing and first-article confirmation.",
+      "Q08": "700,000 finished cartons per year (supplier profile statement; buyer review required).",
+      "Q09": "Up to 58,333 finished cartons per month; planning estimate.",
+      "Q10": "12 calendar days after approved artwork and purchase order.",
+      "Q11": "Hyderabad facility; dispatch to the buyer distribution hub is proposed.",
+      "Q12": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated.",
+      "Q13": "Yes, with reasonable notice and an agreed scope.",
+      "Q14": "Net 30 days from accepted invoice; subject to contract review.",
+      "Q15": "Valid for 30 calendar days from the date shown on the quotation."
+    },
+    "SYN-04": {
+      "Q01": "Yes. A documented quality process is maintained; self-attestation only.",
+      "Q02": "A demonstration certificate sample is attached. It is not a valid or verified certificate.",
+      "Q03": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement.",
+      "Q04": "71% by board mass; supplier self-reported.",
+      "Q05": "Policy summary attached as a synthetic demonstration document; no independent audit is represented.",
+      "Q06": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence.",
+      "Q07": "Yes, subject to approved drawing and first-article confirmation.",
+      "Q08": "91,200 finished cartons per year (supplier profile statement; buyer review required).",
+      "Q09": "Up to 7,600 finished cartons per month; planning estimate.",
+      "Q10": "13 calendar days after approved artwork and purchase order.",
+      "Q11": "Nashik facility; dispatch to the buyer distribution hub is proposed.",
+      "Q12": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated.",
+      "Q13": "Yes, with reasonable notice and an agreed scope.",
+      "Q14": "Net 30 days from accepted invoice; subject to contract review.",
+      "Q15": "Valid for 30 calendar days from the date shown on the quotation."
+    },
+    "SYN-05": {
+      "Q01": "We are preparing written procedures; a completed documented process is not available.",
+      "Q02": "No certificate supplied.",
+      "Q03": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement.",
+      "Q04": "39% by board mass; supplier self-reported.",
+      "Q05": "Policy summary attached as a synthetic demonstration document; no independent audit is represented.",
+      "Q06": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence.",
+      "Q07": "Yes, subject to approved drawing and first-article confirmation.",
+      "Q08": "350,000 finished cartons per year (supplier profile statement; buyer review required).",
+      "Q09": "Up to 29,166 finished cartons per month; planning estimate.",
+      "Q10": "9 calendar days after approved artwork and purchase order.",
+      "Q11": "Indore facility; dispatch to the buyer distribution hub is proposed.",
+      "Q12": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated.",
+      "Q13": "Yes, with reasonable notice and an agreed scope.",
+      "Q14": "Net 30 days from accepted invoice; subject to contract review.",
+      "Q15": "Valid for 30 calendar days from the date shown on the quotation."
+    }
+  },
+  "qualification_fixture": {
+    "review_assumptions_for_test_scenarios_only": {
+      "SYN-01": "fail",
+      "SYN-02": "pass_after_buyer_review",
+      "SYN-03": "pass_after_buyer_review",
+      "SYN-04": "pass_after_buyer_review_of_attestation; certificate remains unverified",
+      "SYN-05": "pending"
+    },
+    "important": "These are independent test assumptions, not seeded qualification decisions. Generated certificate samples are not valid certificates."
+  },
+  "image_transform": {
+    "source_image": "SYN-04_juniper_printed_rate_card.png",
+    "printed_line_count": 10,
+    "ambiguous_line_codes": [
+      "CTN-006",
+      "CTN-007"
+    ],
+    "applied_effects": [
+      "perspective keystone",
+      "rotation",
+      "paper texture",
+      "uneven illumination"
+    ],
+    "note": "The intended values for ambiguous print are retained here only as test oracle values."
+  }
+}

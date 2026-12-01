@@ -1,14 +1,465 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from decimal import Decimal
+from typing import Optional
 from uuid import UUID, uuid4
 
+from pydantic import AwareDatetime
+from sqlalchemy import CheckConstraint, Column, Numeric, UniqueConstraint
 from sqlmodel import Field, SQLModel
+
+from app.sql_types import UTCDateTime
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 class SourcingEvent(SQLModel, table=True):
+    __tablename__ = "sourcingevent"
+    __table_args__ = (
+        UniqueConstraint("seed_key", name="uq_sourcing_event_seed_key"),
+    )
+
     id: UUID = Field(default_factory=uuid4, primary_key=True)
+    seed_key: Optional[str] = Field(default=None, max_length=100)
     title: str = Field(index=True, min_length=1, max_length=160)
+    objective: str = Field(default="", max_length=2000)
+    category: str = Field(default="corrugated_packaging", max_length=100)
     status: str = Field(default="draft", max_length=24)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
+    base_currency: str = Field(default="INR", max_length=3)
+    delivery_location: str = Field(default="", max_length=300)
+    delivery_date: Optional[date] = None
+    response_deadline: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+    commercial_basis: str = Field(default="pre_tax_material_cost", max_length=100)
+    historical_annual_spend: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(20, 2), nullable=True)
+    )
+    historical_spend_period: Optional[str] = Field(default=None, max_length=16)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False, index=True)
+    )
+    updated_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class RFxVersion(SQLModel, table=True):
+    __tablename__ = "rfx_version"
+    __table_args__ = (
+        UniqueConstraint("event_id", "version_number", name="uq_rfx_version_number"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    version_number: int = Field(default=1, ge=1)
+    status: str = Field(default="draft", max_length=24)
+    base_currency: str = Field(default="INR", max_length=3)
+    delivery_location: str = Field(default="", max_length=300)
+    delivery_date: Optional[date] = None
+    response_deadline: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+    commercial_basis: str = Field(default="pre_tax_material_cost", max_length=100)
+    commercial_terms: str = Field(default="", max_length=5000)
+    field_provenance_json: str = Field(default="{}", max_length=20000)
+    published_at: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+    supersedes_version_id: Optional[UUID] = Field(
+        default=None, foreign_key="rfx_version.id"
+    )
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class RFxConversation(SQLModel, table=True):
+    __tablename__ = "rfx_conversation"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+    updated_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class RFxConversationMessage(SQLModel, table=True):
+    __tablename__ = "rfx_conversation_message"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    conversation_id: UUID = Field(foreign_key="rfx_conversation.id", index=True)
+    role: str = Field(max_length=16)
+    content: str = Field(max_length=12000)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class RFxLine(SQLModel, table=True):
+    __tablename__ = "rfx_line"
+    __table_args__ = (
+        UniqueConstraint("version_id", "line_code", name="uq_rfx_line_code"),
+        CheckConstraint(
+            "requested_quantity IS NULL OR requested_quantity > 0",
+            name="ck_rfx_line_positive_quantity",
+        ),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    line_code: str = Field(index=True, max_length=32)
+    description: str = Field(max_length=500)
+    specifications_json: str = Field(default="{}", max_length=5000)
+    requested_quantity: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 4), nullable=True)
+    )
+    requested_uom: str = Field(default="finished_carton", max_length=40)
+    conversion_weight_kg: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 6), nullable=True)
+    )
+    delivery_requirement: str = Field(default="", max_length=500)
+
+
+class HistoricalSpendRecord(SQLModel, table=True):
+    __tablename__ = "historical_spend_record"
+    __table_args__ = (
+        UniqueConstraint("line_id", "period", name="uq_historical_line_period"),
+        CheckConstraint("quantity > 0", name="ck_history_positive_quantity"),
+        CheckConstraint("unit_price >= 0", name="ck_history_nonnegative_unit_price"),
+        CheckConstraint("extended_spend >= 0", name="ck_history_nonnegative_spend"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    line_id: UUID = Field(foreign_key="rfx_line.id", index=True)
+    period: str = Field(max_length=16)
+    quantity: Decimal = Field(sa_column=Column(Numeric(18, 4), nullable=False))
+    uom: str = Field(default="finished_carton", max_length=40)
+    unit_price: Decimal = Field(sa_column=Column(Numeric(18, 10), nullable=False))
+    extended_spend: Decimal = Field(
+        sa_column=Column(Numeric(20, 2), nullable=False)
+    )
+    currency: str = Field(default="INR", max_length=3)
+    source_note: str = Field(default="Synthetic historical ledger", max_length=500)
+
+
+class Vendor(SQLModel, table=True):
+    __tablename__ = "vendor"
+    __table_args__ = (UniqueConstraint("vendor_code", name="uq_vendor_code"),)
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    vendor_code: str = Field(index=True, max_length=24)
+    legal_name: str = Field(max_length=200)
+    display_name: str = Field(max_length=160)
+    fictional: bool = Field(default=True)
+    city: str = Field(default="", max_length=100)
+    region: str = Field(default="", max_length=100)
+    annual_capacity_cartons: int = Field(gt=0)
+    profile_notes: str = Field(default="", max_length=2000)
+    active: bool = Field(default=True)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class QuestionnaireQuestion(SQLModel, table=True):
+    __tablename__ = "questionnaire_question"
+    __table_args__ = (
+        UniqueConstraint("version_id", "question_code", name="uq_question_code"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    question_code: str = Field(index=True, max_length=24)
+    prompt: str = Field(max_length=1200)
+    answer_type: str = Field(default="text", max_length=32)
+    mandatory: bool = Field(default=False)
+    evidence_required: bool = Field(default=False)
+    evaluation_rule: str = Field(default="", max_length=1000)
+    display_order: int = Field(default=0, ge=0)
+
+
+class Invitation(SQLModel, table=True):
+    __tablename__ = "invitation"
+    __table_args__ = (
+        UniqueConstraint("version_id", "vendor_id", name="uq_invitation_vendor"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    vendor_id: UUID = Field(foreign_key="vendor.id", index=True)
+    channel: str = Field(default="simulated_email", max_length=40)
+    status: str = Field(default="draft", max_length=24)
+    is_simulated: bool = Field(default=True)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class Submission(SQLModel, table=True):
+    __tablename__ = "submission"
+    __table_args__ = (
+        UniqueConstraint(
+            "version_id", "vendor_id", "revision_number", name="uq_submission_revision"
+        ),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    vendor_id: UUID = Field(foreign_key="vendor.id", index=True)
+    revision_number: int = Field(default=1, ge=1)
+    status: str = Field(default="received", max_length=24)
+    received_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+    supersedes_submission_id: Optional[UUID] = Field(
+        default=None, foreign_key="submission.id"
+    )
+    authoritative: bool = Field(default=False)
+
+
+class Attachment(SQLModel, table=True):
+    __tablename__ = "attachment"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    storage_path: str = Field(max_length=1000)
+    original_filename: str = Field(max_length=255)
+    media_type: str = Field(max_length=120)
+    size_bytes: int = Field(ge=0)
+    sha256: str = Field(default="", max_length=64)
+    role: str = Field(default="supplier_response", max_length=40)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class ExtractionRun(SQLModel, table=True):
+    __tablename__ = "extraction_run"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    status: str = Field(default="processing", max_length=24)
+    parser_version: str = Field(default="", max_length=100)
+    model_identifier: str = Field(default="", max_length=160)
+    prompt_schema_version: str = Field(default="", max_length=100)
+    failure_category: Optional[str] = Field(default=None, max_length=100)
+    safe_diagnostic: Optional[str] = Field(default=None, max_length=2000)
+    started_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+    completed_at: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+
+
+class ExtractedQuoteLine(SQLModel, table=True):
+    __tablename__ = "extracted_quote_line"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    extraction_run_id: UUID = Field(foreign_key="extraction_run.id", index=True)
+    source_line_identifier: Optional[str] = Field(default=None, max_length=160)
+    source_description: str = Field(default="", max_length=1000)
+    quoted_quantity: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 4), nullable=True)
+    )
+    raw_unit_price: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 6), nullable=True)
+    )
+    source_currency: Optional[str] = Field(default=None, max_length=3)
+    source_uom: Optional[str] = Field(default=None, max_length=40)
+    quoted_pack_size: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 4), nullable=True)
+    )
+    match_candidate_line_id: Optional[UUID] = Field(
+        default=None, foreign_key="rfx_line.id"
+    )
+    match_state: str = Field(default="needs_review", max_length=32)
+    source_reference_json: str = Field(default="{}", max_length=2000)
+    review_state: str = Field(default="extracted", max_length=24)
+    validation_issues_json: str = Field(default="[]", max_length=4000)
+    raw_source_text: str = Field(default="", max_length=4000)
+
+
+class QuoteTerm(SQLModel, table=True):
+    __tablename__ = "quote_term"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    extraction_run_id: UUID = Field(foreign_key="extraction_run.id", index=True)
+    term_type: str = Field(max_length=60)
+    raw_text: str = Field(max_length=2000)
+    interpreted_value_json: str = Field(default="{}", max_length=2000)
+    scope: str = Field(default="unknown", max_length=40)
+    applicability: str = Field(default="unknown", max_length=500)
+    source_reference_json: str = Field(default="{}", max_length=1000)
+    review_state: str = Field(default="needs_review", max_length=24)
+
+
+class NormalizedQuoteLine(SQLModel, table=True):
+    __tablename__ = "normalized_quote_line"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    extracted_quote_line_id: UUID = Field(
+        foreign_key="extracted_quote_line.id", index=True
+    )
+    rfx_line_id: UUID = Field(foreign_key="rfx_line.id", index=True)
+    conversion_factor: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 8), nullable=True)
+    )
+    conversion_source: Optional[str] = Field(default=None, max_length=500)
+    fx_rate: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 8), nullable=True)
+    )
+    fx_direction: Optional[str] = Field(default=None, max_length=12)
+    fx_as_of: Optional[date] = None
+    normalized_unit_rate: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 6), nullable=True)
+    )
+    extended_amount: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(20, 2), nullable=True)
+    )
+    comparable_amount: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(20, 2), nullable=True)
+    )
+    calculation_version: str = Field(default="", max_length=100)
+    comparison_basis: str = Field(default="pre_tax_material_cost", max_length=100)
+    calculation_state: str = Field(default="blocked", max_length=24)
+    blockers_json: str = Field(default="[]", max_length=4000)
+
+
+class QuestionnaireResponse(SQLModel, table=True):
+    __tablename__ = "questionnaire_response"
+    __table_args__ = (
+        UniqueConstraint(
+            "submission_id", "question_id", name="uq_submission_question_response"
+        ),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    question_id: UUID = Field(foreign_key="questionnaire_question.id", index=True)
+    raw_answer: str = Field(default="", max_length=4000)
+    interpreted_answer_json: str = Field(default="{}", max_length=4000)
+    evidence_references_json: str = Field(default="[]", max_length=2000)
+    review_state: str = Field(default="extracted", max_length=24)
+
+
+class QualificationDecision(SQLModel, table=True):
+    __tablename__ = "qualification_decision"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    status: str = Field(default="pending", max_length=24)
+    rationale: str = Field(default="", max_length=2000)
+    reviewer: Optional[str] = Field(default=None, max_length=160)
+    rule_version: str = Field(default="", max_length=100)
+    decided_at: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+
+
+class ReviewIssue(SQLModel, table=True):
+    __tablename__ = "review_issue"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    entity_type: str = Field(max_length=60)
+    entity_id: UUID = Field(index=True)
+    field_name: Optional[str] = Field(default=None, max_length=120)
+    severity: str = Field(default="warning", max_length=24)
+    state: str = Field(default="open", max_length=24)
+    code: str = Field(max_length=100)
+    message: str = Field(max_length=2000)
+    resolution: Optional[str] = Field(default=None, max_length=2000)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+    resolved_at: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+
+
+class AuditEvent(SQLModel, table=True):
+    __tablename__ = "audit_event"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    entity_type: str = Field(max_length=60)
+    entity_id: UUID = Field(index=True)
+    action: str = Field(max_length=100)
+    actor: str = Field(default="system", max_length=160)
+    before_json: Optional[str] = Field(default=None, max_length=4000)
+    after_json: Optional[str] = Field(default=None, max_length=4000)
+    reason: Optional[str] = Field(default=None, max_length=1000)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class AnalysisRun(SQLModel, table=True):
+    __tablename__ = "analysis_run"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    question: str = Field(max_length=2000)
+    intent: str = Field(default="", max_length=160)
+    data_snapshot_json: str = Field(default="{}", max_length=4000)
+    assumptions_json: str = Field(default="{}", max_length=4000)
+    tool_results_json: str = Field(default="{}", max_length=10000)
+    status: str = Field(default="completed", max_length=24)
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class AwardScenario(SQLModel, table=True):
+    __tablename__ = "award_scenario"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    analysis_run_id: Optional[UUID] = Field(
+        default=None, foreign_key="analysis_run.id"
+    )
+    objective: str = Field(max_length=200)
+    constraints_json: str = Field(default="{}", max_length=4000)
+    eligibility_policy: str = Field(max_length=200)
+    calculation_version: str = Field(default="", max_length=100)
+    completeness: str = Field(default="partial", max_length=24)
+    total_cost: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(20, 2), nullable=True)
+    )
+    approval_status: str = Field(default="proposed", max_length=24)
+    approved_by: Optional[str] = Field(default=None, max_length=160)
+    approved_at: AwareDatetime | None = Field(
+        default=None, sa_column=Column(UTCDateTime(), nullable=True)
+    )
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
+
+
+class Allocation(SQLModel, table=True):
+    __tablename__ = "allocation"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    scenario_id: UUID = Field(foreign_key="award_scenario.id", index=True)
+    rfx_line_id: UUID = Field(foreign_key="rfx_line.id", index=True)
+    vendor_id: Optional[UUID] = Field(default=None, foreign_key="vendor.id")
+    extracted_quote_line_id: Optional[UUID] = Field(
+        default=None, foreign_key="extracted_quote_line.id"
+    )
+    quantity: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(18, 4), nullable=True)
+    )
+    calculated_cost: Optional[Decimal] = Field(
+        default=None, sa_column=Column(Numeric(20, 2), nullable=True)
+    )
+    status: str = Field(default="unawarded", max_length=24)
+    evidence_reference_json: str = Field(default="{}", max_length=2000)
 
 
 class SourcingEventCreate(SQLModel):
@@ -19,7 +470,7 @@ class SourcingEventRead(SQLModel):
     id: UUID
     title: str
     status: str
-    created_at: datetime
+    created_at: AwareDatetime
 
 
 class HealthRead(SQLModel):

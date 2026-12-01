@@ -1,6 +1,6 @@
 # SourceIQ Product Requirements
 
-**Status:** Product specification; only the application foundation is implemented so far. The sourcing capabilities below remain requirements, not completed functionality.  
+**Status:** Product specification. The application foundation and conversational RFx creation workflow are implemented. Supplier response intake, extraction, comparison, conversational analysis, and award capabilities remain requirements, not completed functionality.
 **Primary source:** [ASSIGNMENT.md](./ASSIGNMENT.md). If this document and the assignment differ, the assignment wins unless the product owner approves a change.  
 **Product:** AI-assisted strategic sourcing for corrugated packaging procurement.
 

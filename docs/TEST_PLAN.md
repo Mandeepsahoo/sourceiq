@@ -1,6 +1,6 @@
 # SourceIQ Test Plan
 
-**Status:** Proposed verification plan. Foundation API tests have been run; sourcing acceptance tests below remain unimplemented and unverified.  
+**Status:** Phase 1 RFx creation tests and datetime persistence regressions are verified. Supplier response, extraction, comparison, and award acceptance tests remain planned.
 **Test framework:** Pytest for Python; choose a compatible frontend test runner when UI implementation begins.
 
 ## 1. Test principles
@@ -41,6 +41,14 @@ Verify the buyer's key workflow, evidence drill-down, keyboard-accessible review
 |---|---|---|
 | T01 | Prompt AI to draft an RFQ with missing material information | AI asks or visibly proposes editable assumptions; draft is not silently published |
 | T02 | Edit draft, refresh, and inspect published version | Buyer edits persist and the published version remains stable |
+| T01a | Send an arbitrary, previously unconfigured natural-language line requirement | Real model uses a validated function call; the line appears in the UI and is persisted in the database, with unknown critical values unfilled |
+| T01b | Import a buyer `.xlsx` with a missing quantity | Real model maps available row values; unknown quantity remains null and blocks publication |
+| T01c | Propose an AI assumption and attempt to publish | Assumption remains unconfirmed and publication is blocked until buyer approval/edit and explicit confirmation |
+| T01d | Publish a complete draft after buyer confirmation | Service creates a new immutable RFx version and preserves its fields, lines, questionnaire, and provenance |
+| T01e | Submit date-only, naive, UTC, IST, null, and invalid deadline values | Normalize valid instants to UTC, preserve delivery calendar dates, flag the date-only 17:00 local assumption, and reject invalid input without changing saved values |
+| T01f | Refresh and restart the API after saving an RFx deadline | Existing draft and deadline remain persisted and load as timezone-aware UTC values |
+| T01g | Import a buyer spreadsheet containing 30 requirement lines | All 30 buyer lines are retained; missing specifications or quantities remain missing rather than inferred |
+| T01h | Change a contract duration from 12 to 18 months in a follow-up turn | The real co-pilot updates the persisted commercial terms while retaining the other stated terms |
 | T03 | Simulate invitations to five vendors | Status clearly says simulated; it does not claim delivery |
 | T04 | Upload each required file format and supporting documents | Correct parser path is used; original remains accessible; failures are explicit |
 | T05 | Process XLSX with reordered rows/custom headers | Candidate lines map to stable RFQ IDs, with evidence anchors |
@@ -62,7 +70,9 @@ Verify the buyer's key workflow, evidence drill-down, keyboard-accessible review
 | T21 | Simulate model/parser API failure | Preserve source and accepted history; show actionable error and retry |
 | T22 | Upload deceptive extension or unsafe path | Validate actual content and store under generated safe path or reject clearly |
 
-The exact synthetic vendors, prices, expected totals, qualification evidence, and expected award allocations are deliberately not specified here. They must be authored as clearly fictional test fixtures and verified independently before implementation; they are not extracted quotation data.
+The current offline automated run passed 31 backend tests (one existing Starlette/httpx deprecation warning) and the frontend production build. Coverage includes tool-call validation, multi-turn persistence, spreadsheet row-count validation and unknowns, assumption approval, publication gates, legacy SQLite migration, UTC/IST/date-only parsing, invalid-input rollback, and persistence after reopening SQLite. Live configured-model checks on isolated databases generated a draft with a persisted deadline, changed the contract duration from 12 to 18 months, and imported all 30 synthetic buyer requirements. These are narrow functional checks, not accuracy claims.
+
+The exact synthetic vendors, prices, expected totals, qualification evidence, and expected award allocations are deliberately not specified here. They are maintained as clearly fictional test fixtures and are not runtime extraction data.
 
 ## 4. Release gates
 

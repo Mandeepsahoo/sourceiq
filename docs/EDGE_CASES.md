@@ -48,6 +48,9 @@ Use distinct states instead of a generic blank:
 | Upload with deceptive extension/path | Validate actual type, size, and safe generated name; reject unsafe content clearly | Upload processing |
 | User asks an unsupported analyst question | Explain missing data or tool support and ask a focused clarification | Answer only; other workflows continue |
 | Quote correction after export | Preserve export snapshot; mark dependent scenarios stale and regenerate only on request | Reuse as current result |
+| Date-only response deadline | Use the configured business timezone (default Asia/Kolkata), propose 17:00 local, mark the time as an unconfirmed assumption, and require buyer confirmation | Publication |
+| Naive response-deadline timestamp | Interpret in the configured business timezone, normalize to UTC, and display in business time | None after valid input |
+| Invalid date/time input | Return a field validation error and leave persisted draft values unchanged | The invalid edit |
 
 ## 3. Error presentation
 
@@ -70,3 +73,7 @@ Keep technical processing failure separate from procurement qualification:
 - **Technical failure:** parsing/model/storage step did not complete; preserve prior valid state.
 
 Which mandatory quality conditions are blocking requires buyer approval. See [PRD.md](./PRD.md), “Decisions requiring product-owner review.”
+
+## 5. Synthetic fixtures
+
+All generated supplier identities, commercial statements, questionnaire responses, certificate-style artifacts, and historical records are fictional. Certificate samples visibly state that they are not valid and must not qualify a real supplier. The photographed rate card intentionally contains ambiguous printed characters; its intended test values are kept only in the test ground truth. The email's per-kg price cannot be normalized because no SKU-specific carton weights are included. The cited prior-year quotation is not supplied and its terms remain unknown.

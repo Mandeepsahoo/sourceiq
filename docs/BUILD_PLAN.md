@@ -1,6 +1,6 @@
 # SourceIQ Phased Build Plan
 
-**Status:** The application foundation increment is implemented and verified as recorded below. The sourcing capabilities in Phases 1–6 remain not started.  
+**Status:** The application foundation, synthetic buyer-side schema/dataset, and conversational RFx creation increment (Phase 1) are implemented and verified as recorded below. Supplier intake/extraction, comparison, and analysis remain not started.
 **Goal:** Build one trustworthy vertical slice at a time; follow [PRD.md](./PRD.md) and the original [ASSIGNMENT.md](./ASSIGNMENT.md).
 
 ## Phase 0 — Product decisions and repository foundation
@@ -124,9 +124,11 @@
 |---|---|
 | Product/technical documentation | Created; product decisions remain open |
 | Application foundation | Implemented: React/Vite shell, empty event listing and draft creation, FastAPI health/events API, SQLite initialization, API client, environment settings, and development proxy |
-| AI extraction and reasoning | Not implemented or verified |
-| Synthetic vendor fixtures | Not authored |
-| Automated tests | Backend foundation API suite: 3 passed; frontend TypeScript production build passed |
+| Conversational RFx creation | Implemented: real Responses API, structured response schema, validated draft-update function, persistent multi-turn conversation, spreadsheet import, editable scope/lines/questionnaire/terms, provenance and assumption approval, required-field and buyer-confirmation publication gates |
+| AI extraction and sourcing analysis | Not implemented or verified |
+| Synthetic buyer-side dataset and schema | Implemented: one 30-line annual RFx, 30 historical-spend rows reconciling to INR 40,000,000.00, five fictional suppliers, 15 questions, and empty response/award tables |
+| Synthetic vendor fixtures | Implemented: five quotation formats plus questionnaire and supporting documents; test-only ground truth is isolated from runtime code; repeated generation is byte-reproducible |
+| Automated tests | Backend schema/dataset, conversation/tool, datetime, spreadsheet, migration, publication, and assumption tests: 31 passed; one existing Starlette/httpx deprecation warning. Frontend TypeScript production build passed |
 | Demo, recording, and decision note | Not started |
 
 ### Application foundation increment (approved)
@@ -134,3 +136,25 @@
 The user approved implementing the application foundation before the sourcing-feature phases. It supplies the frontend/backend startup path and real persistence for empty draft event records only. It does not create line items, vendors, quotations, AI extraction, comparison, or analyst behavior. Verify this increment with the backend test suite, frontend production build, and the manual API-connectivity steps in the root README.
 
 **Verification evidence:** `npm run build` passed; `pytest tests -q` reported 3 passed (with a Starlette/httpx deprecation warning); `npm audit` reported 0 vulnerabilities; live requests to `/api/health` and `/api/events` through the Vite proxy succeeded.
+
+### Synthetic schema and dataset increment
+
+The database now represents the approved sourcing entities, including RFQ versions and lines, historical spend, suppliers, questionnaires, submissions, extracted and normalized quote lines, review records, and award scenarios. The live seed contains only buyer requirements, supplier master profiles, questionnaire definitions, and historical records. Source documents and test-only ground truth are generated into separate fixture directories; no vendor response, extraction result, or award answer is seeded into the application database.
+
+The generated annual historical spend reconciles exactly to INR 40,000,000.00. The backend tests verified schema initialization and migration, pre-response seeding and reset, required document formats and synthetic disclaimers, the intended test-only award-scenario relationships, separation of test oracles from runtime code, and byte-identical source-document regeneration. The live database was reset to the pre-response state after verification.
+
+### Phase 1 — Conversational RFx creation
+
+Implemented a split-screen co-pilot and structured editable RFx draft. OpenAI Responses API is configured from the root `.env`; `OPENAI_API_KEY` is held as a secret setting and never sent to the browser. The co-pilot uses a strict structured response schema and a strict `update_rfx_draft` function whose arguments are validated before database writes. Buyer/assistant messages, draft fields, lines, questionnaire, version state, and field provenance persist in SQLite. An `.xlsx` import extracts worksheet cells and asks the configured model to map them without filling unknown critical values.
+
+AI-proposed values stay unconfirmed; direct buyer edits are marked buyer-provided. Publication is blocked for missing required title/objective/location/deadline/terms, missing line quantity/UOM/specifications, or unapproved assumptions. Explicit browser confirmation creates an immutable versioned snapshot and supersedes the editable version. SQLite migration allows draft quantities to remain null until supplied; null is never converted to zero.
+
+**Verification evidence:** The OpenAI connectivity script made a real Responses API call using the configured model and returned response ID `resp_0c3d1999e334f3de006b0ebb48baa487d0b96d6476a5ccb58a`. A separate live model turn added an arbitrary buyer requirement to an isolated database, and a browser acceptance run showed the new line in the UI and confirmed it was persisted in SQLite. Automated coverage includes validated function calls, persisted multi-turn context, safe line-item merging, spreadsheet row-count validation and unknown-quantity behavior, assumption approval, required-field blocking, explicit confirmation, version snapshots, and legacy database migration. Backend: 31 passed; frontend build: passed.
+
+The smoke test checks connectivity/model access only. It does not certify extraction quality, production readiness, or all model behaviors. Review the manual acceptance scenarios in the root README before further sourcing phases.
+
+### Datetime persistence regression fix
+
+The Phase 5 acceptance blocker was fixed without resetting or rewriting the SQLite database. Procurement date-only values remain calendar dates; deadline timestamps are normalized to aware UTC using `Asia/Kolkata` as the default business timezone. A date-only deadline uses a proposed 17:00 local time, is recorded as an unconfirmed assumption, and blocks publication until approved. SQLite loads existing naive timestamp values as UTC-aware values. The scope editor displays values in the API-reported business timezone, and persistence failures roll back with sanitized diagnostic logging.
+
+**Verification evidence:** 31 backend tests passed, including date-only/naive/UTC/IST/null/invalid cases, invalid-edit preservation, SQLite engine reopen persistence, transaction rollback, and a 30-line import. The frontend production build passed. Live OpenAI Responses API checks on isolated temporary databases successfully generated a draft with an aware persisted deadline, changed the commercial term from 12 to 18 months, and mapped 30 of 30 buyer requirement rows. The target database was not reset. Both services were restarted; after backend restart and browser refresh, the saved deadline loaded as 17:00 Asia/Kolkata while the API and database retained `2026-12-10T11:30:00+00:00`. Existing records remained intact; one clearly unconfirmed date-persistence verification draft was added by the browser check. No Phase 6 work is in scope.
