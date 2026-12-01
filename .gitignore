@@ -1,0 +1,15 @@
+.env
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+dist/
+data/sourceiq.db
+data/uploads/
+*.log
+*.py[cod]
+.coverage
+coverage/
+frontend/dist/
+frontend/node_modules/
+backend/data/

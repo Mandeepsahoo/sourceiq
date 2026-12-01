@@ -1,0 +1,166 @@
+# SourceIQ Data Model
+
+**Status:** Partially implemented schema: the `SourcingEvent` table supports empty draft records; the remaining entities below are proposed and not implemented.  
+**Database:** SQLite through SQLModel. See [ARCHITECTURE.md](./ARCHITECTURE.md) and [BUSINESS_RULES.md](./BUSINESS_RULES.md).
+
+## 1. Design principles
+
+- Keep supplier-provided values separate from normalized and calculated values.
+- Keep source files and field-level evidence traceable.
+- Use stable IDs for RFQ lines and records; do not match by display row position.
+- Preserve revisions and accepted history rather than overwriting them.
+- Represent missing data as missing or unresolved, never as numeric zero.
+- Store explicit currency, UOM, quantity basis, and units for every price.
+- Keep this model small enough for a single-user prototype; do not build a generic enterprise master-data platform.
+
+## 2. Relationships at a glance
+
+```text
+RFQ ──< RFQVersion ──< RFQLine
+                    ├─< RFQQuestion
+                    └─< Invitation >── Vendor
+
+RFQVersion ──< Submission >── Vendor
+                 ├─< Attachment
+                 ├─< ExtractionRun ──< ExtractedQuoteLine ──< QuoteTerm
+                 │                    ├─< QuestionnaireResponse
+                 │                    └─< ReviewIssue
+                 └─< AuditEvent
+
+ExtractedQuoteLine ──< NormalizedQuoteLine >── RFQLine
+QuestionnaireResponse ──> QualificationDecision
+
+RFQVersion ──< AnalysisRun ──< AwardScenario ──< Allocation
+```
+
+`<` means “one record can have many of these.” Exact SQLModel class names and whether some records share a table are implementation choices, provided the behavior and history are preserved.
+
+## 3. Core entities
+
+### RFQ
+
+Represents a sourcing event independent of a particular draft or published version.
+
+- `id`: stable primary key
+- `title`, `objective`, `status`: draft, published, closed, or archived
+- `created_at`, `updated_at`
+
+### RFQVersion
+
+Immutable snapshot of requirements used to solicit and compare quotes.
+
+- `id`, `rfq_id`, `version_number`
+- `delivery_location`, `delivery_date`, `response_deadline`
+- `base_currency` (initial proposal: INR)
+- `commercial_basis` and explicit terms
+- `published_at`, `created_by`
+- `supersedes_version_id` (optional)
+
+Published content should not be edited in place. A material change creates a new version; submissions and analysis identify the version they answered.
+
+### RFQLine
+
+- `id`, `rfq_version_id`, stable `line_code`
+- canonical description and required specifications (for example dimensions, ply, material/strength)
+- requested quantity and canonical UOM
+- optional known conversion attributes, such as SKU-specific weight, only when supplied/approved
+- required delivery conditions and line-level evaluation constraints
+
+Do not populate unspecified weights or specifications with invented values.
+
+### RFQQuestion
+
+- `id`, `rfq_version_id`
+- question text, answer type, mandatory flag
+- expected answer or rule, if the buyer explicitly defines one
+- evidence-required flag and applicability
+
+### Vendor and Invitation
+
+`Vendor` contains a fictional or approved supplier identity. `Invitation` joins a vendor to an RFQ version and records channel, invitation status, and whether sending was simulated. A simulated status must not imply actual delivery.
+
+### Submission and Attachment
+
+`Submission` associates a vendor response with an RFQ version and revision:
+
+- `id`, `rfq_version_id`, `vendor_id`, revision number, received timestamp
+- status: received, processing, needs review, completed, or failed
+- supersedes/authoritative revision information
+
+`Attachment` stores a safe relative storage reference, original display name, detected media type, size, checksum where appropriate, attachment role, and parent submission. Never trust a client-provided path as a storage path.
+
+### ExtractionRun
+
+One processing attempt against a specific submission revision:
+
+- `id`, `submission_id`, status, started/completed timestamps
+- parser/version and model identifier
+- prompt/schema version
+- failure category and safe diagnostic message
+- accepted-data snapshot relationship where needed
+
+An unsuccessful run remains visible and does not erase earlier accepted output.
+
+### ExtractedQuoteLine
+
+One interpreted supplier quote candidate. Store the source value as provided, not just its normalized result.
+
+- `id`, `extraction_run_id`, source line identifier/description
+- raw quantity basis, raw unit price as decimal text or precise decimal representation
+- source currency, source UOM, quoted pack size where explicit
+- item-match candidate and match state
+- source reference (attachment plus page/sheet/cell/paragraph/image region where available)
+- field review state, validation issues, and extraction provenance
+
+An absent quote line is represented by no quote candidate plus a coverage status—not by a zero-priced record.
+
+### QuoteTerm
+
+Represents a commercial condition with its original wording, interpreted type/value, scope, applicability conditions, source reference, and review state. Examples include discount, freight, tax, MOQ, validity, lead time, and payment terms. Do not force prose into a numeric field if the meaning is unclear.
+
+### NormalizedQuoteLine and Conversion
+
+`NormalizedQuoteLine` links an accepted extracted quote to an RFQ line and stores derived values plus their inputs:
+
+- source quote and target RFQ line
+- conversion factor and its source/approval
+- FX rate, direction, source and as-of date or labeled demo assumption
+- normalized unit rate and extended amount
+- applicable discounts/charges and calculation version
+- comparison basis, calculation status, and unresolved blockers
+
+Raw quote data remains unchanged if the FX assumption or conversion changes. Recalculate a new derived snapshot.
+
+### QuestionnaireResponse and QualificationDecision
+
+`QuestionnaireResponse` stores the vendor's raw answer, interpreted answer, linked question, evidence, and review state. `QualificationDecision` stores the explicit rule result (`pass`, `fail`, or `pending`), rationale, reviewer, timestamp, and rule version. Document presence alone does not prove the document is valid.
+
+### ReviewIssue and AuditEvent
+
+`ReviewIssue` records a blocking or non-blocking issue, affected entity/field, severity, state, and resolution. `AuditEvent` captures who/what changed, before/after references, reason, timestamp, and relevant source or transformation. Avoid storing secrets or unnecessary full document contents in audit messages.
+
+### AnalysisRun, AwardScenario, Allocation
+
+`AnalysisRun` stores question/intent, RFQ version, accepted-data snapshot, applicable filters and assumptions, tool outputs, and timestamps.
+
+`AwardScenario` stores objective, constraints, eligibility policy, calculation version, completeness, totals, and approval state.
+
+`Allocation` links an award scenario to a requested RFQ line, vendor, accepted quote, quantity, calculated cost, and evidence reference. Unawarded lines must be represented explicitly in the scenario result.
+
+## 4. Data types and constraints
+
+- Use decimal-safe storage/calculation for currency and quantities; do not use binary floating-point for money arithmetic.
+- Store currency codes and UOM identifiers explicitly. A label such as “box” is not a conversion factor.
+- Store raw source strings even when a parsed numeric value is available.
+- Validate positive quantities and conversion factors where applicable, but permit zero only when business meaning is explicit.
+- Use foreign keys and uniqueness constraints for stable RFQ line codes within a version, vendor invitation membership, and revision numbering.
+- Use UTC timestamps internally and present local time consistently in the UI.
+- Retain enough provenance to reproduce derived values without requiring the AI to re-extract unchanged sources.
+
+## 5. Snapshot and revision behavior
+
+An analysis/award must refer to the RFQ version and accepted source revisions it used. When a quote, qualification decision, FX assumption, or accepted correction changes, create or invalidate a derived snapshot; do not silently make an old export appear current. The UI should tell the buyer when a saved scenario is stale.
+
+## 6. Data lifecycle and privacy
+
+The local prototype stores original uploads, so file retention and deletion behavior must be explicit before real supplier files are used. Synthetic fixtures should be clearly identified. Do not commit local databases, uploads, credentials, or confidential supplier data.
