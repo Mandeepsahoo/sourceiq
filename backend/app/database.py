@@ -128,6 +128,38 @@ def initialize_database(engine: Engine) -> None:
             with engine.begin() as connection:
                 connection.execute(text("ALTER TABLE rfx_conversation_message ADD COLUMN turn_feedback_json TEXT"))
     SQLModel.metadata.create_all(engine)
+    if engine.dialect.name == "sqlite":
+        with engine.begin() as connection:
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            columns = {column["name"] for column in inspect(connection).get_columns("rfx_version")}
+            for name, length in (("snapshot_title", 160), ("snapshot_objective", 2000),
+                                 ("snapshot_category", 100), ("revision_reason", 1000)):
+                if name not in columns:
+                    connection.exec_driver_sql(f"ALTER TABLE rfx_version ADD COLUMN {name} VARCHAR({length})")
+            for name, definition in {
+                "buyer_private_notes": "TEXT NOT NULL DEFAULT ''",
+                "procurement_basis_json": "TEXT",
+                "unresolved_requirements_json": "TEXT NOT NULL DEFAULT '[]'",
+            }.items():
+                if name not in columns:
+                    connection.exec_driver_sql(f"ALTER TABLE rfx_version ADD COLUMN {name} {definition}")
+            invitation_columns = {column["name"] for column in inspect(connection).get_columns("invitation")}
+            if "dispatch_attempts" not in invitation_columns:
+                connection.exec_driver_sql("ALTER TABLE invitation ADD COLUMN dispatch_attempts INTEGER NOT NULL DEFAULT 0")
+            if "dispatch_error" not in invitation_columns:
+                connection.exec_driver_sql("ALTER TABLE invitation ADD COLUMN dispatch_error VARCHAR(500)")
+            extraction_columns = {column["name"] for column in inspect(connection).get_columns("extraction_source_run")}
+            for name, kind in (("progressed_at", "DATETIME"), ("completed_batches", "INTEGER"), ("total_batches", "INTEGER")):
+                if name not in extraction_columns:
+                    connection.exec_driver_sql(f"ALTER TABLE extraction_source_run ADD COLUMN {name} {kind}")
+            if {"published_at", "event_id"} <= columns:
+                connection.exec_driver_sql(
+                    "UPDATE rfx_version SET "
+                    "snapshot_title = (SELECT title FROM sourcingevent WHERE id = rfx_version.event_id), "
+                    "snapshot_objective = (SELECT objective FROM sourcingevent WHERE id = rfx_version.event_id), "
+                    "snapshot_category = (SELECT category FROM sourcingevent WHERE id = rfx_version.event_id) "
+                    "WHERE published_at IS NOT NULL AND snapshot_title IS NULL"
+                )
     if engine.dialect.name == "sqlite" and inspect(engine).has_table("rfx_buyer_turn"):
         with engine.begin() as connection:
             connection.exec_driver_sql("BEGIN IMMEDIATE")

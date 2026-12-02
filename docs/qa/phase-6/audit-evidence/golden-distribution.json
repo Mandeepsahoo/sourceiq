@@ -1,0 +1,11 @@
+{
+  "published_version": 2,
+  "canonical_rows": 30,
+  "package_duplicates": 0,
+  "fabricated_rows": 0,
+  "recipients": 5,
+  "open_budget_leaks": 5,
+  "response_deadline": "2026-12-10T12:30:00Z",
+  "dashboard_invitation_records": 5,
+  "pre_audit_outbox": 5
+}

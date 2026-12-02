@@ -4,7 +4,7 @@ from typing import Optional
 from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime
-from sqlalchemy import CheckConstraint, Column, LargeBinary, Numeric, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, Column, Index, LargeBinary, Numeric, Text, UniqueConstraint, text
 from sqlmodel import Field, SQLModel
 
 from app.sql_types import UTCDateTime
@@ -62,6 +62,9 @@ class RFxVersion(SQLModel, table=True):
     )
     commercial_basis: str = Field(default="pre_tax_material_cost", max_length=100)
     commercial_terms: str = Field(default="", max_length=5000)
+    buyer_private_notes: str = Field(default="", sa_column=Column(Text, nullable=False))
+    procurement_basis_json: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    unresolved_requirements_json: str = Field(default="[]", sa_column=Column(Text, nullable=False))
     field_provenance_json: str = Field(default="{}", max_length=20000)
     published_at: AwareDatetime | None = Field(
         default=None, sa_column=Column(UTCDateTime(), nullable=True)
@@ -69,6 +72,10 @@ class RFxVersion(SQLModel, table=True):
     supersedes_version_id: Optional[UUID] = Field(
         default=None, foreign_key="rfx_version.id"
     )
+    snapshot_title: str | None = Field(default=None, max_length=160)
+    snapshot_objective: str | None = Field(default=None, max_length=2000)
+    snapshot_category: str | None = Field(default=None, max_length=100)
+    revision_reason: str | None = Field(default=None, max_length=1000)
     created_at: AwareDatetime = Field(
         default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
     )
@@ -233,6 +240,8 @@ class Invitation(SQLModel, table=True):
     vendor_id: UUID = Field(foreign_key="vendor.id", index=True)
     channel: str = Field(default="simulated_email", max_length=40)
     status: str = Field(default="draft", max_length=24)
+    dispatch_attempts: int = Field(default=0, ge=0)
+    dispatch_error: str | None = Field(default=None, max_length=500)
     is_simulated: bool = Field(default=True)
     created_at: AwareDatetime = Field(
         default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
@@ -277,6 +286,45 @@ class Attachment(SQLModel, table=True):
     )
 
 
+class MailboxMessage(SQLModel, table=True):
+    __tablename__ = "mailbox_message"
+    __table_args__ = (
+        UniqueConstraint("event_id", "transport", "message_key", name="uq_mailbox_identity"),
+        UniqueConstraint("event_id", "source_message_id", name="uq_mailbox_source_identity"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    vendor_id: UUID | None = Field(default=None, foreign_key="vendor.id", index=True)
+    invitation_id: UUID | None = Field(default=None, foreign_key="invitation.id", index=True)
+    submission_id: UUID | None = Field(default=None, foreign_key="submission.id", unique=True)
+    in_reply_to_id: UUID | None = Field(default=None, foreign_key="mailbox_message.id")
+    direction: str = Field(max_length=12)
+    transport: str = Field(max_length=24)
+    message_key: str = Field(max_length=100)
+    source_message_id: str | None = Field(default=None, max_length=255)
+    sender: str = Field(default="", max_length=320)
+    recipient: str = Field(default="", max_length=320)
+    subject: str = Field(max_length=300)
+    body: str = Field(default="", sa_column=Column(Text, nullable=False))
+    payload_sha256: str = Field(default="", max_length=64)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class MailboxDocument(SQLModel, table=True):
+    __tablename__ = "mailbox_document"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    message_id: UUID = Field(foreign_key="mailbox_message.id", index=True)
+    original_filename: str = Field(max_length=255)
+    media_type: str = Field(max_length=120)
+    size_bytes: int = Field(ge=1)
+    sha256: str = Field(index=True, max_length=64)
+    role: str = Field(default="supplier_response", max_length=40)
+    duplicate: bool = Field(default=False)
+
+
 class ExtractionRun(SQLModel, table=True):
     __tablename__ = "extraction_run"
 
@@ -294,6 +342,34 @@ class ExtractionRun(SQLModel, table=True):
     completed_at: AwareDatetime | None = Field(
         default=None, sa_column=Column(UTCDateTime(), nullable=True)
     )
+
+
+class ExtractionSourceRun(SQLModel, table=True):
+    __tablename__ = "extraction_source_run"
+    __table_args__ = (
+        Index("uq_extraction_source_active", "submission_id", "source_id", "config_sha256",
+              unique=True, sqlite_where=text("owner IS NOT NULL")),
+    )
+
+    run_id: UUID = Field(foreign_key="extraction_run.id", primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    source_id: UUID = Field(index=True)
+    source_sha256: str = Field(max_length=64)
+    physical_format: str = Field(max_length=32)
+    config_sha256: str = Field(max_length=64)
+    schema_version: str = Field(max_length=64)
+    prompt_version: str = Field(max_length=64)
+    owner: str | None = Field(default=None, max_length=150)
+    predecessor_run_id: UUID | None = Field(default=None, foreign_key="extraction_run.id")
+    queued_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+    progressed_at: AwareDatetime | None = Field(default=None, sa_column=Column(UTCDateTime(), nullable=True))
+    completed_batches: int | None = None
+    total_batches: int | None = None
+    parsed_json: str | None = Field(default=None, sa_column=Column(Text))
+    raw_attempts_json: str | None = Field(default=None, sa_column=Column(Text))
+    extraction_json: str | None = Field(default=None, sa_column=Column(Text))
+    evidence_json: str = Field(default="[]", sa_column=Column(Text, nullable=False))
+    issues_json: str = Field(default="[]", sa_column=Column(Text, nullable=False))
 
 
 class ExtractedQuoteLine(SQLModel, table=True):
@@ -511,6 +587,7 @@ class SourcingEventRead(SQLModel):
     status: str
     created_at: AwareDatetime
     has_rfx: bool = False
+    has_published_rfx: bool = False
 
 
 class HealthRead(SQLModel):

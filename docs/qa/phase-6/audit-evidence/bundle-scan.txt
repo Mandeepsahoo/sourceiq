@@ -1,0 +1,1 @@
+Scanned 3 built assets; configured credential and direct provider hostname were absent.

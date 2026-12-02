@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
 export interface HealthStatus {
   status: string;
@@ -11,6 +11,7 @@ export interface SourcingEvent {
   status: string;
   created_at: string;
   has_rfx: boolean;
+  has_published_rfx: boolean;
 }
 
 export interface DraftLine {
@@ -48,6 +49,16 @@ export interface DraftQuestion {
   prompt: string;
   answer_type: string;
   mandatory: boolean;
+  evidence_required?: boolean;
+  evaluation_rule?: string;
+}
+
+export interface ProcurementBasis {
+  quantity_period: "annual" | "contract" | "one_time";
+  contract_months: number | null;
+  broader_annual_quantity: string | null;
+  quantities_are_estimates: boolean;
+  allocations: Array<{ location: string; percent: string }>;
 }
 
 export interface ComposerAttachment {
@@ -74,6 +85,9 @@ export interface RfxConversation {
     response_deadline: string | null;
     base_currency: string;
     commercial_terms: string;
+    buyer_private_notes?: string;
+    procurement_basis?: ProcurementBasis | null;
+    unresolved_requirements?: string[];
   };
   line_items: DraftLine[];
   questionnaire: DraftQuestion[];
@@ -108,13 +122,13 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
         ...init?.headers,
       },
     });
@@ -124,15 +138,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as
-      | { error?: { message?: string } }
+      | { error?: { message?: string; details?: Array<{ field: string; message: string }> | null } }
       | null;
     throw new ApiError(
-      body?.error?.message ?? `The request failed (${response.status}).`,
+      body?.error?.details?.map((detail) => `${detail.field.replace(/^body\./, "").replaceAll("_", " ")} · ${detail.message}`).join("\n")
+        || body?.error?.message || `The request failed (${response.status}).`,
       response.status,
     );
   }
 
-  return (await response.json()) as T;
+  return response.status === 204 ? undefined as T : (await response.json()) as T;
 }
 
 export const sourceIqApi = {

@@ -1,0 +1,111 @@
+Pass A04 Isolated Vite UI proxy served the actual backend API health route
+Pass P01,P23 RFx screen has the co-pilot entry point and helpful empty state
+Pass Q01 Warm RFx reload through browser and CLI took 0.902s
+Pass B01,P02,P12 Enter produced one buyer turn and a packaging draft title
+Pass B02,B03,B08,B12,P03 Browser detailed RFx persisted 14/14 supported field groups
+Pass D02,Q04 Deadline saved as 2026-12-10T12:30:00+00:00; detailed UI turn 9.93s
+Pass E01,E13,E14 Browser duration: requested value=True, unrelated fields stable=True
+Pass Q03 Browser simple modification took 7.973s
+Pass E02 Browser payment: requested value=True, unrelated fields stable=True
+Pass E03 Browser location: requested value=True, unrelated fields stable=True
+Pass D09 Browser deadline: requested value=True, unrelated fields stable=True
+Pass F04 Browser questionnaire add: 10 to 11 questions, 3 mandatory
+Pass F07 Browser questionnaire mandatory: 11 to 11 questions, 4 mandatory
+Pass F05 Browser questionnaire remove: 11 to 10 questions, 4 mandatory
+Pass P07,F15 Questionnaire screen rendered questions and mandatory controls; persistence also checked on refresh
+Pass G02,G03,G04,G05,G13,G23,P08,P22 Staging preserved prompt and draft; Send disabled during upload=True
+Pass Q02 Small XLSX staging through real browser took 2.291s including the QA's 2s observable transfer delay
+Pass G06,G07 Remove and re-upload changed only the staged attachment
+Pass G09,G10,G11,G14,L12,P11 Double-click produced one buyer/assistant pair; stored attachment IDs matched composer metadata
+Pass H02,H03,H04,H05,H06,H07,H08,H38,H39,H40,L04,P05,P24,Q05 Browser import 30/30 exact rows in 5.628s, other draft fields unchanged
+Pass J12,K04,K05,K06,M10 Compared summary with saved term, payment, locations, item count, cutoff, budget and mandatory criteria
+Pass M01,M02,K13 Browser unavailable historical prices/suppliers query
+Pass G19,L05,F15 Browser refresh returned the same saved conversation, line items, questionnaire and attachment links
+1:16:04 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:04 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:05 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:05 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:05 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:05 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:05 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:06 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:06 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:06 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:06 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:06 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:07 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:07 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:07 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:07 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:07 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:08 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:08 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:08 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:08 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:08 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:09 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:09 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:09 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+1:16:09 PM [vite] http proxy error: /api/health
+Error: connect ECONNREFUSED 127.0.0.1:56051
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16)
+Pass A06,A09,D10,K08,L08 Isolated backend process restarted, browser reopened the same draft and exact saved snapshot
+Pass M08,M09 Checked review-only snapshot and whether the final assessment recognized readiness blockers
+Pass P18 Viewport 1920x1080, document width 1920, Send exists
+Pass P19 Viewport 1366x768, document width 1366, Send exists
+Pass P20 Viewport 390x844, document width 390, Send exists
+Pass P16 Browser error log inspected
+Pass L09 Checked that the saved RFx row had an explicit reopen link
+Pass P14 Navigating away and back in the same tab retained the saved draft
+Pass L06,L07,L09 Fresh browser opened the same golden RFx from the event list after the frontend restart
+Pass K08 The reopened draft accepted a read-only line count question and retained the original snapshot

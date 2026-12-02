@@ -155,7 +155,8 @@ export function EventsPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-xs text-slate-500">{readableDate(event.created_at)}</td>
-                    <td className="px-6 py-4 text-right text-slate-400">
+                    <td className="space-x-3 px-6 py-4 text-right text-slate-400">
+                      {event.has_published_rfx && <Link to={`/events/${event.id}/distribution`} className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline">Distribution</Link>}
                       {event.has_rfx && (
                         <Link to={"/events/" + event.id} className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline">
                           Open RFx <ArrowRight size={16} aria-hidden />

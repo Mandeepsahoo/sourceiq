@@ -11,7 +11,9 @@ from sqlmodel import Session, select
 
 from app.config import Settings
 from app.database import create_database_engine, initialize_database
-from app.models import HealthRead, RFxConversation, SourcingEvent, SourcingEventCreate, SourcingEventRead
+from app.distribution import router as distribution_router
+from app.extraction_jobs import router as extraction_router
+from app.models import HealthRead, RFxConversation, RFxVersion, SourcingEvent, SourcingEventCreate, SourcingEventRead
 from app.rfx_copilot import router as rfx_copilot_router
 
 logger = logging.getLogger("sourceiq.api")
@@ -51,6 +53,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = engine
     app.state.settings = app_settings
     app.include_router(rfx_copilot_router)
+    app.include_router(distribution_router)
+    app.include_router(extraction_router)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=app_settings.cors_origins,
@@ -98,8 +102,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def list_events():
         with Session(engine) as session:
             has_rfx = select(RFxConversation.id).where(RFxConversation.event_id == SourcingEvent.id).exists()
-            rows = session.exec(select(SourcingEvent, has_rfx).order_by(SourcingEvent.created_at.desc()))
-            return [SourcingEventRead.model_validate(event, update={"has_rfx": linked}) for event, linked in rows]
+            has_published = select(RFxVersion.id).where(RFxVersion.event_id == SourcingEvent.id, RFxVersion.published_at.is_not(None)).exists()
+            rows = session.exec(select(SourcingEvent, has_rfx, has_published).order_by(SourcingEvent.created_at.desc()))
+            return [SourcingEventRead.model_validate(event, update={"has_rfx": linked, "has_published_rfx": published})
+                    for event, linked, published in rows]
 
     @app.post(
         "/api/events",

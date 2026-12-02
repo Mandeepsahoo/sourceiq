@@ -14,8 +14,10 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173"]
     openai_api_key: SecretStr | None = None
     openai_model: str | None = None
+    extraction_openai_model: str | None = None
     rfx_business_timezone: str = "Asia/Kolkata"
     rfx_date_only_deadline_hour: int = Field(default=17, ge=0, le=23)
+    supplier_storage_dir: Path | None = None
 
     model_config = SettingsConfigDict(
         env_file=REPOSITORY_ROOT / ".env",

@@ -1,0 +1,5042 @@
+[
+  {
+    "id": "A01",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Backend starts successfully.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A02",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Frontend starts successfully.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A03",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Frontend communicates with the correct backend.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A04",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Existing health endpoints respond correctly.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A05",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Application connects to the intended SQLite database.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A06",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Database path remains consistent across startup methods.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A07",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Existing Phase 5 records are accessible.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A08",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Startup scripts handle already-running processes safely.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A09",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Application restart does not create a new empty database unintentionally.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A10",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Database schema initialization or migration preserves existing data.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A11",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Required environment variables are loaded correctly.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A12",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Secrets are not exposed in frontend bundles or browser responses.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A13",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Distribution configuration clearly identifies simulated or real execution mode.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "A14",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Missing distribution configuration produces an actionable error.",
+    "priority": "P1",
+    "component": "Development services / SQLite startup",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "A15",
+    "suite": "Environment, Application Startup and Configuration",
+    "requirement": "Application can recover after a controlled backend restart.",
+    "priority": "P0",
+    "component": "Development services / SQLite startup",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "B01",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Create a new RFQ through natural-language conversation.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B02",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Generate a structured RFQ from a detailed buyer brief.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B03",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Modify contract duration conversationally.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B04",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Modify payment terms conversationally.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B05",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Modify delivery locations conversationally.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B06",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Modify response deadline conversationally.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B07",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Add supplier questionnaire questions.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B08",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Change questionnaire mandatory status.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B09",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Remove questionnaire questions.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B10",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Upload a buyer requirement workbook without automatic message submission.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B11",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Remove and reattach a workbook.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B12",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Explicitly send a message with an attachment.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B13",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify that the backend receives the attachment.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B14",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify that the AI processing workflow receives the actual document contents.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B15",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Import all 30 original procurement line items.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B16",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify exact item-code preservation.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B17",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify exact quantity preservation.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B18",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify specification preservation.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B19",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Detect conflicting quantity requirements.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B20",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Request clarification for missing quantity basis.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B21",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Resolve quantity ambiguity using buyer instructions.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B22",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Preserve annual quantities while deriving contract-period estimates.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B23",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Preserve geographical allocation requirements.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B24",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Summarize the latest saved RFQ accurately.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B25",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Prevent unauthorized modification during read-only requests.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B26",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Prevent hallucinated suppliers and historical prices.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B27",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Preserve context after reopening an RFQ.",
+    "priority": "P1",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B28",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify isolation between independent RFQs.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B29",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify data persistence after application restart.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "B30",
+    "suite": "Phase 5 Regression Testing",
+    "requirement": "Verify actual OpenAI integration for the existing AI co-pilot.",
+    "priority": "P0",
+    "component": "Buyer RFx co-pilot / importer",
+    "classification": "Existing Phase 5 regression requirement"
+  },
+  {
+    "id": "C01",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Complete RFQ is correctly identified as ready for publication.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C02",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without a title is handled according to mandatory-field rules.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C03",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without procurement scope is handled correctly.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C04",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without line items cannot be published.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C05",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without delivery location cannot be published.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C06",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without base currency cannot be published.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C07",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without response deadline cannot be published.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C08",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ without required commercial terms cannot be published.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C09",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing negative quantities cannot be published.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C10",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing invalid units of measurement is handled correctly.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C11",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing duplicate item codes is handled according to defined policy.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C12",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing unresolved quantity discrepancies is blocked where required.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C13",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing unresolved critical specification ambiguity is handled correctly.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C14",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing invalid delivery allocation is blocked where allocation is required.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C15",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing an invalid response deadline cannot be published.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C16",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing an expired response deadline cannot be published.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C17",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing a response deadline after contract commencement is handled according to defined business rules.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C18",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "RFQ containing unsupported currency values is rejected.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C19",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Missing mandatory supplier qualification information is handled correctly.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C20",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Multiple publication blockers are displayed accurately.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C21",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Completed fields are not incorrectly reported as missing.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C22",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Correcting a missing field removes its corresponding blocker.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C23",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Removing a mandatory field causes its blocker to reappear.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C24",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Publication readiness validation does not modify RFQ data.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C25",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Frontend and backend readiness validation produce consistent outcomes.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C26",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Direct API requests cannot bypass mandatory publication validations.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C27",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "AI-generated publication readiness explanations match deterministic validation results.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C28",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Publication readiness is revalidated immediately before publication.",
+    "priority": "P0",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C29",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Changes made after preview are reflected in the final validation.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "C30",
+    "suite": "RFQ Publication Readiness Validation",
+    "requirement": "Validation errors are understandable and actionable for procurement buyers.",
+    "priority": "P1",
+    "component": "Buyer readiness / publication API",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D01",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Supplier-facing preview opens successfully.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D02",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays the correct RFQ reference.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D03",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays the correct procurement scope.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D04",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview contains all 30 unique line items.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D05",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves original item codes.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D06",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves item descriptions.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D07",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves technical specifications.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D08",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves dimensions.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D09",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves units of measurement.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D10",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview preserves original annual quantities.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D11",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays 588,000 PCS as the annual RFQ quantity.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D12",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays 882,000 PCS as the estimated contract-period quantity.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D13",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview does not incorrectly display 1,200,000 PCS as the quotation quantity.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D14",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview clearly identifies the quantity period.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D15",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview communicates that quantities are estimated rather than guaranteed.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D16",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays the correct delivery locations.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D17",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview communicates the correct geographical allocation.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D18",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays Net 60 payment terms.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D19",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays the correct contract duration.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D20",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays the correct response deadline and timezone.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D21",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview displays INR and permitted USD quotations correctly.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D22",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview communicates separate GST and freight requirements.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D23",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview communicates partial quotation and split-award eligibility.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D24",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview contains all supplier questionnaire questions.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D25",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview correctly identifies mandatory qualification criteria.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D26",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview includes required supporting-document instructions.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D27",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview allows suppliers to respond in their preferred format.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D28",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview excludes confidential internal buyer information.",
+    "priority": "P0",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D29",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview reflects the latest saved draft.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "D30",
+    "suite": "Supplier-Facing RFQ Preview",
+    "requirement": "Preview does not modify or publish the RFQ.",
+    "priority": "P1",
+    "component": "Invitation preview / issued snapshot",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E01",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "RFQ document generation completes successfully.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E02",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Generated document can be opened.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E03",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Generated document is not corrupted.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E04",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document filename is meaningful.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E05",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document identifies the RFQ reference.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E06",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document identifies the RFQ version.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E07",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document includes the correct issue date.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E08",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document includes all 30 line items.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E09",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document contains no duplicate line items.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E10",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Document contains no fabricated line items.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E11",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Item codes match the original buyer workbook.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E12",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Descriptions match the original buyer workbook.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E13",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Quantities match the original buyer workbook.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E14",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Units of measurement match the original buyer workbook.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E15",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Dimensions and technical specifications are preserved.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E16",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Annual and contract-period quantities are clearly distinguished.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E17",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Delivery allocation is communicated accurately.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E18",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Commercial terms match the approved RFQ.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E19",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Response deadline and timezone are accurate.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E20",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Supplier questionnaire is complete.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E21",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Mandatory qualification criteria are clearly identified.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E22",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Supporting-document requirements are communicated.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E23",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Quotation submission instructions are present.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E24",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Supplier response formats are not unnecessarily restricted.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E25",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Internal buyer budget is excluded unless explicitly approved.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E26",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Buyer-AI conversation history is excluded.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E27",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Competitor supplier information is excluded.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E28",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Long item descriptions are not truncated.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E29",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Long technical specifications remain readable.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E30",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Tables do not overflow or hide critical information.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E31",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Multi-page documents remain readable.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "E32",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Special characters and currency symbols render correctly.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E33",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Repeated document generation does not alter RFQ data.",
+    "priority": "P1",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E34",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "Generated published documents remain consistent with the approved RFQ version.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "E35",
+    "suite": "RFQ Document Generation and Export",
+    "requirement": "A generated supplier-facing document cannot silently change when the buyer draft changes.",
+    "priority": "P0",
+    "component": "Published RFx XLSX and TXT package",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F01",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Five distinct synthetic suppliers are available.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F02",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Each supplier has a unique identifier.",
+    "priority": "P0",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F03",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier names are correctly displayed.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F04",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier contact details match the synthetic fixtures.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F05",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier selection interface loads successfully.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F06",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Select one supplier.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F07",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Select multiple suppliers.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F08",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Select all five suppliers.",
+    "priority": "P0",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F09",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Deselect an individual supplier.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F10",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Reselect a previously deselected supplier.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F11",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Selected supplier count updates accurately.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F12",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Duplicate selection of the same supplier is prevented.",
+    "priority": "P0",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F13",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Unselected suppliers are not included in distribution.",
+    "priority": "P0",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F14",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Selected supplier information persists where required.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F15",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier selection remains correct after refresh.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F16",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Invalid supplier identifiers are rejected.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F17",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Nonexistent suppliers cannot be invited.",
+    "priority": "P0",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F18",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Inactive suppliers are handled according to defined policy, if supported.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Optional implemented functionality"
+  },
+  {
+    "id": "F19",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Invalid email addresses are handled correctly.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F20",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Missing mandatory contact details are handled correctly.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F21",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Duplicate supplier records are handled correctly, if supplier creation is supported.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F22",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier changes do not corrupt existing invitation records.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F23",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier selection for one RFQ does not affect another RFQ.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F24",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Publishing without selected suppliers follows the defined publication/distribution workflow.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "F25",
+    "suite": "Supplier Master and Supplier Selection",
+    "requirement": "Supplier selection cannot be manipulated to invite unintended recipients.",
+    "priority": "P1",
+    "component": "Vendor master / selection UI",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G01",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publish action is available for an eligible RFQ.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G02",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publish action is unavailable or blocked for an invalid RFQ.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G03",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Buyer receives a clear publication confirmation.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G04",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication confirmation identifies the correct RFQ.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G05",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication confirmation displays the correct supplier count, where applicable.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "G06",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Cancelling publication leaves the RFQ unchanged.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G07",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Explicit buyer confirmation publishes the RFQ successfully.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G08",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published RFQ receives the correct lifecycle status.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G09",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication timestamp is persisted.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G10",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published RFQ reference is unique and traceable.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G11",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published snapshot contains all 30 line items.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G12",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published snapshot contains correct commercial terms.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G13",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published snapshot contains the complete questionnaire.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G14",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published snapshot preserves quantity basis and geographical allocation.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G15",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Double-clicking Publish does not create duplicate publications.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G16",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Repeated identical publication requests are handled idempotently.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G17",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Refreshing during publication does not create duplicate events.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G18",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Network interruption during publication is handled safely.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G19",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Database failure during publication does not create a partially published RFQ.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G20",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication failure preserves the existing draft.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G21",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "AI co-pilot cannot independently publish an RFQ without explicit buyer approval.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G22",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "A read-only AI review request cannot trigger publication.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G23",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Direct API calls cannot bypass publication prerequisites.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G24",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Stale frontend state cannot publish an outdated draft silently.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G25",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Concurrent edits during publication are handled safely.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G26",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Published status is not displayed before successful persistence.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G27",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication success feedback matches the actual backend result.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G28",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication does not unexpectedly distribute invitations when the workflow requires a separate dispatch action.",
+    "priority": "P0",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G29",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "Publication and distribution remain distinguishable where they are separate operations.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "G30",
+    "suite": "RFQ Publication and Buyer Approval",
+    "requirement": "The published RFQ can be reopened successfully.",
+    "priority": "P1",
+    "component": "Buyer confirmation / publish route",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H01",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published RFQ has an identifiable version.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H02",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version matches the buyer-approved draft.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H03",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version contains all associated line items.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H04",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version contains the associated questionnaire.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H05",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version contains the approved commercial terms.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H06",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version contains approved quantity assumptions.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H07",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version contains the correct delivery requirements.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H08",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version is protected from silent modification.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H09",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Manual editing cannot silently overwrite published requirements.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H10",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "AI conversational editing cannot silently overwrite published requirements.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H11",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Direct API updates cannot silently overwrite published requirements.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H12",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Changes to a separate draft do not modify the published snapshot.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H13",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Original supplier-facing artifacts remain traceable.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H14",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Supplier invitations reference the correct published RFQ version.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H15",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Regenerated supplier-facing artifacts match the correct version.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H16",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published version survives application restart.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H17",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Concurrent modification attempts do not corrupt version integrity.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H18",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Amendment creates a new version if amendment functionality is supported.",
+    "priority": "P0",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H19",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Previous versions remain available if version history is supported.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H20",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Suppliers receive updated requirements only through the defined amendment process.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H21",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Existing supplier responses can remain associated with the version they quoted against in future phases.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H22",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "If amendments are not implemented, the product prevents unsupported post-publication changes.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "H23",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Version identifiers remain consistent across frontend, backend and database.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "H24",
+    "suite": "RFQ Versioning and Published Snapshot Integrity",
+    "requirement": "Published snapshot integrity can be independently verified.",
+    "priority": "P1",
+    "component": "RFxVersion / revisions",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I01",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation generation succeeds for one supplier.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I02",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation generation succeeds for all five selected suppliers.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I03",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Exactly five intended suppliers receive distribution records.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I04",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Each invitation has a unique identifier.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I05",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Each invitation references the correct supplier.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I06",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Each invitation references the correct sourcing event.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I07",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Each invitation references the correct published RFQ version.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I08",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation recipient details are accurate.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I09",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation subject identifies the sourcing event.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I10",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation body identifies the procurement requirement.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I11",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation communicates the correct response deadline.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I12",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation communicates the correct quotation quantity basis.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I13",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation communicates the correct delivery locations.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I14",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation contains the correct RFQ document, payload or access link.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I15",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation communicates quotation submission instructions.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I16",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation allows supplier-preferred response formats.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I17",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation communicates supporting-document requirements.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I18",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation does not expose internal buyer budget.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I19",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation does not expose buyer-AI conversation history.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I20",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation does not expose competitor supplier details.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I21",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Unselected suppliers receive no invitations.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I22",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Duplicate supplier invitations are prevented.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I23",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Repeated distribution requests are handled idempotently.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I24",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution cannot occur against an invalid or unauthorized RFQ.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I25",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution references the approved published snapshot.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I26",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution mode is accurately identified as simulated or real.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I27",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Simulated distribution does not send actual external emails.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I28",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Simulated outbox contains complete, inspectable invitation payloads.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I29",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Real delivery is not claimed without delivery evidence.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I30",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution timestamps are recorded accurately.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I31",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution channel is recorded accurately.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I32",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "All five invitation records remain accessible after refresh.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I33",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "All five invitation records remain accessible after restart.",
+    "priority": "P0",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I34",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Distribution does not modify procurement requirements.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "I35",
+    "suite": "Supplier Invitation and Distribution",
+    "requirement": "Invitation generation supports the subsequent supplier response ingestion workflow.",
+    "priority": "P1",
+    "component": "Simulated outbox / invitations",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J01",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier can access the intended RFQ requirements.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J02",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees the correct RFQ reference.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J03",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees the correct published version.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J04",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees the complete procurement scope.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J05",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees all 30 line items.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J06",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees the correct quantities.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J07",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the annual quotation basis.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J08",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the estimated 18-month contract volume.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J09",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the delivery locations.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J10",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the freight quotation requirements.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J11",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the applicable commercial terms.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J12",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier sees the complete questionnaire.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J13",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier can identify mandatory qualification requirements.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J14",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier understands the required supporting documents.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J15",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier can identify the submission channel.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J16",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier can identify the submission deadline.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J17",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is permitted to quote in Excel format.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J18",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is permitted to quote in PDF format.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J19",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is permitted to quote in Word format.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J20",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is permitted to submit a legible quotation photograph or scan.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J21",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is permitted to submit an unstructured email quotation.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J22",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier is not forced into a standardized quotation template.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J23",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Partial quotations are communicated accurately.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J24",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Location-specific quotations are communicated accurately.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J25",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier cannot access confidential buyer-only information.",
+    "priority": "P0",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "J26",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier cannot access competitor information.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "J27",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier cannot modify buyer procurement requirements.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "J28",
+    "suite": "Supplier-Facing Experience",
+    "requirement": "Supplier-facing content remains consistent with the published RFQ.",
+    "priority": "P1",
+    "component": "Supplier artifacts / raw intake",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K01",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Buyer can see the selected supplier count.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K02",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Buyer can see individual supplier invitation records.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K03",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Invitation status is maintained independently for each supplier.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K04",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Queued status is accurate where supported.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "K05",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Dispatched status reflects actual or simulated dispatch.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K06",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Delivered status is used only when supported by delivery evidence.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K07",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Failed status reflects an actual or deliberately injected failure.",
+    "priority": "P0",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K08",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Responded status is not shown before a supplier response exists.",
+    "priority": "P0",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K09",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Invitation timestamps are accurate.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K10",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Status counts reconcile with individual invitation records.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K11",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Status changes appear correctly after refresh.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K12",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Status changes appear correctly after reopening the event.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K13",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Invitation status is not confused with RFQ lifecycle status.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K14",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Partial distribution success is accurately represented.",
+    "priority": "P0",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K15",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Failed invitation reasons are visible or retrievable.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K16",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Retry eligibility is displayed accurately.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K17",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Successful invitation records are not incorrectly marked failed.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K18",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Failed invitation records are not incorrectly marked successful.",
+    "priority": "P0",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K19",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Dashboard summary matches backend and database state.",
+    "priority": "P0",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "K20",
+    "suite": "Invitation Status Tracking",
+    "requirement": "Invitation status remains accurate after application restart.",
+    "priority": "P1",
+    "component": "Invitation tracker",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L01",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution fails for one supplier while others succeed.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L02",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution fails for all selected suppliers.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L03",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Invalid supplier contact details produce a meaningful error.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L04",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution service unavailability is handled safely.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L05",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution timeout is handled safely.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L06",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution interruption does not corrupt the RFQ.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L07",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution failure does not delete the published RFQ.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L08",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Successful supplier invitations remain unaffected by another supplier's failure.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L09",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Failed invitation can be retried.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L10",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Retry targets only the intended failed supplier.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L11",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Retry does not resend to previously successful suppliers.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L12",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Successful retry updates the correct invitation record.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L13",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Failed retry preserves the correct failure status.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L14",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Multiple retry attempts do not create duplicate logical invitations.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L15",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Double-clicking the dispatch action does not duplicate invitations.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L16",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Repeated API requests do not duplicate invitations.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L17",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Concurrent dispatch requests are handled safely.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L18",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Refresh during dispatch does not trigger additional dispatches.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L19",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Browser restart during dispatch does not corrupt invitation state.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L20",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Backend restart during dispatch is handled according to defined recovery policy.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L21",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Database failure during invitation creation is handled transactionally.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L22",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Failure after dispatch but before status persistence is handled without misleading success claims.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L23",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Retry behaviour is bounded and does not create uncontrolled loops.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L24",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Failed invitation errors are actionable.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L25",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Technical stack traces are not exposed to buyers.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L26",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Invitation attempts remain traceable.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L27",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Final invitation counts reconcile with intended recipients.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L28",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Recovery does not modify the published RFQ snapshot.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L29",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "Distribution failure does not accidentally change the RFQ into an unrelated lifecycle state.",
+    "priority": "P1",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "L30",
+    "suite": "Distribution Failure Handling, Retry and Idempotency",
+    "requirement": "The buyer can recover from a partial distribution failure without recreating the sourcing event.",
+    "priority": "P0",
+    "component": "Dispatch transaction / retry",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M01",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Response deadline is displayed correctly in the buyer interface.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M02",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Response deadline is displayed correctly in supplier-facing artifacts.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M03",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Response deadline is displayed correctly in invitations.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M04",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline is stored with valid timezone semantics.",
+    "priority": "P0",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M05",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline of 15 December 2026, 5 PM IST corresponds to 15 December 2026, 11:30 AM UTC.",
+    "priority": "P0",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M06",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline survives serialization and deserialization.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M07",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline remains correct after application restart.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M08",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Invalid calendar dates are rejected.",
+    "priority": "P0",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M09",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Expired deadlines are rejected at publication where required.",
+    "priority": "P0",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M10",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Future deadlines are accepted.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M11",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline boundary behaviour is tested using a controlled clock.",
+    "priority": "P0",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M12",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline expiry does not silently change historical RFQ data.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M13",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline extension follows the defined amendment policy, if supported.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Optional implemented functionality"
+  },
+  {
+    "id": "M14",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Supplier-facing deadline remains consistent with the published version.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M15",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Timezone-naive datetime values do not produce unhandled server errors.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M16",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Deadline comparisons use consistent timezone semantics.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M17",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Late-response handling policy is documented for the next phase.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "M18",
+    "suite": "Response Deadline, Timezone and Expiry",
+    "requirement": "Changing the application timezone does not incorrectly shift the intended deadline.",
+    "priority": "P1",
+    "component": "UTC deadline / rendering",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N01",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "New RFQ begins in the correct draft state.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N02",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Incomplete RFQ remains in draft.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N03",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Valid RFQ is eligible for publication.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N04",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Successful publication updates the event state.",
+    "priority": "P0",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N05",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Failed publication does not update the event to published.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N06",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Published RFQ appears in the sourcing dashboard.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N07",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Published RFQ can be reopened.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N08",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Invitation dispatch state remains distinguishable from RFQ publication state.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N09",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Partial distribution failure is represented accurately.",
+    "priority": "P0",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N10",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Invalid lifecycle transitions are rejected.",
+    "priority": "P0",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N11",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Duplicate publication transitions are prevented.",
+    "priority": "P0",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N12",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Published RFQ cannot silently revert to draft.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N13",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Cancelled publication confirmation does not change lifecycle state.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N14",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Cancelled sourcing event follows the defined policy, if supported.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "N15",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Expired sourcing event follows the defined policy, if supported.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Optional implemented functionality"
+  },
+  {
+    "id": "N16",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Event counts reconcile across dashboard and database.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N17",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Lifecycle state remains correct after refresh.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N18",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Lifecycle state remains correct after restart.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N19",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Independent RFQs maintain independent lifecycle states.",
+    "priority": "P0",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N20",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Future evaluation and award states cannot be reached prematurely.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N21",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "AI requests cannot trigger unauthorized lifecycle transitions.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "N22",
+    "suite": "RFQ Lifecycle and State Management",
+    "requirement": "Direct API requests cannot bypass lifecycle transition rules.",
+    "priority": "P1",
+    "component": "SourcingEvent / RFxVersion lifecycle",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O01",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Published RFQ record is persisted successfully.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O02",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Published RFQ version is persisted successfully.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O03",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Published snapshot contains all expected line-item relationships.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O04",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Published snapshot contains all questionnaire relationships.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O05",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Supplier selection records are persisted.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O06",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Supplier invitation records are persisted.",
+    "priority": "P0",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O07",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invitation records reference valid supplier identifiers.",
+    "priority": "P0",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O08",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invitation records reference valid RFQ identifiers.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O09",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invitation records reference the correct published version.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O10",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invitation timestamps are persisted.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O11",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invitation status is persisted.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O12",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Failure reasons are persisted where required.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O13",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Retry information is persisted where required.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O14",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Audit records reference the correct event.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O15",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Invalid foreign-key relationships are prevented.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O16",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Orphaned invitation records are prevented.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O17",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Orphaned published snapshots are prevented.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O18",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Duplicate logical invitation records are prevented.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O19",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Duplicate published version identifiers are prevented.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O20",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Failed transactions roll back safely.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O21",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Original buyer line items remain unchanged after publication.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O22",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Original buyer line items remain unchanged after distribution.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O23",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Original annual quantities remain unchanged.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O24",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Questionnaire data remains unchanged.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O25",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Commercial terms remain unchanged.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O26",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Data survives browser refresh.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O27",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Data survives browser restart.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O28",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Data survives frontend restart.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O29",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Data survives backend restart.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O30",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Data survives normal application shutdown and startup.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O31",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Existing Phase 5 records survive schema changes.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O32",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Concurrent operations do not create inconsistent records.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O33",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Database state matches API responses.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O34",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Database state matches frontend state.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "O35",
+    "suite": "Database Integrity, Persistence and Relationships",
+    "requirement": "Supplier-facing artifacts remain associated with the correct persisted snapshot.",
+    "priority": "P1",
+    "component": "SQLite / original storage / migration",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P01",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude internal buyer budget by default.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P02",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude internal negotiation strategy.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P03",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude private buyer notes.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P04",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude buyer-AI conversation history.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P05",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude internal AI processing metadata.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P06",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing artifacts exclude API credentials.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P07",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier A cannot access Supplier B's private invitation details where supplier access controls exist.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P08",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier A cannot access Supplier B's quotation information where applicable.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P09",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier cannot access unrelated sourcing events.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P10",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier cannot modify buyer RFQ requirements.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P11",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Invalid RFQ identifiers are handled safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P12",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Invalid supplier identifiers are handled safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P13",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Invalid invitation identifiers are handled safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P14",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Unauthorized publication requests are rejected where authorization is implemented.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P15",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Unauthorized distribution requests are rejected where authorization is implemented.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P16",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Malformed API payloads are rejected safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P17",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Unexpected payload fields cannot modify protected state.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P18",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "HTML and script-like input is safely rendered.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P19",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier names containing special characters are safely handled.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P20",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Email-header injection-like input is rejected or sanitized.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P21",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Unsafe document filenames are handled safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P22",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "File access cannot escape permitted storage boundaries.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P23",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "SQL-like input does not compromise application queries.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P24",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Oversized input is handled safely.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P25",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Sensitive environment variables are not exposed in API responses.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P26",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Sensitive environment variables are not exposed in browser bundles.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P27",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Error messages do not expose internal stack traces.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P28",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Logs do not expose credentials or unnecessary confidential information.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P29",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Supplier-facing links cannot silently grant access to unrelated RFQs.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "P30",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Invitation payloads contain only intended supplier-facing fields.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P31",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "CORS configuration matches the intended development architecture.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P32",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Access-control limitations of the local MVP are explicitly documented.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P33",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "No real supplier emails are dispatched during QA.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P34",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Simulated distribution cannot accidentally switch to real distribution without appropriate configuration.",
+    "priority": "P1",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "P35",
+    "suite": "Confidentiality, Authorization and Security",
+    "requirement": "Any discovered confidential data leakage is classified as a release-blocking defect.",
+    "priority": "P0",
+    "component": "API input and confidentiality boundaries",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q01",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Publication activity is recorded.",
+    "priority": "P0",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q02",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Publication timestamp is recorded.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q03",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Published RFQ version is identifiable.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q04",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Buyer identity is recorded where supported.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "Q05",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Supplier selection activity is recorded where supported.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Out-of-scope enhancement"
+  },
+  {
+    "id": "Q06",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Supplier invitation generation is recorded.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q07",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Supplier invitation dispatch is recorded.",
+    "priority": "P0",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q08",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Invitation failure is recorded.",
+    "priority": "P0",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q09",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Invitation retry is recorded.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q10",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Retry outcome is recorded.",
+    "priority": "P0",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q11",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Distribution channel is recorded.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q12",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Simulated distribution mode is identifiable.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q13",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Amendment activity is recorded where supported.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Optional implemented functionality"
+  },
+  {
+    "id": "Q14",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Historical activity is not silently overwritten.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q15",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit timestamps use consistent timezone semantics.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q16",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit records reference the correct RFQ.",
+    "priority": "P0",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q17",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit records reference the correct supplier where applicable.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q18",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit records remain available after application restart.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q19",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit records do not expose sensitive credentials.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "Q20",
+    "suite": "Audit Trail and Procurement Accountability",
+    "requirement": "Audit history supports reconstruction of the sourcing event journey.",
+    "priority": "P1",
+    "component": "AuditEvent / invitation receipts",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R01",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "RFQ retrieval returns the correct event.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R02",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "RFQ retrieval returns the correct structured requirements.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R03",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Publication readiness endpoint returns accurate validation results.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R04",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Publication endpoint validates mandatory requirements.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R05",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Publication endpoint handles invalid RFQ identifiers.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R06",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Publication endpoint handles duplicate requests.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R07",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Publication endpoint handles malformed payloads.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R08",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Supplier retrieval endpoint returns valid supplier records.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R09",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Supplier selection endpoint validates supplier identifiers.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R10",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Supplier selection endpoint prevents unintended duplicates.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R11",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Distribution endpoint references the correct published version.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R12",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Distribution endpoint rejects invalid event identifiers.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R13",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Distribution endpoint rejects invalid supplier identifiers.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R14",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Distribution endpoint handles empty supplier selection appropriately.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R15",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Distribution endpoint handles partial failures accurately.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R16",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Invitation retrieval returns the correct records.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R17",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Invitation status responses match persisted state.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R18",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Retry endpoint targets the intended invitation.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R19",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Retry endpoint handles already-successful invitations safely.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R20",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Retry endpoint handles nonexistent invitations.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R21",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Document generation endpoint returns the correct artifact.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R22",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Supplier-facing artifact retrieval returns the correct version.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R23",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API responses follow the documented schema.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R24",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API errors use appropriate HTTP status codes.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R25",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Business validation errors contain actionable messages.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R26",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API requests cannot bypass frontend restrictions.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R27",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API responses do not expose confidential fields.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R28",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API operations remain consistent under repeated requests.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R29",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API operations preserve transactional integrity.",
+    "priority": "P0",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R30",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Frontend handles backend error responses correctly.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R31",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "API changes do not break Phase 5 frontend functionality.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "R32",
+    "suite": "API and Integration Contract Testing",
+    "requirement": "Future supplier response ingestion can identify the relevant event, supplier and RFQ version.",
+    "priority": "P1",
+    "component": "Phase 6 API contract",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S01",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI accurately summarizes an unpublished RFQ.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S02",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI accurately summarizes a published RFQ.",
+    "priority": "P0",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S03",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI correctly identifies publication blockers.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S04",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not invent publication blockers.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S05",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI recognizes the latest persisted RFQ state.",
+    "priority": "P0",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S06",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI distinguishes draft requirements from published requirements.",
+    "priority": "P0",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S07",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not silently modify published line items.",
+    "priority": "P0",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S08",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not silently modify published commercial terms.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S09",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not silently modify published deadlines.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S10",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not silently modify published questionnaire requirements.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S11",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI explains amendment restrictions accurately.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S12",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not claim publication succeeded when it failed.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S13",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not claim supplier invitations were sent when they were not.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S14",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not claim simulated invitations were delivered externally.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S15",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not fabricate supplier response statuses.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S16",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not fabricate supplier quotations.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S17",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not invent supplier qualification evidence.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S18",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI does not expose internal buyer information in supplier-facing outputs.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S19",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI read-only requests do not modify application state.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S20",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI handles ambiguous publication instructions safely.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S21",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI cannot bypass deterministic backend validation.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S22",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI cannot bypass explicit buyer approval.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S23",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI context remains isolated between different sourcing events.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S24",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI remains functional after publication and application restart.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S25",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "Actual OpenAI API usage remains verifiable for existing AI capabilities.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S26",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "Provider failures are handled without corrupting publication state.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S27",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "AI-generated explanations match actual database and API state.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "S28",
+    "suite": "AI Co-pilot and Published RFQ Behaviour",
+    "requirement": "Deterministic publication, quantity reconciliation and invitation status logic do not depend solely on probabilistic AI output.",
+    "priority": "P1",
+    "component": "Responses API / published conversation",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T01",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Sourcing dashboard loads successfully.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T02",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Existing RFQ can be opened.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T03",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "RFQ details are readable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T04",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication readiness information is discoverable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T05",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication blockers are clearly displayed.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T06",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Buyer can identify the next required action.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T07",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Supplier-facing preview is accessible.",
+    "priority": "P0",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T08",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Preview displays complete line-item information.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T09",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Long item descriptions remain usable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T10",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Supplier selection interface is intuitive.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T11",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Selected supplier count updates correctly.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T12",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication confirmation is understandable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T13",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication cancellation works correctly.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T14",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Processing state appears during publication.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T15",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Processing state appears during distribution.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T16",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Duplicate clicks are prevented or safely handled.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T17",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication success message is accurate.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T18",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Publication failure message is actionable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T19",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Distribution success message is accurate.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T20",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Partial distribution failure is understandable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T21",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Failed invitations are easy to identify.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T22",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Retry action is discoverable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T23",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Published event status is clearly visible.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T24",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Supplier invitation statuses are clearly distinguishable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T25",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Document or supplier-facing artifact can be opened.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T26",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Browser refresh preserves the expected state.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T27",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Browser back and forward navigation behave correctly.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T28",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Empty states are understandable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T29",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Error states do not break the page.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T30",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Loading states do not remain indefinitely.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T31",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Browser console has no unexplained critical errors.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T32",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Network requests have no unexplained critical failures.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T33",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Interface works at 1920 × 1080 resolution.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T34",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Interface works at 1366 × 768 resolution.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T35",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Smaller supported viewport remains usable.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T36",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Critical actions are keyboard accessible.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T37",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Interactive controls have meaningful labels.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T38",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Important status information is not communicated through colour alone.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T39",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "Long supplier names do not break layouts.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "T40",
+    "suite": "Frontend, Browser and UX Testing",
+    "requirement": "The buyer can complete the publication and distribution journey without developer assistance.",
+    "priority": "P1",
+    "component": "React buyer interface",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U01",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Existing RFQ detail page loads within approximately 3 seconds in the local environment.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U02",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Publication readiness validation completes within approximately 3 seconds.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U03",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Supplier selection updates without noticeable delay.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U04",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Supplier-facing preview loads within approximately 5 seconds.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U05",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Generation of a 30-line-item RFQ artifact completes within approximately 10 seconds.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U06",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "RFQ publication completes within approximately 5 seconds under normal local conditions.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U07",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Simulated distribution to five suppliers completes within approximately 10 seconds.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U08",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Invitation status retrieval completes within approximately 3 seconds.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U09",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Failed invitation retry completes within a reasonable and bounded time.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U10",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "UI remains responsive during document generation.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U11",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "UI remains responsive during distribution.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U12",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Repeated publication validation does not degrade performance significantly.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U13",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Repeated document generation does not create uncontrolled temporary files.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U14",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "RFQ containing 50 line items remains functional.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U15",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "RFQ containing 100 line items remains functional.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U16",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "RFQ containing long technical specifications remains functional.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U17",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Distribution to more than five synthetic suppliers is tested where supported.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Optional implemented functionality"
+  },
+  {
+    "id": "U18",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Multiple independent RFQs can coexist without state corruption.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U19",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Concurrent publication requests are handled safely.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U20",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Concurrent invitation requests are handled safely.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U21",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Repeated application restarts do not create duplicate invitation records.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U22",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Database connections and transactions are released correctly.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U23",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Retry behaviour does not create uncontrolled resource consumption.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U24",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "AI regression calls have bounded timeouts and retry behaviour.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "U25",
+    "suite": "Performance, Reliability and Scalability",
+    "requirement": "Performance bottlenecks and resource limitations are documented.",
+    "priority": "P1",
+    "component": "Local load and timings",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V01",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Create a separate laptop procurement RFQ.",
+    "priority": "P0",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V02",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Laptop RFQ does not inherit packaging line items.",
+    "priority": "P0",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V03",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Laptop RFQ does not inherit packaging questionnaire requirements.",
+    "priority": "P0",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V04",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Laptop RFQ does not inherit packaging warehouse allocation.",
+    "priority": "P0",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V05",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Supplier selection for laptop RFQ does not affect packaging RFQ.",
+    "priority": "P0",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V06",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Publishing laptop RFQ does not change packaging RFQ status.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V07",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Laptop RFQ receives its own published version.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V08",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Laptop supplier invitations reference the correct event.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V09",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Packaging supplier invitations remain unchanged.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V10",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "AI context remains isolated across both events.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V11",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Switching between RFQs does not display stale information.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V12",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Supplier-facing artifacts correspond to the correct event.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V13",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Invitation retries affect only the intended event.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V14",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Failed publication of one event does not affect another event.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V15",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Dashboard event counts remain accurate.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V16",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Independent event records survive application restart.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V17",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Reusing a supplier across two RFQs does not merge invitation records.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "V18",
+    "suite": "Cross-RFQ Isolation and Multi-Event Behaviour",
+    "requirement": "Supplier responses in future phases can be associated independently with each event.",
+    "priority": "P1",
+    "component": "Version-scoped reads and writes",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W01",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Every published RFQ has a stable identifier.",
+    "priority": "P0",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W02",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Every published RFQ has a traceable version.",
+    "priority": "P0",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W03",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Every selected supplier has a stable identifier.",
+    "priority": "P0",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W04",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Every invitation has a stable identifier.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W05",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Supplier invitation references the correct RFQ version.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W06",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Original RFQ item codes remain available for future quotation mapping.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W07",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Original item descriptions remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W08",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Original units of measurement remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W09",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Original quantities remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W10",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Base currency remains available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W11",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Permitted quotation currencies remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W12",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Supplier questionnaire identifiers remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W13",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Mandatory qualification requirements remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W14",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Supporting-document requirements remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W15",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Location-specific delivery requirements remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W16",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Freight and tax quotation requirements remain available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W17",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Partial quotation policy remains available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W18",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Split-award policy remains available.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W19",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Supplier response format flexibility is preserved.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W20",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Published RFQ snapshot can be retrieved independently of mutable draft data.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W21",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Future quotation ingestion can identify the supplier and event without ambiguity.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W22",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Future comparison logic can identify the original quantity basis.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W23",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Future normalization logic can distinguish annual and contract-period quantities.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W24",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Future landed-cost analysis can access location-specific requirements.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  },
+  {
+    "id": "W25",
+    "suite": "Readiness for Subsequent Quotation Processing",
+    "requirement": "Phase 6 does not introduce architectural constraints that force all suppliers into one quotation template.",
+    "priority": "P1",
+    "component": "Submission / Phase 7 handoff",
+    "classification": "Mandatory Phase 6 requirement"
+  }
+]

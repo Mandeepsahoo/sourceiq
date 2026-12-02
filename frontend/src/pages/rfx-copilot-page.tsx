@@ -15,7 +15,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { ApiError, sourceIqApi, type ComposerAttachment, type DraftLine, type DraftQuestion, type RfxConversation } from "@/lib/api";
+import { ApiError, sourceIqApi, type ComposerAttachment, type DraftLine, type DraftQuestion, type ProcurementBasis, type RfxConversation } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
@@ -125,8 +125,10 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
   const [draft, setDraft] = useState<RfxConversation | null>(null);
   const [tab, setTab] = useState<DraftTab>("scope");
   const [message, setMessage] = useState("");
+  const [publishedReviews, setPublishedReviews] = useState<Array<{ question: string; answer: string }>>([]);
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [publicationReview, setPublicationReview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [draftConflict, setDraftConflict] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -162,11 +164,11 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
 
   useEffect(() => {
     messageEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [draft?.messages.length, busy]);
+  }, [draft?.messages.length, publishedReviews.length, busy]);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft || draft.version.status === "published" || busy || saving || composerLock.current) return;
+    if (!draft || busy || saving || composerLock.current) return;
     if (stagedFile && stagedFile.status !== "uploaded") return;
     const text = message.trim();
     const attachmentId = stagedFile?.attachment.id;
@@ -182,6 +184,10 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
     try {
       const result = await sourceIqApi.sendRfxMessage(draft.conversation_id, text, attachmentId ? [attachmentId] : [], attempt.id);
       setDraft(result);
+      if (draft.version.status !== "draft" && result.latest_reply) {
+        const answer = result.latest_reply.message;
+        setPublishedReviews((reviews) => [...reviews, { question: text, answer }]);
+      }
       setMessage("");
       setStagedFile(null);
       sendAttempt.current = null;
@@ -332,16 +338,13 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
   }
 
   async function publishDraft() {
-    if (!draft || busy || composerLock.current) return;
-    const confirmed = window.confirm(
-      "Publish this RFx as an immutable versioned snapshot? This is an explicit buyer approval.",
-    );
-    if (!confirmed) return;
+    if (!draft || busy || saving || composerLock.current || draft.draft_revision !== publicationReview) return;
     setSaving(true);
     setError(null);
     try {
       const published = await sourceIqApi.publishRfx(draft.conversation_id, draft.draft_revision);
       setDraft(published);
+      setPublicationReview(null);
       setDraftConflict(false);
       if (sessionStorage.getItem("sourceiq-rfx-conversation") === draft.conversation_id) {
         sessionStorage.removeItem("sourceiq-rfx-conversation");
@@ -373,7 +376,7 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
     );
   }
 
-  const published = draft.version.status === "published";
+  const published = draft.version.status !== "draft";
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-5">
@@ -389,15 +392,15 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className={cn("rounded-full px-3 py-1.5 text-xs font-semibold", published ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700")}>
-            {published ? "Published" : "Draft"} · v{draft.version.version_number}
+            {draft.version.status === "superseded" ? "Superseded" : published ? "Published" : "Draft"} · v{draft.version.version_number}
           </span>
           <Button type="button" variant="outline" onClick={createAnotherDraft}>
             <FilePlus2 size={14} /> New draft
           </Button>
-          <Button
+          {published ? <Link to={`/events/${draft.event.id}/distribution?version=${draft.version.id}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white">Distribute RFx</Link> : <Button
             type="button"
             disabled={saving || published || draft.missing_required_fields.length > 0 || draft.pending_assumptions.length > 0}
-            onClick={publishDraft}
+            onClick={() => setPublicationReview(draft.draft_revision)}
             title={
               draft.missing_required_fields.length
                 ? `Missing: ${draft.missing_required_fields.join(", ")}`
@@ -407,9 +410,28 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
             }
           >
             <Check size={15} /> {saving ? "Publishing…" : "Review & publish"}
-          </Button>
+          </Button>}
         </div>
       </div>
+
+      {!published && publicationReview && <Card role="region" aria-label="Publication review" className="space-y-3 border-indigo-200 p-5">
+        <div><h2 className="font-semibold text-slate-900">Review publication</h2><p className="mt-1 text-sm text-slate-500">Confirm the RFx snapshot that suppliers will receive.</p></div>
+        <dl className="grid gap-3 text-sm sm:grid-cols-3">
+          <div><dt className="text-xs text-slate-500">RFx</dt><dd className="font-semibold">{draft.event.title}</dd></div>
+          <div><dt className="text-xs text-slate-500">Response deadline</dt><dd className="font-semibold">{formatBusinessDateTime(draft.version.response_deadline, draft.business_timezone).replace("T", " ")} · {draft.business_timezone}</dd></div>
+          <div><dt className="text-xs text-slate-500">Requirements</dt><dd className="font-semibold">{draft.line_items.length} items · {draft.questionnaire.filter((question) => question.mandatory).length} mandatory questions</dd></div>
+        </dl>
+        <div className="space-y-2 rounded-lg border border-slate-200 p-3 text-sm">
+          <p className="font-semibold text-slate-900">Supplier-facing content</p>
+          <p className="whitespace-pre-wrap break-words">{draft.event.objective}</p>
+          <p className="whitespace-pre-wrap break-words">{draft.version.commercial_terms}</p>
+        </div>
+        {draft.draft_revision !== publicationReview && <p role="status" className="text-sm text-amber-800">The draft changed. Select Review &amp; publish again to confirm the latest version.</p>}
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" disabled={busy || saving || draft.draft_revision !== publicationReview || !!draft.missing_required_fields.length || !!draft.pending_assumptions.length} onClick={() => void publishDraft()}>Confirm publication</Button>
+          <Button type="button" size="sm" variant="outline" disabled={saving} onClick={() => setPublicationReview(null)}>Cancel review</Button>
+        </div>
+      </Card>}
 
       {error && (
         <div role="alert" className="flex items-start justify-between gap-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
@@ -484,7 +506,7 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
           </div>
 
           <div className="flex-1 space-y-4 overflow-y-auto bg-slate-50/60 px-4 py-5 sm:px-5">
-            {draft.messages.length === 0 && (
+            {!published && draft.messages.length === 0 && (
               <div className="rounded-xl border border-indigo-100 bg-white p-4 shadow-sm">
                 <p className="text-sm font-semibold text-slate-800">Start with your sourcing need</p>
                 <p className="mt-1.5 text-xs leading-5 text-slate-500">
@@ -526,6 +548,12 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
                 </div>
               </div>
             ))}
+            {publishedReviews.map((review, index) => (
+              <div key={index} className="space-y-2 text-sm">
+                <p className="ml-auto w-fit max-w-[92%] whitespace-pre-wrap rounded-2xl bg-indigo-600 px-4 py-3 text-white">{review.question}</p>
+                <p className="max-w-[92%] whitespace-pre-wrap rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-700">{review.answer}</p>
+              </div>
+            ))}
             {busy && (
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <LoaderCircle size={15} className="animate-spin text-indigo-600" />
@@ -565,11 +593,11 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
               <textarea
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
-                disabled={busy || published}
+                disabled={busy}
                 maxLength={12000}
                 rows={3}
                 aria-label="Message the RFx co-pilot"
-                placeholder="Describe a requirement, ask a question, or request a draft change…"
+                placeholder={published ? "Ask about the issued RFx or supplier invitation status…" : "Describe a requirement, ask a question, or request a draft change…"}
                 className="w-full resize-none border-0 bg-transparent px-2 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 disabled:opacity-50"
                 onKeyDown={(event) => {
                   if (event.key === "Enter" && !event.shiftKey) {
@@ -624,14 +652,14 @@ export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
                     <FileSpreadsheet size={14} /> Attach XLSX or CSV
                   </Button>
                 </div>
-                <Button type="submit" size="sm" disabled={busy || saving || published || removingFile || (!!stagedFile && stagedFile.status !== "uploaded") || (!message.trim() && !stagedFile)} aria-label="Send message">
+                <Button type="submit" size="sm" disabled={busy || saving || removingFile || (!!stagedFile && stagedFile.status !== "uploaded") || (!message.trim() && !stagedFile)} aria-label="Send message">
                   {busy ? <LoaderCircle size={15} className="animate-spin" /> : <Send size={14} />}
                   Send
                 </Button>
               </div>
             </form>
             <p className="mt-2 px-1 text-[10px] leading-4 text-slate-400">
-              AI suggestions remain unconfirmed until you approve them. Do not send sensitive supplier information.
+              {published ? "Read-only review. Questions and answers are visible until this page is closed or refreshed." : "AI suggestions remain unconfirmed until you approve them. Do not send sensitive supplier information."}
             </p>
           </div>
         </Card>
@@ -959,9 +987,15 @@ function TermsEditor({
 }) {
   const [terms, setTerms] = useState(draft.version.commercial_terms);
   const [currency, setCurrency] = useState(draft.version.base_currency);
+  const [notes, setNotes] = useState(draft.version.buyer_private_notes ?? "");
+  const [unresolved, setUnresolved] = useState(draft.version.unresolved_requirements?.join("\n") ?? "");
+  const [basis, setBasis] = useState(draft.version.procurement_basis ?? null);
   useEffect(() => {
     setTerms(draft.version.commercial_terms);
     setCurrency(draft.version.base_currency);
+    setNotes(draft.version.buyer_private_notes ?? "");
+    setUnresolved(draft.version.unresolved_requirements?.join("\n") ?? "");
+    setBasis(draft.version.procurement_basis ?? null);
   }, [draft]);
   return (
     <section className="space-y-4">
@@ -974,8 +1008,36 @@ function TermsEditor({
         <input value={currency} maxLength={3} onChange={(event) => setCurrency(event.target.value.toUpperCase())} className="w-28 rounded-lg border border-slate-200 px-3 py-2.5 text-sm" />
         <SourceLabel source={draft.field_provenance.base_currency?.source} />
       </label>
-      <TextField label="Commercial terms *" value={terms} onChange={setTerms} placeholder="Payment, taxes, freight, validity, delivery, and other commercial rules…" multiline source={draft.field_provenance.commercial_terms?.source} />
-      <Button type="button" disabled={busy} onClick={() => void onSave({ commercial_terms: terms, base_currency: currency }, "Commercial terms saved.")}>
+      <TextField label="Supplier commercial terms *" value={terms} onChange={setTerms} placeholder="Payment, taxes, freight, validity, delivery, and other commercial rules…" multiline source={draft.field_provenance.commercial_terms?.source} />
+      <TextField label="Buyer-only notes" value={notes} onChange={setNotes} placeholder="Internal budget and negotiation information. Excluded from invitations and attachments." multiline source={draft.field_provenance.buyer_private_notes?.source} />
+      <TextField label="Unresolved requirements" value={unresolved} onChange={setUnresolved} placeholder="One requirement per line. Remove each after you resolve it in the draft." multiline />
+      <fieldset className="space-y-3 rounded-lg border border-slate-200 p-3 text-sm">
+        <legend className="px-1 font-semibold text-slate-900">Quotation quantity basis</legend>
+        <label className="block space-y-1">Quantity period
+          <select className="block rounded-lg border border-slate-200 p-2" value={basis?.quantity_period ?? ""} onChange={(event) => {
+            const period = event.target.value as ProcurementBasis["quantity_period"] | "";
+            setBasis(period ? { contract_months: null, broader_annual_quantity: null, quantities_are_estimates: false, allocations: [], ...basis,
+              quantity_period: period, ...(period === "annual" ? {} : { broader_annual_quantity: null }) } : null);
+          }}><option value="">Unspecified</option><option value="annual">Annual</option><option value="contract">Contract period</option><option value="one_time">One-time</option></select>
+        </label>
+        {basis && <>
+          <label className="block">Contract duration (months)
+            <input type="number" min={1} max={600} className="ml-2 w-24 rounded-lg border border-slate-200 p-2" value={basis.contract_months ?? ""} onChange={(event) => setBasis({ ...basis, contract_months: event.target.value ? event.target.valueAsNumber : null })} />
+          </label>
+          {basis.quantity_period === "annual" && <label className="block">Broader annual demand (buyer-only)
+            <input type="number" min={0} step="any" className="ml-2 w-32 rounded-lg border border-slate-200 p-2" value={basis.broader_annual_quantity ?? ""} onChange={(event) => setBasis({ ...basis, broader_annual_quantity: event.target.value || null })} />
+          </label>}
+          <label className="flex items-center gap-2"><input type="checkbox" checked={basis.quantities_are_estimates} onChange={(event) => setBasis({ ...basis, quantities_are_estimates: event.target.checked })} />Quantities are estimates</label>
+          {basis.allocations.map((allocation, index) => <div key={index} className="flex flex-wrap gap-2">
+            <input aria-label={`Warehouse ${index + 1}`} className="min-w-32 flex-1 rounded-lg border border-slate-200 p-2" value={allocation.location} onChange={(event) => setBasis({ ...basis, allocations: basis.allocations.map((row, position) => position === index ? { ...row, location: event.target.value } : row) })} />
+            <input aria-label={`Allocation ${index + 1} percent`} type="number" min={0} max={100} step="any" className="w-24 rounded-lg border border-slate-200 p-2" value={allocation.percent} onChange={(event) => setBasis({ ...basis, allocations: basis.allocations.map((row, position) => position === index ? { ...row, percent: event.target.value } : row) })} />
+            <Button type="button" size="sm" variant="ghost" aria-label={`Remove allocation ${index + 1}`} onClick={() => setBasis({ ...basis, allocations: basis.allocations.filter((_, position) => position !== index) })}><Trash2 size={14} /></Button>
+          </div>)}
+          <Button type="button" size="sm" variant="outline" onClick={() => setBasis({ ...basis, allocations: [...basis.allocations, { location: "", percent: "" }] })}>Add delivery allocation</Button>
+        </>}
+      </fieldset>
+      <Button type="button" disabled={busy} onClick={() => void onSave({ commercial_terms: terms, base_currency: currency, buyer_private_notes: notes,
+        procurement_basis: basis, unresolved_requirements: unresolved.split("\n").map((row) => row.trim()).filter(Boolean) }, "Commercial terms saved.")}>
         <Check size={14} /> Save terms
       </Button>
       <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] leading-5 text-slate-500">

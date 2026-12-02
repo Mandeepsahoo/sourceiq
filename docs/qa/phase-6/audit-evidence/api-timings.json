@@ -1,0 +1,44 @@
+{
+  "golden workspace read": {
+    "n": 1,
+    "min_s": 0.0359,
+    "median_s": 0.0359,
+    "max_s": 0.0359
+  },
+  "five-supplier preview": {
+    "n": 1,
+    "min_s": 0.0119,
+    "median_s": 0.0119,
+    "max_s": 0.0119
+  },
+  "dispatch": {
+    "n": 11,
+    "min_s": 0.0076,
+    "median_s": 0.0309,
+    "max_s": 0.0986
+  },
+  "download": {
+    "n": 15,
+    "min_s": 0.0055,
+    "median_s": 0.0064,
+    "max_s": 0.0096
+  },
+  "publish": {
+    "n": 22,
+    "min_s": 0.0044,
+    "median_s": 0.0146,
+    "max_s": 0.0432
+  },
+  "50-line repeated workspace reads": {
+    "n": 8,
+    "min_s": 0.0079,
+    "median_s": 0.0081,
+    "max_s": 0.0087
+  },
+  "100-line repeated workspace reads": {
+    "n": 8,
+    "min_s": 0.0091,
+    "median_s": 0.0094,
+    "max_s": 0.0103
+  }
+}

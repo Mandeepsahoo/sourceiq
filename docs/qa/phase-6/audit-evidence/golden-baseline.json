@@ -1,0 +1,65 @@
+{
+  "title": "RFQ for Corrugated Packaging Materials",
+  "event_status": "published",
+  "version_id": "8390fe695c6b4af6a47ea963905befb2",
+  "version_number": 2,
+  "versions": [
+    {
+      "id": "d2ddaab68c0b455f9375b0d0c7210137",
+      "version_number": 1,
+      "status": "superseded"
+    },
+    {
+      "id": "8390fe695c6b4af6a47ea963905befb2",
+      "version_number": 2,
+      "status": "published"
+    }
+  ],
+  "response_deadline_utc": "2026-12-10 12:30:00.000000",
+  "location": "Warehouses in Gurugram, Bhiwandi and Bengaluru",
+  "base_currency": "INR",
+  "line_count": 30,
+  "quantity": "588000",
+  "questions": 10,
+  "mandatory": 2,
+  "term_checks": {
+    "18 months": false,
+    "starts 1 January 2027": true,
+    "Net 60": false,
+    "monthly": true,
+    "seven calendar days": true,
+    "1,200,000 broader demand": true,
+    "612,000 out of scope": false,
+    "588,000 annual RFQ explicitly stated": false,
+    "882,000 contract period": false,
+    "USD alternative": true,
+    "estimated noncommitment": false
+  },
+  "commercial_terms": "Contract duration: 12 months commencing on 2027-01-01. Estimated annual procurement volume: 1,200,000 pieces. Annual budget: INR 4 crore. Base currency: INR; international vendors may quote in USD. Payment terms: Net 45 days. GST and freight must be quoted separately. Prices must remain fixed throughout the contract period. Delivery schedule: monthly delivery, within 7 calendar days of purchase order issuance. Partial and split awards are permitted.",
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "fixture_sha256": "936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482",
+  "attachments": [
+    {
+      "name": "SYN-BUYER-30_requirements.xlsx",
+      "sha256": "936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482",
+      "matches_canonical": true
+    }
+  ],
+  "candidate_files": [
+    {
+      "name": "SYN-BUYER-30_requirements.xlsx",
+      "path": "backend\\fixtures\\buyer_requirements\\SYN-BUYER-30_requirements.xlsx"
+    },
+    {
+      "name": "SYN-01_aster_vale_quotation.xlsx",
+      "path": "backend\\fixtures\\source_documents\\SYN-01_aster_vale_quotation.xlsx"
+    }
+  ],
+  "original_provenance": "Historical TC-503 not recovered; retained buyer bytes match generated canonical fixture only.",
+  "fingerprint_before": "cc8156e0c19efad3407a3e5ef4f5f70bd771d5ff3d64080cad9d6eeed2130ac0",
+  "existing_golden_objects_copied_read_only": 3,
+  "existing_golden_objects_referenced": 3,
+  "fingerprint_after": "cc8156e0c19efad3407a3e5ef4f5f70bd771d5ff3d64080cad9d6eeed2130ac0",
+  "working_event_unchanged": true
+}

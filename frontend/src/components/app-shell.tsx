@@ -19,10 +19,10 @@ import { cn } from "@/lib/cn";
 const mainNavigation = [
   { label: "Sourcing events", to: "/", icon: LayoutDashboard },
   { label: "Create RFx", to: "/events/new", icon: FilePlus2 },
+  { label: "Supplier responses", to: "/responses", icon: Files },
 ];
 
 const futureNavigation = [
-  { label: "Supplier responses", icon: Files },
   { label: "Compare bids", icon: ChartNoAxesCombined },
   { label: "Analyst", icon: Sparkles },
   { label: "Award scenarios", icon: ShieldCheck },
@@ -58,7 +58,9 @@ function ConnectionStatus() {
 
 export function AppShell() {
   const location = useLocation();
-  const pageTitle = location.pathname.startsWith("/events/") ? "RFx co-pilot" : "Sourcing events";
+  const pageTitle = location.pathname.includes("/distribution") ? "RFx distribution"
+    : location.pathname.startsWith("/responses") ? "Supplier responses"
+    : location.pathname.startsWith("/events/") ? "RFx co-pilot" : "Sourcing events";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -154,6 +156,7 @@ export function AppShell() {
             <span className="font-semibold text-slate-800">{pageTitle}</span>
           </div>
           <div className="flex items-center gap-3">
+            <NavLink to="/responses" aria-label="Supplier responses" className="inline-flex items-center text-indigo-700 lg:hidden"><Files size={18} /></NavLink>
             <ConnectionStatus />
             <button
               className="hidden h-9 items-center gap-2 rounded-lg px-2 text-xs font-medium text-slate-500 hover:bg-slate-50 sm:flex"

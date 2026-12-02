@@ -1,6 +1,6 @@
 # SourceIQ AI Workflows
 
-**Status:** Conversational RFx drafting is implemented with real Responses API calls and structured validation. Document extraction, conversational sourcing analysis, and remaining AI workflows are still requirements, not implemented.
+**Status:** Conversational RFx drafting and Phase 7A bounded-text extraction use real Responses API calls and structured validation. The [Phase 7A extraction contract](EXTRACTION_SCHEMA.md) describes the implemented adapters. Broader format extraction and conversational sourcing analysis remain future work.
 **Related:** [ARCHITECTURE.md](./ARCHITECTURE.md), [BUSINESS_RULES.md](./BUSINESS_RULES.md), and [EDGE_CASES.md](./EDGE_CASES.md).
 
 ## 1. AI's job and limits

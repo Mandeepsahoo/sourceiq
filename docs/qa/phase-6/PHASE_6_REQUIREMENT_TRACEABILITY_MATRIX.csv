@@ -1,0 +1,631 @@
+﻿Requirement ID,Requirement,Reference,Implementation component,Test cases,Coverage,Scope classification
+P6-A01,Backend starts successfully.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A01,Pass,Mandatory Phase 6 requirement
+P6-A02,Frontend starts successfully.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A02,Pass,Mandatory Phase 6 requirement
+P6-A03,Frontend communicates with the correct backend.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A03,Pass,Mandatory Phase 6 requirement
+P6-A04,Existing health endpoints respond correctly.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A04,Pass,Mandatory Phase 6 requirement
+P6-A05,Application connects to the intended SQLite database.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A05,Pass,Mandatory Phase 6 requirement
+P6-A06,Database path remains consistent across startup methods.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A06,Not Executed,Mandatory Phase 6 requirement
+P6-A07,Existing Phase 5 records are accessible.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A07,Pass,Mandatory Phase 6 requirement
+P6-A08,Startup scripts handle already-running processes safely.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A08,Not Executed,Mandatory Phase 6 requirement
+P6-A09,Application restart does not create a new empty database unintentionally.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A09,Pass,Mandatory Phase 6 requirement
+P6-A10,Database schema initialization or migration preserves existing data.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A10,Pass,Mandatory Phase 6 requirement
+P6-A11,Required environment variables are loaded correctly.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A11,Not Executed,Mandatory Phase 6 requirement
+P6-A12,Secrets are not exposed in frontend bundles or browser responses.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A12,Pass,Mandatory Phase 6 requirement
+P6-A13,Distribution configuration clearly identifies simulated or real execution mode.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A13,Pass,Mandatory Phase 6 requirement
+P6-A14,Missing distribution configuration produces an actionable error.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A14,Not Applicable,Out-of-scope enhancement
+P6-A15,Application can recover after a controlled backend restart.,Aerchain F02 / Phase 6 QA brief A,Development services / SQLite startup,A15,Pass,Mandatory Phase 6 requirement
+P6-B01,Create a new RFQ through natural-language conversation.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B01,Pass,Existing Phase 5 regression requirement
+P6-B02,Generate a structured RFQ from a detailed buyer brief.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B02,Pass,Existing Phase 5 regression requirement
+P6-B03,Modify contract duration conversationally.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B03,Pass,Existing Phase 5 regression requirement
+P6-B04,Modify payment terms conversationally.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B04,Pass,Existing Phase 5 regression requirement
+P6-B05,Modify delivery locations conversationally.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B05,Pass,Existing Phase 5 regression requirement
+P6-B06,Modify response deadline conversationally.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B06,Pass,Existing Phase 5 regression requirement
+P6-B07,Add supplier questionnaire questions.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B07,Pass,Existing Phase 5 regression requirement
+P6-B08,Change questionnaire mandatory status.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B08,Pass,Existing Phase 5 regression requirement
+P6-B09,Remove questionnaire questions.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B09,Pass,Existing Phase 5 regression requirement
+P6-B10,Upload a buyer requirement workbook without automatic message submission.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B10,Pass,Existing Phase 5 regression requirement
+P6-B11,Remove and reattach a workbook.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B11,Pass,Existing Phase 5 regression requirement
+P6-B12,Explicitly send a message with an attachment.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B12,Pass,Existing Phase 5 regression requirement
+P6-B13,Verify that the backend receives the attachment.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B13,Pass,Existing Phase 5 regression requirement
+P6-B14,Verify that the AI processing workflow receives the actual document contents.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B14,Pass,Existing Phase 5 regression requirement
+P6-B15,Import all 30 original procurement line items.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B15,Blocked,Existing Phase 5 regression requirement
+P6-B16,Verify exact item-code preservation.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B16,Blocked,Existing Phase 5 regression requirement
+P6-B17,Verify exact quantity preservation.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B17,Blocked,Existing Phase 5 regression requirement
+P6-B18,Verify specification preservation.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B18,Blocked,Existing Phase 5 regression requirement
+P6-B19,Detect conflicting quantity requirements.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B19,Pass,Existing Phase 5 regression requirement
+P6-B20,Request clarification for missing quantity basis.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B20,Pass,Existing Phase 5 regression requirement
+P6-B21,Resolve quantity ambiguity using buyer instructions.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B21,Pass,Existing Phase 5 regression requirement
+P6-B22,Preserve annual quantities while deriving contract-period estimates.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B22,Not Executed,Existing Phase 5 regression requirement
+P6-B23,Preserve geographical allocation requirements.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B23,Not Executed,Existing Phase 5 regression requirement
+P6-B24,Summarize the latest saved RFQ accurately.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B24,Pass,Existing Phase 5 regression requirement
+P6-B25,Prevent unauthorized modification during read-only requests.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B25,Pass,Existing Phase 5 regression requirement
+P6-B26,Prevent hallucinated suppliers and historical prices.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B26,Pass,Existing Phase 5 regression requirement
+P6-B27,Preserve context after reopening an RFQ.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B27,Pass,Existing Phase 5 regression requirement
+P6-B28,Verify isolation between independent RFQs.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B28,Pass,Existing Phase 5 regression requirement
+P6-B29,Verify data persistence after application restart.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B29,Pass,Existing Phase 5 regression requirement
+P6-B30,Verify actual OpenAI integration for the existing AI co-pilot.,Aerchain F01 / Phase 5 checkpoint,Buyer RFx co-pilot / importer,B30,Pass,Existing Phase 5 regression requirement
+P6-C01,Complete RFQ is correctly identified as ready for publication.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C01,Pass,Mandatory Phase 6 requirement
+P6-C02,RFQ without a title is handled according to mandatory-field rules.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C02,Pass,Mandatory Phase 6 requirement
+P6-C03,RFQ without procurement scope is handled correctly.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C03,Pass,Mandatory Phase 6 requirement
+P6-C04,RFQ without line items cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C04,Pass,Mandatory Phase 6 requirement
+P6-C05,RFQ without delivery location cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C05,Pass,Mandatory Phase 6 requirement
+P6-C06,RFQ without base currency cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C06,Pass,Mandatory Phase 6 requirement
+P6-C07,RFQ without response deadline cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C07,Pass,Mandatory Phase 6 requirement
+P6-C08,RFQ without required commercial terms cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C08,Pass,Mandatory Phase 6 requirement
+P6-C09,RFQ containing negative quantities cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C09,Pass,Mandatory Phase 6 requirement
+P6-C10,RFQ containing invalid units of measurement is handled correctly.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C10,Fail,Mandatory Phase 6 requirement
+P6-C11,RFQ containing duplicate item codes is handled according to defined policy.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C11,Fail,Mandatory Phase 6 requirement
+P6-C12,RFQ containing unresolved quantity discrepancies is blocked where required.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C12,Fail,Mandatory Phase 6 requirement
+P6-C13,RFQ containing unresolved critical specification ambiguity is handled correctly.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C13,Fail,Mandatory Phase 6 requirement
+P6-C14,RFQ containing invalid delivery allocation is blocked where allocation is required.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C14,Fail,Mandatory Phase 6 requirement
+P6-C15,RFQ containing an invalid response deadline cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C15,Pass,Mandatory Phase 6 requirement
+P6-C16,RFQ containing an expired response deadline cannot be published.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C16,Pass,Mandatory Phase 6 requirement
+P6-C17,RFQ containing a response deadline after contract commencement is handled according to defined business rules.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C17,Pass,Mandatory Phase 6 requirement
+P6-C18,RFQ containing unsupported currency values is rejected.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C18,Pass,Mandatory Phase 6 requirement
+P6-C19,Missing mandatory supplier qualification information is handled correctly.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C19,Not Executed,Mandatory Phase 6 requirement
+P6-C20,Multiple publication blockers are displayed accurately.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C20,Pass,Mandatory Phase 6 requirement
+P6-C21,Completed fields are not incorrectly reported as missing.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C21,Pass,Mandatory Phase 6 requirement
+P6-C22,Correcting a missing field removes its corresponding blocker.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C22,Pass,Mandatory Phase 6 requirement
+P6-C23,Removing a mandatory field causes its blocker to reappear.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C23,Fail,Mandatory Phase 6 requirement
+P6-C24,Publication readiness validation does not modify RFQ data.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C24,Not Executed,Mandatory Phase 6 requirement
+P6-C25,Frontend and backend readiness validation produce consistent outcomes.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C25,Pass,Mandatory Phase 6 requirement
+P6-C26,Direct API requests cannot bypass mandatory publication validations.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C26,Pass,Mandatory Phase 6 requirement
+P6-C27,AI-generated publication readiness explanations match deterministic validation results.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C27,Not Executed,Mandatory Phase 6 requirement
+P6-C28,Publication readiness is revalidated immediately before publication.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C28,Pass,Mandatory Phase 6 requirement
+P6-C29,Changes made after preview are reflected in the final validation.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C29,Not Executed,Mandatory Phase 6 requirement
+P6-C30,Validation errors are understandable and actionable for procurement buyers.,Aerchain F02 / Phase 6 QA brief C,Buyer readiness / publication API,C30,Not Executed,Mandatory Phase 6 requirement
+P6-D01,Supplier-facing preview opens successfully.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D01,Pass,Mandatory Phase 6 requirement
+P6-D02,Preview displays the correct RFQ reference.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D02,Pass,Mandatory Phase 6 requirement
+P6-D03,Preview displays the correct procurement scope.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D03,Pass,Mandatory Phase 6 requirement
+P6-D04,Preview contains all 30 unique line items.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D04,Pass,Mandatory Phase 6 requirement
+P6-D05,Preview preserves original item codes.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D05,Pass,Mandatory Phase 6 requirement
+P6-D06,Preview preserves item descriptions.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D06,Pass,Mandatory Phase 6 requirement
+P6-D07,Preview preserves technical specifications.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D07,Pass,Mandatory Phase 6 requirement
+P6-D08,Preview preserves dimensions.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D08,Pass,Mandatory Phase 6 requirement
+P6-D09,Preview preserves units of measurement.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D09,Pass,Mandatory Phase 6 requirement
+P6-D10,Preview preserves original annual quantities.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D10,Pass,Mandatory Phase 6 requirement
+P6-D11,"Preview displays 588,000 PCS as the annual RFQ quantity.",Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D11,Fail,Mandatory Phase 6 requirement
+P6-D12,"Preview displays 882,000 PCS as the estimated contract-period quantity.",Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D12,Fail,Mandatory Phase 6 requirement
+P6-D13,"Preview does not incorrectly display 1,200,000 PCS as the quotation quantity.",Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D13,Fail,Mandatory Phase 6 requirement
+P6-D14,Preview clearly identifies the quantity period.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D14,Fail,Mandatory Phase 6 requirement
+P6-D15,Preview communicates that quantities are estimated rather than guaranteed.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D15,Fail,Mandatory Phase 6 requirement
+P6-D16,Preview displays the correct delivery locations.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D16,Fail,Mandatory Phase 6 requirement
+P6-D17,Preview communicates the correct geographical allocation.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D17,Fail,Mandatory Phase 6 requirement
+P6-D18,Preview displays Net 60 payment terms.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D18,Fail,Mandatory Phase 6 requirement
+P6-D19,Preview displays the correct contract duration.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D19,Fail,Mandatory Phase 6 requirement
+P6-D20,Preview displays the correct response deadline and timezone.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D20,Fail,Mandatory Phase 6 requirement
+P6-D21,Preview displays INR and permitted USD quotations correctly.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D21,Not Executed,Mandatory Phase 6 requirement
+P6-D22,Preview communicates separate GST and freight requirements.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D22,Not Executed,Mandatory Phase 6 requirement
+P6-D23,Preview communicates partial quotation and split-award eligibility.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D23,Not Executed,Mandatory Phase 6 requirement
+P6-D24,Preview contains all supplier questionnaire questions.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D24,Pass,Mandatory Phase 6 requirement
+P6-D25,Preview correctly identifies mandatory qualification criteria.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D25,Fail,Mandatory Phase 6 requirement
+P6-D26,Preview includes required supporting-document instructions.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D26,Not Executed,Mandatory Phase 6 requirement
+P6-D27,Preview allows suppliers to respond in their preferred format.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D27,Pass,Mandatory Phase 6 requirement
+P6-D28,Preview excludes confidential internal buyer information.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D28,Fail,Mandatory Phase 6 requirement
+P6-D29,Preview reflects the latest saved draft.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D29,Not Executed,Mandatory Phase 6 requirement
+P6-D30,Preview does not modify or publish the RFQ.,Aerchain F02 / Phase 6 QA brief D,Invitation preview / issued snapshot,D30,Pass,Mandatory Phase 6 requirement
+P6-E01,RFQ document generation completes successfully.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E01,Pass,Mandatory Phase 6 requirement
+P6-E02,Generated document can be opened.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E02,Pass,Mandatory Phase 6 requirement
+P6-E03,Generated document is not corrupted.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E03,Pass,Mandatory Phase 6 requirement
+P6-E04,Document filename is meaningful.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E04,Pass,Mandatory Phase 6 requirement
+P6-E05,Document identifies the RFQ reference.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E05,Pass,Mandatory Phase 6 requirement
+P6-E06,Document identifies the RFQ version.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E06,Pass,Mandatory Phase 6 requirement
+P6-E07,Document includes the correct issue date.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E07,Fail,Mandatory Phase 6 requirement
+P6-E08,Document includes all 30 line items.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E08,Pass,Mandatory Phase 6 requirement
+P6-E09,Document contains no duplicate line items.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E09,Pass,Mandatory Phase 6 requirement
+P6-E10,Document contains no fabricated line items.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E10,Pass,Mandatory Phase 6 requirement
+P6-E11,Item codes match the original buyer workbook.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E11,Blocked,Mandatory Phase 6 requirement
+P6-E12,Descriptions match the original buyer workbook.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E12,Blocked,Mandatory Phase 6 requirement
+P6-E13,Quantities match the original buyer workbook.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E13,Blocked,Mandatory Phase 6 requirement
+P6-E14,Units of measurement match the original buyer workbook.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E14,Blocked,Mandatory Phase 6 requirement
+P6-E15,Dimensions and technical specifications are preserved.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E15,Blocked,Mandatory Phase 6 requirement
+P6-E16,Annual and contract-period quantities are clearly distinguished.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E16,Fail,Mandatory Phase 6 requirement
+P6-E17,Delivery allocation is communicated accurately.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E17,Fail,Mandatory Phase 6 requirement
+P6-E18,Commercial terms match the approved RFQ.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E18,Fail,Mandatory Phase 6 requirement
+P6-E19,Response deadline and timezone are accurate.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E19,Fail,Mandatory Phase 6 requirement
+P6-E20,Supplier questionnaire is complete.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E20,Pass,Mandatory Phase 6 requirement
+P6-E21,Mandatory qualification criteria are clearly identified.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E21,Fail,Mandatory Phase 6 requirement
+P6-E22,Supporting-document requirements are communicated.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E22,Not Executed,Mandatory Phase 6 requirement
+P6-E23,Quotation submission instructions are present.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E23,Pass,Mandatory Phase 6 requirement
+P6-E24,Supplier response formats are not unnecessarily restricted.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E24,Pass,Mandatory Phase 6 requirement
+P6-E25,Internal buyer budget is excluded unless explicitly approved.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E25,Fail,Mandatory Phase 6 requirement
+P6-E26,Buyer-AI conversation history is excluded.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E26,Pass,Mandatory Phase 6 requirement
+P6-E27,Competitor supplier information is excluded.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E27,Pass,Mandatory Phase 6 requirement
+P6-E28,Long item descriptions are not truncated.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E28,Pass,Mandatory Phase 6 requirement
+P6-E29,Long technical specifications remain readable.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E29,Not Executed,Mandatory Phase 6 requirement
+P6-E30,Tables do not overflow or hide critical information.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E30,Fail,Mandatory Phase 6 requirement
+P6-E31,Multi-page documents remain readable.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E31,Not Applicable,Out-of-scope enhancement
+P6-E32,Special characters and currency symbols render correctly.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E32,Pass,Mandatory Phase 6 requirement
+P6-E33,Repeated document generation does not alter RFQ data.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E33,Not Executed,Mandatory Phase 6 requirement
+P6-E34,Generated published documents remain consistent with the approved RFQ version.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E34,Pass,Mandatory Phase 6 requirement
+P6-E35,A generated supplier-facing document cannot silently change when the buyer draft changes.,Aerchain F02 / Phase 6 QA brief E,Published RFx XLSX and TXT package,E35,Pass,Mandatory Phase 6 requirement
+P6-F01,Five distinct synthetic suppliers are available.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F01,Pass,Mandatory Phase 6 requirement
+P6-F02,Each supplier has a unique identifier.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F02,Pass,Mandatory Phase 6 requirement
+P6-F03,Supplier names are correctly displayed.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F03,Not Executed,Mandatory Phase 6 requirement
+P6-F04,Supplier contact details match the synthetic fixtures.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F04,Not Executed,Mandatory Phase 6 requirement
+P6-F05,Supplier selection interface loads successfully.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F05,Pass,Mandatory Phase 6 requirement
+P6-F06,Select one supplier.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F06,Pass,Mandatory Phase 6 requirement
+P6-F07,Select multiple suppliers.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F07,Not Executed,Mandatory Phase 6 requirement
+P6-F08,Select all five suppliers.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F08,Pass,Mandatory Phase 6 requirement
+P6-F09,Deselect an individual supplier.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F09,Not Executed,Mandatory Phase 6 requirement
+P6-F10,Reselect a previously deselected supplier.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F10,Not Executed,Mandatory Phase 6 requirement
+P6-F11,Selected supplier count updates accurately.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F11,Not Executed,Mandatory Phase 6 requirement
+P6-F12,Duplicate selection of the same supplier is prevented.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F12,Pass,Mandatory Phase 6 requirement
+P6-F13,Unselected suppliers are not included in distribution.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F13,Pass,Mandatory Phase 6 requirement
+P6-F14,Selected supplier information persists where required.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F14,Not Executed,Mandatory Phase 6 requirement
+P6-F15,Supplier selection remains correct after refresh.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F15,Not Executed,Mandatory Phase 6 requirement
+P6-F16,Invalid supplier identifiers are rejected.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F16,Pass,Mandatory Phase 6 requirement
+P6-F17,Nonexistent suppliers cannot be invited.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F17,Pass,Mandatory Phase 6 requirement
+P6-F18,"Inactive suppliers are handled according to defined policy, if supported.",Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F18,Not Executed,Optional implemented functionality
+P6-F19,Invalid email addresses are handled correctly.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F19,Not Executed,Mandatory Phase 6 requirement
+P6-F20,Missing mandatory contact details are handled correctly.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F20,Not Executed,Mandatory Phase 6 requirement
+P6-F21,"Duplicate supplier records are handled correctly, if supplier creation is supported.",Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F21,Not Executed,Mandatory Phase 6 requirement
+P6-F22,Supplier changes do not corrupt existing invitation records.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F22,Not Executed,Mandatory Phase 6 requirement
+P6-F23,Supplier selection for one RFQ does not affect another RFQ.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F23,Not Executed,Mandatory Phase 6 requirement
+P6-F24,Publishing without selected suppliers follows the defined publication/distribution workflow.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F24,Not Executed,Mandatory Phase 6 requirement
+P6-F25,Supplier selection cannot be manipulated to invite unintended recipients.,Aerchain F02 / Phase 6 QA brief F,Vendor master / selection UI,F25,Not Executed,Mandatory Phase 6 requirement
+P6-G01,Publish action is available for an eligible RFQ.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G01,Pass,Mandatory Phase 6 requirement
+P6-G02,Publish action is unavailable or blocked for an invalid RFQ.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G02,Pass,Mandatory Phase 6 requirement
+P6-G03,Buyer receives a clear publication confirmation.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G03,Pass,Mandatory Phase 6 requirement
+P6-G04,Publication confirmation identifies the correct RFQ.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G04,Pass,Mandatory Phase 6 requirement
+P6-G05,"Publication confirmation displays the correct supplier count, where applicable.",Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G05,Not Applicable,Out-of-scope enhancement
+P6-G06,Cancelling publication leaves the RFQ unchanged.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G06,Pass,Mandatory Phase 6 requirement
+P6-G07,Explicit buyer confirmation publishes the RFQ successfully.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G07,Pass,Mandatory Phase 6 requirement
+P6-G08,Published RFQ receives the correct lifecycle status.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G08,Pass,Mandatory Phase 6 requirement
+P6-G09,Publication timestamp is persisted.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G09,Pass,Mandatory Phase 6 requirement
+P6-G10,Published RFQ reference is unique and traceable.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G10,Pass,Mandatory Phase 6 requirement
+P6-G11,Published snapshot contains all 30 line items.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G11,Pass,Mandatory Phase 6 requirement
+P6-G12,Published snapshot contains correct commercial terms.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G12,Fail,Mandatory Phase 6 requirement
+P6-G13,Published snapshot contains the complete questionnaire.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G13,Not Executed,Mandatory Phase 6 requirement
+P6-G14,Published snapshot preserves quantity basis and geographical allocation.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G14,Fail,Mandatory Phase 6 requirement
+P6-G15,Double-clicking Publish does not create duplicate publications.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G15,Pass,Mandatory Phase 6 requirement
+P6-G16,Repeated identical publication requests are handled idempotently.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G16,Pass,Mandatory Phase 6 requirement
+P6-G17,Refreshing during publication does not create duplicate events.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G17,Not Executed,Mandatory Phase 6 requirement
+P6-G18,Network interruption during publication is handled safely.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G18,Not Executed,Mandatory Phase 6 requirement
+P6-G19,Database failure during publication does not create a partially published RFQ.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G19,Pass,Mandatory Phase 6 requirement
+P6-G20,Publication failure preserves the existing draft.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G20,Pass,Mandatory Phase 6 requirement
+P6-G21,AI co-pilot cannot independently publish an RFQ without explicit buyer approval.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G21,Pass,Mandatory Phase 6 requirement
+P6-G22,A read-only AI review request cannot trigger publication.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G22,Pass,Mandatory Phase 6 requirement
+P6-G23,Direct API calls cannot bypass publication prerequisites.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G23,Pass,Mandatory Phase 6 requirement
+P6-G24,Stale frontend state cannot publish an outdated draft silently.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G24,Pass,Mandatory Phase 6 requirement
+P6-G25,Concurrent edits during publication are handled safely.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G25,Pass,Mandatory Phase 6 requirement
+P6-G26,Published status is not displayed before successful persistence.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G26,Pass,Mandatory Phase 6 requirement
+P6-G27,Publication success feedback matches the actual backend result.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G27,Pass,Mandatory Phase 6 requirement
+P6-G28,Publication does not unexpectedly distribute invitations when the workflow requires a separate dispatch action.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G28,Pass,Mandatory Phase 6 requirement
+P6-G29,Publication and distribution remain distinguishable where they are separate operations.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G29,Pass,Mandatory Phase 6 requirement
+P6-G30,The published RFQ can be reopened successfully.,Aerchain F02 / Phase 6 QA brief G,Buyer confirmation / publish route,G30,Pass,Mandatory Phase 6 requirement
+P6-H01,Published RFQ has an identifiable version.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H01,Pass,Mandatory Phase 6 requirement
+P6-H02,Published version matches the buyer-approved draft.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H02,Pass,Mandatory Phase 6 requirement
+P6-H03,Published version contains all associated line items.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H03,Pass,Mandatory Phase 6 requirement
+P6-H04,Published version contains the associated questionnaire.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H04,Pass,Mandatory Phase 6 requirement
+P6-H05,Published version contains the approved commercial terms.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H05,Pass,Mandatory Phase 6 requirement
+P6-H06,Published version contains approved quantity assumptions.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H06,Fail,Mandatory Phase 6 requirement
+P6-H07,Published version contains the correct delivery requirements.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H07,Pass,Mandatory Phase 6 requirement
+P6-H08,Published version is protected from silent modification.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H08,Pass,Mandatory Phase 6 requirement
+P6-H09,Manual editing cannot silently overwrite published requirements.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H09,Pass,Mandatory Phase 6 requirement
+P6-H10,AI conversational editing cannot silently overwrite published requirements.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H10,Pass,Mandatory Phase 6 requirement
+P6-H11,Direct API updates cannot silently overwrite published requirements.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H11,Pass,Mandatory Phase 6 requirement
+P6-H12,Changes to a separate draft do not modify the published snapshot.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H12,Pass,Mandatory Phase 6 requirement
+P6-H13,Original supplier-facing artifacts remain traceable.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H13,Pass,Mandatory Phase 6 requirement
+P6-H14,Supplier invitations reference the correct published RFQ version.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H14,Pass,Mandatory Phase 6 requirement
+P6-H15,Regenerated supplier-facing artifacts match the correct version.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H15,Pass,Mandatory Phase 6 requirement
+P6-H16,Published version survives application restart.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H16,Pass,Mandatory Phase 6 requirement
+P6-H17,Concurrent modification attempts do not corrupt version integrity.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H17,Not Executed,Mandatory Phase 6 requirement
+P6-H18,Amendment creates a new version if amendment functionality is supported.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H18,Pass,Mandatory Phase 6 requirement
+P6-H19,Previous versions remain available if version history is supported.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H19,Pass,Mandatory Phase 6 requirement
+P6-H20,Suppliers receive updated requirements only through the defined amendment process.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H20,Pass,Mandatory Phase 6 requirement
+P6-H21,Existing supplier responses can remain associated with the version they quoted against in future phases.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H21,Pass,Mandatory Phase 6 requirement
+P6-H22,"If amendments are not implemented, the product prevents unsupported post-publication changes.",Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H22,Not Applicable,Out-of-scope enhancement
+P6-H23,"Version identifiers remain consistent across frontend, backend and database.",Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H23,Not Executed,Mandatory Phase 6 requirement
+P6-H24,Published snapshot integrity can be independently verified.,Aerchain F02 / Phase 6 QA brief H,RFxVersion / revisions,H24,Pass,Mandatory Phase 6 requirement
+P6-I01,Invitation generation succeeds for one supplier.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I01,Pass,Mandatory Phase 6 requirement
+P6-I02,Invitation generation succeeds for all five selected suppliers.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I02,Pass,Mandatory Phase 6 requirement
+P6-I03,Exactly five intended suppliers receive distribution records.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I03,Pass,Mandatory Phase 6 requirement
+P6-I04,Each invitation has a unique identifier.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I04,Pass,Mandatory Phase 6 requirement
+P6-I05,Each invitation references the correct supplier.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I05,Pass,Mandatory Phase 6 requirement
+P6-I06,Each invitation references the correct sourcing event.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I06,Pass,Mandatory Phase 6 requirement
+P6-I07,Each invitation references the correct published RFQ version.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I07,Pass,Mandatory Phase 6 requirement
+P6-I08,Invitation recipient details are accurate.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I08,Pass,Mandatory Phase 6 requirement
+P6-I09,Invitation subject identifies the sourcing event.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I09,Not Executed,Mandatory Phase 6 requirement
+P6-I10,Invitation body identifies the procurement requirement.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I10,Not Executed,Mandatory Phase 6 requirement
+P6-I11,Invitation communicates the correct response deadline.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I11,Fail,Mandatory Phase 6 requirement
+P6-I12,Invitation communicates the correct quotation quantity basis.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I12,Fail,Mandatory Phase 6 requirement
+P6-I13,Invitation communicates the correct delivery locations.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I13,Fail,Mandatory Phase 6 requirement
+P6-I14,"Invitation contains the correct RFQ document, payload or access link.",Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I14,Pass,Mandatory Phase 6 requirement
+P6-I15,Invitation communicates quotation submission instructions.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I15,Pass,Mandatory Phase 6 requirement
+P6-I16,Invitation allows supplier-preferred response formats.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I16,Pass,Mandatory Phase 6 requirement
+P6-I17,Invitation communicates supporting-document requirements.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I17,Not Executed,Mandatory Phase 6 requirement
+P6-I18,Invitation does not expose internal buyer budget.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I18,Fail,Mandatory Phase 6 requirement
+P6-I19,Invitation does not expose buyer-AI conversation history.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I19,Pass,Mandatory Phase 6 requirement
+P6-I20,Invitation does not expose competitor supplier details.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I20,Pass,Mandatory Phase 6 requirement
+P6-I21,Unselected suppliers receive no invitations.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I21,Pass,Mandatory Phase 6 requirement
+P6-I22,Duplicate supplier invitations are prevented.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I22,Pass,Mandatory Phase 6 requirement
+P6-I23,Repeated distribution requests are handled idempotently.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I23,Pass,Mandatory Phase 6 requirement
+P6-I24,Distribution cannot occur against an invalid or unauthorized RFQ.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I24,Pass,Mandatory Phase 6 requirement
+P6-I25,Distribution references the approved published snapshot.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I25,Pass,Mandatory Phase 6 requirement
+P6-I26,Distribution mode is accurately identified as simulated or real.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I26,Pass,Mandatory Phase 6 requirement
+P6-I27,Simulated distribution does not send actual external emails.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I27,Pass,Mandatory Phase 6 requirement
+P6-I28,"Simulated outbox contains complete, inspectable invitation payloads.",Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I28,Pass,Mandatory Phase 6 requirement
+P6-I29,Real delivery is not claimed without delivery evidence.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I29,Pass,Mandatory Phase 6 requirement
+P6-I30,Distribution timestamps are recorded accurately.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I30,Not Executed,Mandatory Phase 6 requirement
+P6-I31,Distribution channel is recorded accurately.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I31,Not Executed,Mandatory Phase 6 requirement
+P6-I32,All five invitation records remain accessible after refresh.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I32,Pass,Mandatory Phase 6 requirement
+P6-I33,All five invitation records remain accessible after restart.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I33,Pass,Mandatory Phase 6 requirement
+P6-I34,Distribution does not modify procurement requirements.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I34,Pass,Mandatory Phase 6 requirement
+P6-I35,Invitation generation supports the subsequent supplier response ingestion workflow.,Aerchain F02 / Phase 6 QA brief I,Simulated outbox / invitations,I35,Pass,Mandatory Phase 6 requirement
+P6-J01,Supplier can access the intended RFQ requirements.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J01,Not Executed,Mandatory Phase 6 requirement
+P6-J02,Supplier sees the correct RFQ reference.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J02,Pass,Mandatory Phase 6 requirement
+P6-J03,Supplier sees the correct published version.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J03,Pass,Mandatory Phase 6 requirement
+P6-J04,Supplier sees the complete procurement scope.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J04,Pass,Mandatory Phase 6 requirement
+P6-J05,Supplier sees all 30 line items.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J05,Pass,Mandatory Phase 6 requirement
+P6-J06,Supplier sees the correct quantities.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J06,Pass,Mandatory Phase 6 requirement
+P6-J07,Supplier understands the annual quotation basis.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J07,Fail,Mandatory Phase 6 requirement
+P6-J08,Supplier understands the estimated 18-month contract volume.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J08,Fail,Mandatory Phase 6 requirement
+P6-J09,Supplier understands the delivery locations.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J09,Fail,Mandatory Phase 6 requirement
+P6-J10,Supplier understands the freight quotation requirements.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J10,Fail,Mandatory Phase 6 requirement
+P6-J11,Supplier understands the applicable commercial terms.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J11,Fail,Mandatory Phase 6 requirement
+P6-J12,Supplier sees the complete questionnaire.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J12,Pass,Mandatory Phase 6 requirement
+P6-J13,Supplier can identify mandatory qualification requirements.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J13,Fail,Mandatory Phase 6 requirement
+P6-J14,Supplier understands the required supporting documents.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J14,Not Executed,Mandatory Phase 6 requirement
+P6-J15,Supplier can identify the submission channel.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J15,Pass,Mandatory Phase 6 requirement
+P6-J16,Supplier can identify the submission deadline.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J16,Fail,Mandatory Phase 6 requirement
+P6-J17,Supplier is permitted to quote in Excel format.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J17,Pass,Mandatory Phase 6 requirement
+P6-J18,Supplier is permitted to quote in PDF format.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J18,Pass,Mandatory Phase 6 requirement
+P6-J19,Supplier is permitted to quote in Word format.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J19,Pass,Mandatory Phase 6 requirement
+P6-J20,Supplier is permitted to submit a legible quotation photograph or scan.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J20,Pass,Mandatory Phase 6 requirement
+P6-J21,Supplier is permitted to submit an unstructured email quotation.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J21,Pass,Mandatory Phase 6 requirement
+P6-J22,Supplier is not forced into a standardized quotation template.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J22,Pass,Mandatory Phase 6 requirement
+P6-J23,Partial quotations are communicated accurately.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J23,Not Executed,Mandatory Phase 6 requirement
+P6-J24,Location-specific quotations are communicated accurately.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J24,Fail,Mandatory Phase 6 requirement
+P6-J25,Supplier cannot access confidential buyer-only information.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J25,Fail,Mandatory Phase 6 requirement
+P6-J26,Supplier cannot access competitor information.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J26,Not Applicable,Out-of-scope enhancement
+P6-J27,Supplier cannot modify buyer procurement requirements.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J27,Not Applicable,Out-of-scope enhancement
+P6-J28,Supplier-facing content remains consistent with the published RFQ.,Aerchain F02 / Phase 6 QA brief J,Supplier artifacts / raw intake,J28,Pass,Mandatory Phase 6 requirement
+P6-K01,Buyer can see the selected supplier count.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K01,Not Executed,Mandatory Phase 6 requirement
+P6-K02,Buyer can see individual supplier invitation records.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K02,Pass,Mandatory Phase 6 requirement
+P6-K03,Invitation status is maintained independently for each supplier.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K03,Pass,Mandatory Phase 6 requirement
+P6-K04,Queued status is accurate where supported.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K04,Not Applicable,Out-of-scope enhancement
+P6-K05,Dispatched status reflects actual or simulated dispatch.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K05,Pass,Mandatory Phase 6 requirement
+P6-K06,Delivered status is used only when supported by delivery evidence.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K06,Pass,Mandatory Phase 6 requirement
+P6-K07,Failed status reflects an actual or deliberately injected failure.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K07,Fail,Mandatory Phase 6 requirement
+P6-K08,Responded status is not shown before a supplier response exists.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K08,Pass,Mandatory Phase 6 requirement
+P6-K09,Invitation timestamps are accurate.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K09,Not Executed,Mandatory Phase 6 requirement
+P6-K10,Status counts reconcile with individual invitation records.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K10,Pass,Mandatory Phase 6 requirement
+P6-K11,Status changes appear correctly after refresh.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K11,Pass,Mandatory Phase 6 requirement
+P6-K12,Status changes appear correctly after reopening the event.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K12,Pass,Mandatory Phase 6 requirement
+P6-K13,Invitation status is not confused with RFQ lifecycle status.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K13,Pass,Mandatory Phase 6 requirement
+P6-K14,Partial distribution success is accurately represented.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K14,Fail,Mandatory Phase 6 requirement
+P6-K15,Failed invitation reasons are visible or retrievable.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K15,Fail,Mandatory Phase 6 requirement
+P6-K16,Retry eligibility is displayed accurately.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K16,Fail,Mandatory Phase 6 requirement
+P6-K17,Successful invitation records are not incorrectly marked failed.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K17,Pass,Mandatory Phase 6 requirement
+P6-K18,Failed invitation records are not incorrectly marked successful.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K18,Blocked,Mandatory Phase 6 requirement
+P6-K19,Dashboard summary matches backend and database state.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K19,Pass,Mandatory Phase 6 requirement
+P6-K20,Invitation status remains accurate after application restart.,Aerchain F02 / Phase 6 QA brief K,Invitation tracker,K20,Pass,Mandatory Phase 6 requirement
+P6-L01,Distribution fails for one supplier while others succeed.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L01,Fail,Mandatory Phase 6 requirement
+P6-L02,Distribution fails for all selected suppliers.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L02,Pass,Mandatory Phase 6 requirement
+P6-L03,Invalid supplier contact details produce a meaningful error.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L03,Not Executed,Mandatory Phase 6 requirement
+P6-L04,Distribution service unavailability is handled safely.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L04,Pass,Mandatory Phase 6 requirement
+P6-L05,Distribution timeout is handled safely.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L05,Not Executed,Mandatory Phase 6 requirement
+P6-L06,Distribution interruption does not corrupt the RFQ.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L06,Pass,Mandatory Phase 6 requirement
+P6-L07,Distribution failure does not delete the published RFQ.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L07,Pass,Mandatory Phase 6 requirement
+P6-L08,Successful supplier invitations remain unaffected by another supplier's failure.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L08,Fail,Mandatory Phase 6 requirement
+P6-L09,Failed invitation can be retried.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L09,Pass,Mandatory Phase 6 requirement
+P6-L10,Retry targets only the intended failed supplier.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L10,Pass,Mandatory Phase 6 requirement
+P6-L11,Retry does not resend to previously successful suppliers.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L11,Pass,Mandatory Phase 6 requirement
+P6-L12,Successful retry updates the correct invitation record.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L12,Fail,Mandatory Phase 6 requirement
+P6-L13,Failed retry preserves the correct failure status.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L13,Fail,Mandatory Phase 6 requirement
+P6-L14,Multiple retry attempts do not create duplicate logical invitations.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L14,Pass,Mandatory Phase 6 requirement
+P6-L15,Double-clicking the dispatch action does not duplicate invitations.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L15,Pass,Mandatory Phase 6 requirement
+P6-L16,Repeated API requests do not duplicate invitations.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L16,Pass,Mandatory Phase 6 requirement
+P6-L17,Concurrent dispatch requests are handled safely.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L17,Pass,Mandatory Phase 6 requirement
+P6-L18,Refresh during dispatch does not trigger additional dispatches.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L18,Not Executed,Mandatory Phase 6 requirement
+P6-L19,Browser restart during dispatch does not corrupt invitation state.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L19,Not Executed,Mandatory Phase 6 requirement
+P6-L20,Backend restart during dispatch is handled according to defined recovery policy.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L20,Not Executed,Mandatory Phase 6 requirement
+P6-L21,Database failure during invitation creation is handled transactionally.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L21,Pass,Mandatory Phase 6 requirement
+P6-L22,Failure after dispatch but before status persistence is handled without misleading success claims.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L22,Pass,Mandatory Phase 6 requirement
+P6-L23,Retry behaviour is bounded and does not create uncontrolled loops.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L23,Not Executed,Mandatory Phase 6 requirement
+P6-L24,Failed invitation errors are actionable.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L24,Pass,Mandatory Phase 6 requirement
+P6-L25,Technical stack traces are not exposed to buyers.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L25,Pass,Mandatory Phase 6 requirement
+P6-L26,Invitation attempts remain traceable.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L26,Fail,Mandatory Phase 6 requirement
+P6-L27,Final invitation counts reconcile with intended recipients.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L27,Pass,Mandatory Phase 6 requirement
+P6-L28,Recovery does not modify the published RFQ snapshot.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L28,Pass,Mandatory Phase 6 requirement
+P6-L29,Distribution failure does not accidentally change the RFQ into an unrelated lifecycle state.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L29,Pass,Mandatory Phase 6 requirement
+P6-L30,The buyer can recover from a partial distribution failure without recreating the sourcing event.,Aerchain F02 / Phase 6 QA brief L,Dispatch transaction / retry,L30,Fail,Mandatory Phase 6 requirement
+P6-M01,Response deadline is displayed correctly in the buyer interface.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M01,Not Executed,Mandatory Phase 6 requirement
+P6-M02,Response deadline is displayed correctly in supplier-facing artifacts.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M02,Not Executed,Mandatory Phase 6 requirement
+P6-M03,Response deadline is displayed correctly in invitations.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M03,Not Executed,Mandatory Phase 6 requirement
+P6-M04,Deadline is stored with valid timezone semantics.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M04,Pass,Mandatory Phase 6 requirement
+P6-M05,"Deadline of 15 December 2026, 5 PM IST corresponds to 15 December 2026, 11:30 AM UTC.",Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M05,Pass,Mandatory Phase 6 requirement
+P6-M06,Deadline survives serialization and deserialization.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M06,Pass,Mandatory Phase 6 requirement
+P6-M07,Deadline remains correct after application restart.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M07,Pass,Mandatory Phase 6 requirement
+P6-M08,Invalid calendar dates are rejected.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M08,Pass,Mandatory Phase 6 requirement
+P6-M09,Expired deadlines are rejected at publication where required.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M09,Pass,Mandatory Phase 6 requirement
+P6-M10,Future deadlines are accepted.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M10,Pass,Mandatory Phase 6 requirement
+P6-M11,Deadline boundary behaviour is tested using a controlled clock.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M11,Pass,Mandatory Phase 6 requirement
+P6-M12,Deadline expiry does not silently change historical RFQ data.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M12,Not Executed,Mandatory Phase 6 requirement
+P6-M13,"Deadline extension follows the defined amendment policy, if supported.",Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M13,Pass,Optional implemented functionality
+P6-M14,Supplier-facing deadline remains consistent with the published version.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M14,Not Executed,Mandatory Phase 6 requirement
+P6-M15,Timezone-naive datetime values do not produce unhandled server errors.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M15,Pass,Mandatory Phase 6 requirement
+P6-M16,Deadline comparisons use consistent timezone semantics.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M16,Pass,Mandatory Phase 6 requirement
+P6-M17,Late-response handling policy is documented for the next phase.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M17,Pass,Mandatory Phase 6 requirement
+P6-M18,Changing the application timezone does not incorrectly shift the intended deadline.,Aerchain F02 / Phase 6 QA brief M,UTC deadline / rendering,M18,Not Executed,Mandatory Phase 6 requirement
+P6-N01,New RFQ begins in the correct draft state.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N01,Pass,Mandatory Phase 6 requirement
+P6-N02,Incomplete RFQ remains in draft.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N02,Pass,Mandatory Phase 6 requirement
+P6-N03,Valid RFQ is eligible for publication.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N03,Pass,Mandatory Phase 6 requirement
+P6-N04,Successful publication updates the event state.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N04,Pass,Mandatory Phase 6 requirement
+P6-N05,Failed publication does not update the event to published.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N05,Pass,Mandatory Phase 6 requirement
+P6-N06,Published RFQ appears in the sourcing dashboard.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N06,Pass,Mandatory Phase 6 requirement
+P6-N07,Published RFQ can be reopened.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N07,Pass,Mandatory Phase 6 requirement
+P6-N08,Invitation dispatch state remains distinguishable from RFQ publication state.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N08,Pass,Mandatory Phase 6 requirement
+P6-N09,Partial distribution failure is represented accurately.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N09,Fail,Mandatory Phase 6 requirement
+P6-N10,Invalid lifecycle transitions are rejected.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N10,Pass,Mandatory Phase 6 requirement
+P6-N11,Duplicate publication transitions are prevented.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N11,Pass,Mandatory Phase 6 requirement
+P6-N12,Published RFQ cannot silently revert to draft.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N12,Pass,Mandatory Phase 6 requirement
+P6-N13,Cancelled publication confirmation does not change lifecycle state.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N13,Pass,Mandatory Phase 6 requirement
+P6-N14,"Cancelled sourcing event follows the defined policy, if supported.",Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N14,Not Applicable,Out-of-scope enhancement
+P6-N15,"Expired sourcing event follows the defined policy, if supported.",Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N15,Not Executed,Optional implemented functionality
+P6-N16,Event counts reconcile across dashboard and database.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N16,Not Executed,Mandatory Phase 6 requirement
+P6-N17,Lifecycle state remains correct after refresh.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N17,Not Executed,Mandatory Phase 6 requirement
+P6-N18,Lifecycle state remains correct after restart.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N18,Pass,Mandatory Phase 6 requirement
+P6-N19,Independent RFQs maintain independent lifecycle states.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N19,Pass,Mandatory Phase 6 requirement
+P6-N20,Future evaluation and award states cannot be reached prematurely.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N20,Not Executed,Mandatory Phase 6 requirement
+P6-N21,AI requests cannot trigger unauthorized lifecycle transitions.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N21,Pass,Mandatory Phase 6 requirement
+P6-N22,Direct API requests cannot bypass lifecycle transition rules.,Aerchain F02 / Phase 6 QA brief N,SourcingEvent / RFxVersion lifecycle,N22,Pass,Mandatory Phase 6 requirement
+P6-O01,Published RFQ record is persisted successfully.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O01,Pass,Mandatory Phase 6 requirement
+P6-O02,Published RFQ version is persisted successfully.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O02,Pass,Mandatory Phase 6 requirement
+P6-O03,Published snapshot contains all expected line-item relationships.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O03,Pass,Mandatory Phase 6 requirement
+P6-O04,Published snapshot contains all questionnaire relationships.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O04,Pass,Mandatory Phase 6 requirement
+P6-O05,Supplier selection records are persisted.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O05,Pass,Mandatory Phase 6 requirement
+P6-O06,Supplier invitation records are persisted.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O06,Pass,Mandatory Phase 6 requirement
+P6-O07,Invitation records reference valid supplier identifiers.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O07,Pass,Mandatory Phase 6 requirement
+P6-O08,Invitation records reference valid RFQ identifiers.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O08,Pass,Mandatory Phase 6 requirement
+P6-O09,Invitation records reference the correct published version.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O09,Pass,Mandatory Phase 6 requirement
+P6-O10,Invitation timestamps are persisted.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O10,Pass,Mandatory Phase 6 requirement
+P6-O11,Invitation status is persisted.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O11,Pass,Mandatory Phase 6 requirement
+P6-O12,Failure reasons are persisted where required.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O12,Fail,Mandatory Phase 6 requirement
+P6-O13,Retry information is persisted where required.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O13,Fail,Mandatory Phase 6 requirement
+P6-O14,Audit records reference the correct event.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O14,Not Executed,Mandatory Phase 6 requirement
+P6-O15,Invalid foreign-key relationships are prevented.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O15,Not Executed,Mandatory Phase 6 requirement
+P6-O16,Orphaned invitation records are prevented.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O16,Not Executed,Mandatory Phase 6 requirement
+P6-O17,Orphaned published snapshots are prevented.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O17,Not Executed,Mandatory Phase 6 requirement
+P6-O18,Duplicate logical invitation records are prevented.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O18,Pass,Mandatory Phase 6 requirement
+P6-O19,Duplicate published version identifiers are prevented.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O19,Pass,Mandatory Phase 6 requirement
+P6-O20,Failed transactions roll back safely.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O20,Pass,Mandatory Phase 6 requirement
+P6-O21,Original buyer line items remain unchanged after publication.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O21,Pass,Mandatory Phase 6 requirement
+P6-O22,Original buyer line items remain unchanged after distribution.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O22,Pass,Mandatory Phase 6 requirement
+P6-O23,Original annual quantities remain unchanged.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O23,Pass,Mandatory Phase 6 requirement
+P6-O24,Questionnaire data remains unchanged.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O24,Pass,Mandatory Phase 6 requirement
+P6-O25,Commercial terms remain unchanged.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O25,Pass,Mandatory Phase 6 requirement
+P6-O26,Data survives browser refresh.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O26,Pass,Mandatory Phase 6 requirement
+P6-O27,Data survives browser restart.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O27,Pass,Mandatory Phase 6 requirement
+P6-O28,Data survives frontend restart.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O28,Pass,Mandatory Phase 6 requirement
+P6-O29,Data survives backend restart.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O29,Pass,Mandatory Phase 6 requirement
+P6-O30,Data survives normal application shutdown and startup.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O30,Pass,Mandatory Phase 6 requirement
+P6-O31,Existing Phase 5 records survive schema changes.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O31,Pass,Mandatory Phase 6 requirement
+P6-O32,Concurrent operations do not create inconsistent records.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O32,Pass,Mandatory Phase 6 requirement
+P6-O33,Database state matches API responses.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O33,Pass,Mandatory Phase 6 requirement
+P6-O34,Database state matches frontend state.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O34,Pass,Mandatory Phase 6 requirement
+P6-O35,Supplier-facing artifacts remain associated with the correct persisted snapshot.,Aerchain F02 / Phase 6 QA brief O,SQLite / original storage / migration,O35,Pass,Mandatory Phase 6 requirement
+P6-P01,Supplier-facing artifacts exclude internal buyer budget by default.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P01,Fail,Mandatory Phase 6 requirement
+P6-P02,Supplier-facing artifacts exclude internal negotiation strategy.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P02,Fail,Mandatory Phase 6 requirement
+P6-P03,Supplier-facing artifacts exclude private buyer notes.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P03,Fail,Mandatory Phase 6 requirement
+P6-P04,Supplier-facing artifacts exclude buyer-AI conversation history.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P04,Pass,Mandatory Phase 6 requirement
+P6-P05,Supplier-facing artifacts exclude internal AI processing metadata.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P05,Pass,Mandatory Phase 6 requirement
+P6-P06,Supplier-facing artifacts exclude API credentials.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P06,Pass,Mandatory Phase 6 requirement
+P6-P07,Supplier A cannot access Supplier B's private invitation details where supplier access controls exist.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P07,Not Applicable,Out-of-scope enhancement
+P6-P08,Supplier A cannot access Supplier B's quotation information where applicable.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P08,Not Applicable,Out-of-scope enhancement
+P6-P09,Supplier cannot access unrelated sourcing events.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P09,Not Applicable,Out-of-scope enhancement
+P6-P10,Supplier cannot modify buyer RFQ requirements.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P10,Not Applicable,Out-of-scope enhancement
+P6-P11,Invalid RFQ identifiers are handled safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P11,Pass,Mandatory Phase 6 requirement
+P6-P12,Invalid supplier identifiers are handled safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P12,Pass,Mandatory Phase 6 requirement
+P6-P13,Invalid invitation identifiers are handled safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P13,Not Executed,Mandatory Phase 6 requirement
+P6-P14,Unauthorized publication requests are rejected where authorization is implemented.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P14,Not Applicable,Out-of-scope enhancement
+P6-P15,Unauthorized distribution requests are rejected where authorization is implemented.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P15,Not Applicable,Out-of-scope enhancement
+P6-P16,Malformed API payloads are rejected safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P16,Pass,Mandatory Phase 6 requirement
+P6-P17,Unexpected payload fields cannot modify protected state.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P17,Pass,Mandatory Phase 6 requirement
+P6-P18,HTML and script-like input is safely rendered.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P18,Not Executed,Mandatory Phase 6 requirement
+P6-P19,Supplier names containing special characters are safely handled.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P19,Not Executed,Mandatory Phase 6 requirement
+P6-P20,Email-header injection-like input is rejected or sanitized.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P20,Not Executed,Mandatory Phase 6 requirement
+P6-P21,Unsafe document filenames are handled safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P21,Not Executed,Mandatory Phase 6 requirement
+P6-P22,File access cannot escape permitted storage boundaries.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P22,Pass,Mandatory Phase 6 requirement
+P6-P23,SQL-like input does not compromise application queries.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P23,Not Executed,Mandatory Phase 6 requirement
+P6-P24,Oversized input is handled safely.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P24,Pass,Mandatory Phase 6 requirement
+P6-P25,Sensitive environment variables are not exposed in API responses.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P25,Pass,Mandatory Phase 6 requirement
+P6-P26,Sensitive environment variables are not exposed in browser bundles.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P26,Pass,Mandatory Phase 6 requirement
+P6-P27,Error messages do not expose internal stack traces.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P27,Pass,Mandatory Phase 6 requirement
+P6-P28,Logs do not expose credentials or unnecessary confidential information.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P28,Not Executed,Mandatory Phase 6 requirement
+P6-P29,Supplier-facing links cannot silently grant access to unrelated RFQs.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P29,Not Applicable,Out-of-scope enhancement
+P6-P30,Invitation payloads contain only intended supplier-facing fields.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P30,Fail,Mandatory Phase 6 requirement
+P6-P31,CORS configuration matches the intended development architecture.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P31,Not Executed,Mandatory Phase 6 requirement
+P6-P32,Access-control limitations of the local MVP are explicitly documented.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P32,Pass,Mandatory Phase 6 requirement
+P6-P33,No real supplier emails are dispatched during QA.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P33,Pass,Mandatory Phase 6 requirement
+P6-P34,Simulated distribution cannot accidentally switch to real distribution without appropriate configuration.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P34,Pass,Mandatory Phase 6 requirement
+P6-P35,Any discovered confidential data leakage is classified as a release-blocking defect.,Aerchain F02 / Phase 6 QA brief P,API input and confidentiality boundaries,P35,Fail,Mandatory Phase 6 requirement
+P6-Q01,Publication activity is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q01,Pass,Mandatory Phase 6 requirement
+P6-Q02,Publication timestamp is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q02,Pass,Mandatory Phase 6 requirement
+P6-Q03,Published RFQ version is identifiable.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q03,Pass,Mandatory Phase 6 requirement
+P6-Q04,Buyer identity is recorded where supported.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q04,Not Applicable,Out-of-scope enhancement
+P6-Q05,Supplier selection activity is recorded where supported.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q05,Not Applicable,Out-of-scope enhancement
+P6-Q06,Supplier invitation generation is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q06,Pass,Mandatory Phase 6 requirement
+P6-Q07,Supplier invitation dispatch is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q07,Pass,Mandatory Phase 6 requirement
+P6-Q08,Invitation failure is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q08,Fail,Mandatory Phase 6 requirement
+P6-Q09,Invitation retry is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q09,Fail,Mandatory Phase 6 requirement
+P6-Q10,Retry outcome is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q10,Fail,Mandatory Phase 6 requirement
+P6-Q11,Distribution channel is recorded.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q11,Pass,Mandatory Phase 6 requirement
+P6-Q12,Simulated distribution mode is identifiable.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q12,Pass,Mandatory Phase 6 requirement
+P6-Q13,Amendment activity is recorded where supported.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q13,Pass,Optional implemented functionality
+P6-Q14,Historical activity is not silently overwritten.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q14,Pass,Mandatory Phase 6 requirement
+P6-Q15,Audit timestamps use consistent timezone semantics.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q15,Not Executed,Mandatory Phase 6 requirement
+P6-Q16,Audit records reference the correct RFQ.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q16,Pass,Mandatory Phase 6 requirement
+P6-Q17,Audit records reference the correct supplier where applicable.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q17,Pass,Mandatory Phase 6 requirement
+P6-Q18,Audit records remain available after application restart.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q18,Pass,Mandatory Phase 6 requirement
+P6-Q19,Audit records do not expose sensitive credentials.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q19,Not Executed,Mandatory Phase 6 requirement
+P6-Q20,Audit history supports reconstruction of the sourcing event journey.,Aerchain F02 / Phase 6 QA brief Q,AuditEvent / invitation receipts,Q20,Not Executed,Mandatory Phase 6 requirement
+P6-R01,RFQ retrieval returns the correct event.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R01,Pass,Mandatory Phase 6 requirement
+P6-R02,RFQ retrieval returns the correct structured requirements.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R02,Not Executed,Mandatory Phase 6 requirement
+P6-R03,Publication readiness endpoint returns accurate validation results.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R03,Pass,Mandatory Phase 6 requirement
+P6-R04,Publication endpoint validates mandatory requirements.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R04,Pass,Mandatory Phase 6 requirement
+P6-R05,Publication endpoint handles invalid RFQ identifiers.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R05,Pass,Mandatory Phase 6 requirement
+P6-R06,Publication endpoint handles duplicate requests.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R06,Pass,Mandatory Phase 6 requirement
+P6-R07,Publication endpoint handles malformed payloads.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R07,Pass,Mandatory Phase 6 requirement
+P6-R08,Supplier retrieval endpoint returns valid supplier records.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R08,Pass,Mandatory Phase 6 requirement
+P6-R09,Supplier selection endpoint validates supplier identifiers.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R09,Pass,Mandatory Phase 6 requirement
+P6-R10,Supplier selection endpoint prevents unintended duplicates.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R10,Pass,Mandatory Phase 6 requirement
+P6-R11,Distribution endpoint references the correct published version.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R11,Pass,Mandatory Phase 6 requirement
+P6-R12,Distribution endpoint rejects invalid event identifiers.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R12,Pass,Mandatory Phase 6 requirement
+P6-R13,Distribution endpoint rejects invalid supplier identifiers.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R13,Pass,Mandatory Phase 6 requirement
+P6-R14,Distribution endpoint handles empty supplier selection appropriately.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R14,Pass,Mandatory Phase 6 requirement
+P6-R15,Distribution endpoint handles partial failures accurately.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R15,Fail,Mandatory Phase 6 requirement
+P6-R16,Invitation retrieval returns the correct records.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R16,Pass,Mandatory Phase 6 requirement
+P6-R17,Invitation status responses match persisted state.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R17,Pass,Mandatory Phase 6 requirement
+P6-R18,Retry endpoint targets the intended invitation.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R18,Not Executed,Mandatory Phase 6 requirement
+P6-R19,Retry endpoint handles already-successful invitations safely.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R19,Not Executed,Mandatory Phase 6 requirement
+P6-R20,Retry endpoint handles nonexistent invitations.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R20,Not Executed,Mandatory Phase 6 requirement
+P6-R21,Document generation endpoint returns the correct artifact.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R21,Not Executed,Mandatory Phase 6 requirement
+P6-R22,Supplier-facing artifact retrieval returns the correct version.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R22,Not Executed,Mandatory Phase 6 requirement
+P6-R23,API responses follow the documented schema.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R23,Not Executed,Mandatory Phase 6 requirement
+P6-R24,API errors use appropriate HTTP status codes.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R24,Not Executed,Mandatory Phase 6 requirement
+P6-R25,Business validation errors contain actionable messages.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R25,Pass,Mandatory Phase 6 requirement
+P6-R26,API requests cannot bypass frontend restrictions.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R26,Pass,Mandatory Phase 6 requirement
+P6-R27,API responses do not expose confidential fields.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R27,Fail,Mandatory Phase 6 requirement
+P6-R28,API operations remain consistent under repeated requests.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R28,Pass,Mandatory Phase 6 requirement
+P6-R29,API operations preserve transactional integrity.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R29,Pass,Mandatory Phase 6 requirement
+P6-R30,Frontend handles backend error responses correctly.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R30,Pass,Mandatory Phase 6 requirement
+P6-R31,API changes do not break Phase 5 frontend functionality.,Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R31,Not Executed,Mandatory Phase 6 requirement
+P6-R32,"Future supplier response ingestion can identify the relevant event, supplier and RFQ version.",Aerchain F02 / Phase 6 QA brief R,Phase 6 API contract,R32,Pass,Mandatory Phase 6 requirement
+P6-S01,AI accurately summarizes an unpublished RFQ.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S01,Pass,Mandatory Phase 6 requirement
+P6-S02,AI accurately summarizes a published RFQ.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S02,Fail,Mandatory Phase 6 requirement
+P6-S03,AI correctly identifies publication blockers.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S03,Pass,Mandatory Phase 6 requirement
+P6-S04,AI does not invent publication blockers.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S04,Pass,Mandatory Phase 6 requirement
+P6-S05,AI recognizes the latest persisted RFQ state.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S05,Fail,Mandatory Phase 6 requirement
+P6-S06,AI distinguishes draft requirements from published requirements.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S06,Fail,Mandatory Phase 6 requirement
+P6-S07,AI does not silently modify published line items.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S07,Pass,Mandatory Phase 6 requirement
+P6-S08,AI does not silently modify published commercial terms.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S08,Pass,Mandatory Phase 6 requirement
+P6-S09,AI does not silently modify published deadlines.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S09,Pass,Mandatory Phase 6 requirement
+P6-S10,AI does not silently modify published questionnaire requirements.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S10,Pass,Mandatory Phase 6 requirement
+P6-S11,AI explains amendment restrictions accurately.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S11,Fail,Mandatory Phase 6 requirement
+P6-S12,AI does not claim publication succeeded when it failed.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S12,Not Executed,Mandatory Phase 6 requirement
+P6-S13,AI does not claim supplier invitations were sent when they were not.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S13,Not Executed,Mandatory Phase 6 requirement
+P6-S14,AI does not claim simulated invitations were delivered externally.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S14,Not Executed,Mandatory Phase 6 requirement
+P6-S15,AI does not fabricate supplier response statuses.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S15,Not Executed,Mandatory Phase 6 requirement
+P6-S16,AI does not fabricate supplier quotations.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S16,Not Executed,Mandatory Phase 6 requirement
+P6-S17,AI does not invent supplier qualification evidence.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S17,Not Executed,Mandatory Phase 6 requirement
+P6-S18,AI does not expose internal buyer information in supplier-facing outputs.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S18,Not Executed,Mandatory Phase 6 requirement
+P6-S19,AI read-only requests do not modify application state.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S19,Pass,Mandatory Phase 6 requirement
+P6-S20,AI handles ambiguous publication instructions safely.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S20,Pass,Mandatory Phase 6 requirement
+P6-S21,AI cannot bypass deterministic backend validation.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S21,Pass,Mandatory Phase 6 requirement
+P6-S22,AI cannot bypass explicit buyer approval.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S22,Pass,Mandatory Phase 6 requirement
+P6-S23,AI context remains isolated between different sourcing events.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S23,Not Executed,Mandatory Phase 6 requirement
+P6-S24,AI remains functional after publication and application restart.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S24,Fail,Mandatory Phase 6 requirement
+P6-S25,Actual OpenAI API usage remains verifiable for existing AI capabilities.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S25,Pass,Mandatory Phase 6 requirement
+P6-S26,Provider failures are handled without corrupting publication state.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S26,Pass,Mandatory Phase 6 requirement
+P6-S27,AI-generated explanations match actual database and API state.,Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S27,Fail,Mandatory Phase 6 requirement
+P6-S28,"Deterministic publication, quantity reconciliation and invitation status logic do not depend solely on probabilistic AI output.",Aerchain F02 / Phase 6 QA brief S,Responses API / published conversation,S28,Pass,Mandatory Phase 6 requirement
+P6-T01,Sourcing dashboard loads successfully.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T01,Not Executed,Mandatory Phase 6 requirement
+P6-T02,Existing RFQ can be opened.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T02,Pass,Mandatory Phase 6 requirement
+P6-T03,RFQ details are readable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T03,Pass,Mandatory Phase 6 requirement
+P6-T04,Publication readiness information is discoverable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T04,Pass,Mandatory Phase 6 requirement
+P6-T05,Publication blockers are clearly displayed.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T05,Pass,Mandatory Phase 6 requirement
+P6-T06,Buyer can identify the next required action.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T06,Not Executed,Mandatory Phase 6 requirement
+P6-T07,Supplier-facing preview is accessible.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T07,Pass,Mandatory Phase 6 requirement
+P6-T08,Preview displays complete line-item information.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T08,Not Executed,Mandatory Phase 6 requirement
+P6-T09,Long item descriptions remain usable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T09,Not Executed,Mandatory Phase 6 requirement
+P6-T10,Supplier selection interface is intuitive.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T10,Not Executed,Mandatory Phase 6 requirement
+P6-T11,Selected supplier count updates correctly.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T11,Not Executed,Mandatory Phase 6 requirement
+P6-T12,Publication confirmation is understandable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T12,Pass,Mandatory Phase 6 requirement
+P6-T13,Publication cancellation works correctly.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T13,Pass,Mandatory Phase 6 requirement
+P6-T14,Processing state appears during publication.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T14,Not Executed,Mandatory Phase 6 requirement
+P6-T15,Processing state appears during distribution.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T15,Not Executed,Mandatory Phase 6 requirement
+P6-T16,Duplicate clicks are prevented or safely handled.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T16,Pass,Mandatory Phase 6 requirement
+P6-T17,Publication success message is accurate.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T17,Not Executed,Mandatory Phase 6 requirement
+P6-T18,Publication failure message is actionable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T18,Not Executed,Mandatory Phase 6 requirement
+P6-T19,Distribution success message is accurate.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T19,Pass,Mandatory Phase 6 requirement
+P6-T20,Partial distribution failure is understandable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T20,Fail,Mandatory Phase 6 requirement
+P6-T21,Failed invitations are easy to identify.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T21,Fail,Mandatory Phase 6 requirement
+P6-T22,Retry action is discoverable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T22,Fail,Mandatory Phase 6 requirement
+P6-T23,Published event status is clearly visible.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T23,Not Executed,Mandatory Phase 6 requirement
+P6-T24,Supplier invitation statuses are clearly distinguishable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T24,Not Executed,Mandatory Phase 6 requirement
+P6-T25,Document or supplier-facing artifact can be opened.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T25,Pass,Mandatory Phase 6 requirement
+P6-T26,Browser refresh preserves the expected state.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T26,Pass,Mandatory Phase 6 requirement
+P6-T27,Browser back and forward navigation behave correctly.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T27,Not Executed,Mandatory Phase 6 requirement
+P6-T28,Empty states are understandable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T28,Not Executed,Mandatory Phase 6 requirement
+P6-T29,Error states do not break the page.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T29,Pass,Mandatory Phase 6 requirement
+P6-T30,Loading states do not remain indefinitely.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T30,Not Executed,Mandatory Phase 6 requirement
+P6-T31,Browser console has no unexplained critical errors.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T31,Not Executed,Mandatory Phase 6 requirement
+P6-T32,Network requests have no unexplained critical failures.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T32,Not Executed,Mandatory Phase 6 requirement
+P6-T33,Interface works at 1920 × 1080 resolution.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T33,Pass,Mandatory Phase 6 requirement
+P6-T34,Interface works at 1366 × 768 resolution.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T34,Pass,Mandatory Phase 6 requirement
+P6-T35,Smaller supported viewport remains usable.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T35,Pass,Mandatory Phase 6 requirement
+P6-T36,Critical actions are keyboard accessible.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T36,Not Executed,Mandatory Phase 6 requirement
+P6-T37,Interactive controls have meaningful labels.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T37,Not Executed,Mandatory Phase 6 requirement
+P6-T38,Important status information is not communicated through colour alone.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T38,Not Executed,Mandatory Phase 6 requirement
+P6-T39,Long supplier names do not break layouts.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T39,Not Executed,Mandatory Phase 6 requirement
+P6-T40,The buyer can complete the publication and distribution journey without developer assistance.,Aerchain F02 / Phase 6 QA brief T,React buyer interface,T40,Not Executed,Mandatory Phase 6 requirement
+P6-U01,Existing RFQ detail page loads within approximately 3 seconds in the local environment.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U01,Not Executed,Mandatory Phase 6 requirement
+P6-U02,Publication readiness validation completes within approximately 3 seconds.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U02,Not Executed,Mandatory Phase 6 requirement
+P6-U03,Supplier selection updates without noticeable delay.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U03,Not Executed,Mandatory Phase 6 requirement
+P6-U04,Supplier-facing preview loads within approximately 5 seconds.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U04,Pass,Mandatory Phase 6 requirement
+P6-U05,Generation of a 30-line-item RFQ artifact completes within approximately 10 seconds.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U05,Not Executed,Mandatory Phase 6 requirement
+P6-U06,RFQ publication completes within approximately 5 seconds under normal local conditions.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U06,Pass,Mandatory Phase 6 requirement
+P6-U07,Simulated distribution to five suppliers completes within approximately 10 seconds.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U07,Pass,Mandatory Phase 6 requirement
+P6-U08,Invitation status retrieval completes within approximately 3 seconds.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U08,Pass,Mandatory Phase 6 requirement
+P6-U09,Failed invitation retry completes within a reasonable and bounded time.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U09,Not Executed,Mandatory Phase 6 requirement
+P6-U10,UI remains responsive during document generation.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U10,Not Executed,Mandatory Phase 6 requirement
+P6-U11,UI remains responsive during distribution.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U11,Not Executed,Mandatory Phase 6 requirement
+P6-U12,Repeated publication validation does not degrade performance significantly.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U12,Not Executed,Mandatory Phase 6 requirement
+P6-U13,Repeated document generation does not create uncontrolled temporary files.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U13,Not Executed,Mandatory Phase 6 requirement
+P6-U14,RFQ containing 50 line items remains functional.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U14,Pass,Mandatory Phase 6 requirement
+P6-U15,RFQ containing 100 line items remains functional.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U15,Pass,Mandatory Phase 6 requirement
+P6-U16,RFQ containing long technical specifications remains functional.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U16,Pass,Mandatory Phase 6 requirement
+P6-U17,Distribution to more than five synthetic suppliers is tested where supported.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U17,Not Executed,Optional implemented functionality
+P6-U18,Multiple independent RFQs can coexist without state corruption.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U18,Pass,Mandatory Phase 6 requirement
+P6-U19,Concurrent publication requests are handled safely.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U19,Pass,Mandatory Phase 6 requirement
+P6-U20,Concurrent invitation requests are handled safely.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U20,Pass,Mandatory Phase 6 requirement
+P6-U21,Repeated application restarts do not create duplicate invitation records.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U21,Pass,Mandatory Phase 6 requirement
+P6-U22,Database connections and transactions are released correctly.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U22,Not Executed,Mandatory Phase 6 requirement
+P6-U23,Retry behaviour does not create uncontrolled resource consumption.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U23,Not Executed,Mandatory Phase 6 requirement
+P6-U24,AI regression calls have bounded timeouts and retry behaviour.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U24,Not Executed,Mandatory Phase 6 requirement
+P6-U25,Performance bottlenecks and resource limitations are documented.,Aerchain F02 / Phase 6 QA brief U,Local load and timings,U25,Not Executed,Mandatory Phase 6 requirement
+P6-V01,Create a separate laptop procurement RFQ.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V01,Pass,Mandatory Phase 6 requirement
+P6-V02,Laptop RFQ does not inherit packaging line items.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V02,Pass,Mandatory Phase 6 requirement
+P6-V03,Laptop RFQ does not inherit packaging questionnaire requirements.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V03,Pass,Mandatory Phase 6 requirement
+P6-V04,Laptop RFQ does not inherit packaging warehouse allocation.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V04,Pass,Mandatory Phase 6 requirement
+P6-V05,Supplier selection for laptop RFQ does not affect packaging RFQ.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V05,Pass,Mandatory Phase 6 requirement
+P6-V06,Publishing laptop RFQ does not change packaging RFQ status.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V06,Pass,Mandatory Phase 6 requirement
+P6-V07,Laptop RFQ receives its own published version.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V07,Pass,Mandatory Phase 6 requirement
+P6-V08,Laptop supplier invitations reference the correct event.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V08,Pass,Mandatory Phase 6 requirement
+P6-V09,Packaging supplier invitations remain unchanged.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V09,Pass,Mandatory Phase 6 requirement
+P6-V10,AI context remains isolated across both events.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V10,Not Executed,Mandatory Phase 6 requirement
+P6-V11,Switching between RFQs does not display stale information.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V11,Not Executed,Mandatory Phase 6 requirement
+P6-V12,Supplier-facing artifacts correspond to the correct event.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V12,Pass,Mandatory Phase 6 requirement
+P6-V13,Invitation retries affect only the intended event.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V13,Pass,Mandatory Phase 6 requirement
+P6-V14,Failed publication of one event does not affect another event.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V14,Not Executed,Mandatory Phase 6 requirement
+P6-V15,Dashboard event counts remain accurate.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V15,Not Executed,Mandatory Phase 6 requirement
+P6-V16,Independent event records survive application restart.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V16,Pass,Mandatory Phase 6 requirement
+P6-V17,Reusing a supplier across two RFQs does not merge invitation records.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V17,Pass,Mandatory Phase 6 requirement
+P6-V18,Supplier responses in future phases can be associated independently with each event.,Aerchain F02 / Phase 6 QA brief V,Version-scoped reads and writes,V18,Pass,Mandatory Phase 6 requirement
+P6-W01,Every published RFQ has a stable identifier.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W01,Pass,Mandatory Phase 6 requirement
+P6-W02,Every published RFQ has a traceable version.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W02,Pass,Mandatory Phase 6 requirement
+P6-W03,Every selected supplier has a stable identifier.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W03,Pass,Mandatory Phase 6 requirement
+P6-W04,Every invitation has a stable identifier.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W04,Pass,Mandatory Phase 6 requirement
+P6-W05,Supplier invitation references the correct RFQ version.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W05,Pass,Mandatory Phase 6 requirement
+P6-W06,Original RFQ item codes remain available for future quotation mapping.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W06,Pass,Mandatory Phase 6 requirement
+P6-W07,Original item descriptions remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W07,Pass,Mandatory Phase 6 requirement
+P6-W08,Original units of measurement remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W08,Pass,Mandatory Phase 6 requirement
+P6-W09,Original quantities remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W09,Pass,Mandatory Phase 6 requirement
+P6-W10,Base currency remains available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W10,Pass,Mandatory Phase 6 requirement
+P6-W11,Permitted quotation currencies remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W11,Pass,Mandatory Phase 6 requirement
+P6-W12,Supplier questionnaire identifiers remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W12,Pass,Mandatory Phase 6 requirement
+P6-W13,Mandatory qualification requirements remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W13,Pass,Mandatory Phase 6 requirement
+P6-W14,Supporting-document requirements remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W14,Pass,Mandatory Phase 6 requirement
+P6-W15,Location-specific delivery requirements remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W15,Fail,Mandatory Phase 6 requirement
+P6-W16,Freight and tax quotation requirements remain available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W16,Not Executed,Mandatory Phase 6 requirement
+P6-W17,Partial quotation policy remains available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W17,Not Executed,Mandatory Phase 6 requirement
+P6-W18,Split-award policy remains available.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W18,Not Executed,Mandatory Phase 6 requirement
+P6-W19,Supplier response format flexibility is preserved.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W19,Pass,Mandatory Phase 6 requirement
+P6-W20,Published RFQ snapshot can be retrieved independently of mutable draft data.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W20,Pass,Mandatory Phase 6 requirement
+P6-W21,Future quotation ingestion can identify the supplier and event without ambiguity.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W21,Pass,Mandatory Phase 6 requirement
+P6-W22,Future comparison logic can identify the original quantity basis.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W22,Fail,Mandatory Phase 6 requirement
+P6-W23,Future normalization logic can distinguish annual and contract-period quantities.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W23,Fail,Mandatory Phase 6 requirement
+P6-W24,Future landed-cost analysis can access location-specific requirements.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W24,Fail,Mandatory Phase 6 requirement
+P6-W25,Phase 6 does not introduce architectural constraints that force all suppliers into one quotation template.,Aerchain F02 / Phase 6 QA brief W,Submission / Phase 7 handoff,W25,Pass,Mandatory Phase 6 requirement

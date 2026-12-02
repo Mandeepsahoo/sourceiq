@@ -1,0 +1,511 @@
+﻿source,workbook,worksheet,source_row,source_code,source_description,source_annual_quantity,source_uom,source_specifications,source_delivery,draft_code,published_code,published_item_id,export_quantity,export_uom,export_specifications,derived_contract_quantity,materialized_location_allocation,matched,original_source_status,published_version,evidence,defect
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,2,CTN-001,"Regular slotted corrugated carton, 300 x 200 x 180 mm, 3-ply",8000,finished_carton,"length mm: 300
+width mm: 200
+height mm: 180
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-001,CTN-001,94822fda-eb57-4a4a-b689-d73440c65d0c,8000,finished_carton,"length mm: 300
+width mm: 200
+height mm: 180
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,3,CTN-002,"Regular slotted corrugated carton, 300 x 230 x 187 mm, 3-ply",8800,finished_carton,"length mm: 300
+width mm: 230
+height mm: 187
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-002,CTN-002,6679fd56-6111-4b65-b955-33e8ff57099b,8800,finished_carton,"length mm: 300
+width mm: 230
+height mm: 187
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,4,CTN-003,"Regular slotted corrugated carton, 300 x 260 x 194 mm, 3-ply",9600,finished_carton,"length mm: 300
+width mm: 260
+height mm: 194
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-003,CTN-003,2f9a5dca-d9b5-46b6-bd78-fc684434041b,9600,finished_carton,"length mm: 300
+width mm: 260
+height mm: 194
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,5,CTN-004,"Regular slotted corrugated carton, 300 x 290 x 201 mm, 5-ply",10400,finished_carton,"length mm: 300
+width mm: 290
+height mm: 201
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-004,CTN-004,71ea7b2e-e7b8-4cb8-ab20-ffc56c601e72,10400,finished_carton,"length mm: 300
+width mm: 290
+height mm: 201
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,6,CTN-005,"Regular slotted corrugated carton, 300 x 320 x 208 mm, 5-ply",11200,finished_carton,"length mm: 300
+width mm: 320
+height mm: 208
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-005,CTN-005,5f0b0723-adcc-4b6f-88f6-75f58539e072,11200,finished_carton,"length mm: 300
+width mm: 320
+height mm: 208
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,7,CTN-006,"Regular slotted corrugated carton, 330 x 200 x 215 mm, 5-ply",12000,finished_carton,"length mm: 330
+width mm: 200
+height mm: 215
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-006,CTN-006,ad1bbc0a-f435-461f-82a4-041a598a4a50,12000,finished_carton,"length mm: 330
+width mm: 200
+height mm: 215
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,8,CTN-007,"Regular slotted corrugated carton, 330 x 230 x 222 mm, 3-ply",12800,finished_carton,"length mm: 330
+width mm: 230
+height mm: 222
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-007,CTN-007,e91ffcff-b345-4b12-8ad3-21ed63bd6994,12800,finished_carton,"length mm: 330
+width mm: 230
+height mm: 222
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,9,CTN-008,"Regular slotted corrugated carton, 330 x 260 x 229 mm, 3-ply",13600,finished_carton,"length mm: 330
+width mm: 260
+height mm: 229
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-008,CTN-008,9c848f6b-bd29-4e21-b712-6b3b32dc4c74,13600,finished_carton,"length mm: 330
+width mm: 260
+height mm: 229
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,10,CTN-009,"Regular slotted corrugated carton, 330 x 290 x 236 mm, 3-ply",14400,finished_carton,"length mm: 330
+width mm: 290
+height mm: 236
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-009,CTN-009,69c14697-2061-4240-8205-3ca11d6e266b,14400,finished_carton,"length mm: 330
+width mm: 290
+height mm: 236
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,11,CTN-010,"Regular slotted corrugated carton, 330 x 320 x 243 mm, 5-ply",15200,finished_carton,"length mm: 330
+width mm: 320
+height mm: 243
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-010,CTN-010,b0a78c73-7ac3-45d4-9c63-da6be9589214,15200,finished_carton,"length mm: 330
+width mm: 320
+height mm: 243
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,12,CTN-011,"Regular slotted corrugated carton, 360 x 200 x 250 mm, 5-ply",16000,finished_carton,"length mm: 360
+width mm: 200
+height mm: 250
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-011,CTN-011,10d03587-b5c4-44de-9699-4ffef0cd0f4b,16000,finished_carton,"length mm: 360
+width mm: 200
+height mm: 250
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,13,CTN-012,"Regular slotted corrugated carton, 360 x 230 x 257 mm, 5-ply",16800,finished_carton,"length mm: 360
+width mm: 230
+height mm: 257
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-012,CTN-012,db2e2c0a-6a17-4641-b656-1fb055ae1c00,16800,finished_carton,"length mm: 360
+width mm: 230
+height mm: 257
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,14,CTN-013,"Regular slotted corrugated carton, 360 x 260 x 264 mm, 3-ply",17600,finished_carton,"length mm: 360
+width mm: 260
+height mm: 264
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-013,CTN-013,baaacc89-8d32-49a3-9f9c-2ccaf531eb2b,17600,finished_carton,"length mm: 360
+width mm: 260
+height mm: 264
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,15,CTN-014,"Regular slotted corrugated carton, 360 x 290 x 271 mm, 3-ply",18400,finished_carton,"length mm: 360
+width mm: 290
+height mm: 271
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-014,CTN-014,2b6d0fb3-750e-44b3-83c1-954ee6682fb6,18400,finished_carton,"length mm: 360
+width mm: 290
+height mm: 271
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,16,CTN-015,"Regular slotted corrugated carton, 360 x 320 x 278 mm, 3-ply",19200,finished_carton,"length mm: 360
+width mm: 320
+height mm: 278
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-015,CTN-015,ef892b68-8b7f-47b5-af7a-97e8e7e6b527,19200,finished_carton,"length mm: 360
+width mm: 320
+height mm: 278
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,17,CTN-016,"Regular slotted corrugated carton, 390 x 200 x 285 mm, 5-ply",20000,finished_carton,"length mm: 390
+width mm: 200
+height mm: 285
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-016,CTN-016,fde2db68-f2ae-42c2-aa09-34d2d00e4990,20000,finished_carton,"length mm: 390
+width mm: 200
+height mm: 285
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,18,CTN-017,"Regular slotted corrugated carton, 390 x 230 x 292 mm, 5-ply",20800,finished_carton,"length mm: 390
+width mm: 230
+height mm: 292
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-017,CTN-017,90a166d2-274f-4830-8468-2d8b7e88d84e,20800,finished_carton,"length mm: 390
+width mm: 230
+height mm: 292
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,19,CTN-018,"Regular slotted corrugated carton, 390 x 260 x 184 mm, 5-ply",21600,finished_carton,"length mm: 390
+width mm: 260
+height mm: 184
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-018,CTN-018,620d31dd-377c-43c2-936b-c3822bf5fade,21600,finished_carton,"length mm: 390
+width mm: 260
+height mm: 184
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,20,CTN-019,"Regular slotted corrugated carton, 390 x 290 x 191 mm, 3-ply",22400,finished_carton,"length mm: 390
+width mm: 290
+height mm: 191
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-019,CTN-019,5f0314cb-2dcd-43a2-9115-8a14981ee497,22400,finished_carton,"length mm: 390
+width mm: 290
+height mm: 191
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,21,CTN-020,"Regular slotted corrugated carton, 390 x 320 x 198 mm, 3-ply",23200,finished_carton,"length mm: 390
+width mm: 320
+height mm: 198
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-020,CTN-020,03d67061-d39d-48af-b814-cac864404406,23200,finished_carton,"length mm: 390
+width mm: 320
+height mm: 198
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,22,CTN-021,"Regular slotted corrugated carton, 420 x 200 x 205 mm, 3-ply",24000,finished_carton,"length mm: 420
+width mm: 200
+height mm: 205
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-021,CTN-021,be496413-be81-43ef-92cb-674574bddc14,24000,finished_carton,"length mm: 420
+width mm: 200
+height mm: 205
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,23,CTN-022,"Regular slotted corrugated carton, 420 x 230 x 212 mm, 5-ply",24800,finished_carton,"length mm: 420
+width mm: 230
+height mm: 212
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-022,CTN-022,3be51858-22aa-46d8-b055-b4fbd87929bd,24800,finished_carton,"length mm: 420
+width mm: 230
+height mm: 212
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,24,CTN-023,"Regular slotted corrugated carton, 420 x 260 x 219 mm, 5-ply",25600,finished_carton,"length mm: 420
+width mm: 260
+height mm: 219
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-023,CTN-023,4ee17768-14b4-450a-a01f-54b0c6999101,25600,finished_carton,"length mm: 420
+width mm: 260
+height mm: 219
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 24
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,25,CTN-024,"Regular slotted corrugated carton, 420 x 290 x 226 mm, 5-ply",26400,finished_carton,"length mm: 420
+width mm: 290
+height mm: 226
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-024,CTN-024,da535a10-e27b-47ee-b1cb-6edb0951d8c3,26400,finished_carton,"length mm: 420
+width mm: 290
+height mm: 226
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 26
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,26,CTN-025,"Regular slotted corrugated carton, 420 x 320 x 233 mm, 3-ply",27200,finished_carton,"length mm: 420
+width mm: 320
+height mm: 233
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-025,CTN-025,fba0f270-0ee2-4003-bfed-195fb90dea4b,27200,finished_carton,"length mm: 420
+width mm: 320
+height mm: 233
+ply: 3
+flute: B
+outer liner: Kraft-120
+minimum bursting strength kpa: 12
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,27,CTN-026,"Regular slotted corrugated carton, 450 x 200 x 240 mm, 3-ply",28000,finished_carton,"length mm: 450
+width mm: 200
+height mm: 240
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-026,CTN-026,57d7c99f-0361-4ea3-9b5c-d9b5e124e57a,28000,finished_carton,"length mm: 450
+width mm: 200
+height mm: 240
+ply: 3
+flute: C
+outer liner: Kraft-120
+minimum bursting strength kpa: 14
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,28,CTN-027,"Regular slotted corrugated carton, 450 x 230 x 247 mm, 3-ply",28800,finished_carton,"length mm: 450
+width mm: 230
+height mm: 247
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-027,CTN-027,6ecd9bd8-26e6-47b7-a583-f7b8fa73728a,28800,finished_carton,"length mm: 450
+width mm: 230
+height mm: 247
+ply: 3
+flute: E
+outer liner: Kraft-150
+minimum bursting strength kpa: 16
+printing: 2-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,29,CTN-028,"Regular slotted corrugated carton, 450 x 260 x 254 mm, 5-ply",29600,finished_carton,"length mm: 450
+width mm: 260
+height mm: 254
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-028,CTN-028,3f7b639b-9471-4e9f-9865-82302edc4655,29600,finished_carton,"length mm: 450
+width mm: 260
+height mm: 254
+ply: 5
+flute: B
+outer liner: Kraft-150
+minimum bursting strength kpa: 18
+printing: 3-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,30,CTN-029,"Regular slotted corrugated carton, 450 x 290 x 261 mm, 5-ply",30400,finished_carton,"length mm: 450
+width mm: 290
+height mm: 261
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-029,CTN-029,b9277a88-a821-4274-98b2-99f28aea10e4,30400,finished_carton,"length mm: 450
+width mm: 290
+height mm: 261
+ply: 5
+flute: C
+outer liner: Recycled-125
+minimum bursting strength kpa: 20
+printing: unprinted
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02
+"Canonical synthetic control, historical original unavailable",SYN-BUYER-30_requirements.xlsx,Buyer Requirements,31,CTN-030,"Regular slotted corrugated carton, 450 x 320 x 268 mm, 5-ply",31200,finished_carton,"length mm: 450
+width mm: 320
+height mm: 268
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Palletized delivery to the buyer distribution hub; final schedule to be agreed.,CTN-030,CTN-030,87ebe32b-69e5-4fc8-9144-b2f94b71fb09,31200,finished_carton,"length mm: 450
+width mm: 320
+height mm: 268
+ply: 5
+flute: E
+outer liner: Recycled-125
+minimum bursting strength kpa: 22
+printing: 1-color flexographic print
+carton style: RSC (FEFCO 0201)",Absent from issued SKU data,Absent,True,Blocked,2,audit-evidence/golden-baseline.json; API snapshot and actual TXT/XLSX package,P6-AUD-02

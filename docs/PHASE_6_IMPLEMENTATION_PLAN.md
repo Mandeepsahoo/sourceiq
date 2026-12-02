@@ -1,6 +1,6 @@
 # Phase 6 implementation plan — RFx distribution and supplier response management
 
-**Status:** Proposed. Product Manager UAT approved Phase 5 functional progression. Phase 6 application changes require explicit approval of this plan. The scope follows the Phase 6 product brief and requirement F02 of the Aerchain assignment. Earlier roadmap numbers are retained as historical milestones. [Assignment](ASSIGNMENT.md) · [Current roadmap](BUILD_PLAN.md) · [Phase 5 checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md)
+**Status:** Phase 6 was commissioned in the subsequent implementation brief. This plan records the intended scope and decisions. The implementation report records the delivered behavior and test evidence. [Implementation report](../PHASE_6_IMPLEMENTATION_REPORT.md) · [Assignment](ASSIGNMENT.md) · [Current roadmap](BUILD_PLAN.md)
 
 ## Objective and boundaries
 
@@ -59,7 +59,6 @@ Keep typed request/response objects and version-level access checks. Use server-
 
 ## Dependencies and open decisions
 
-- Approve this plan before implementing any endpoint or schema change.
 - Reconcile and authorize changes to the preserved Golden RFQ before using it for supplier dispatch. Its existing 30 source lines are verified, but its saved duration, payment, delivery scope, two mandatory questions and deadline differ from the approved demo brief. The INR 4 crore value is recorded as an annual budget without clear RFQ-specific scope. Confirm its treatment and the final four criteria before issue. The broader demand of 1.2 million pieces and the approved RFQ estimate of 588,000 cartons annually remain distinct.
 - Verify fixture compatibility against the eventual issued version. Original fixture buyer requirements and supporting docs predate the approved three-site allocation and the updated commercial terms.
 - Confirm the simulated contact policy, fixture compatibility rule, maximum upload/mail sizes, and whether generic safe previews are sufficient for the first delivery increment. Manual upload remains available when a fixture cannot be attributed safely.

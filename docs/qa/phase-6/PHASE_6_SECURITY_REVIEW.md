@@ -1,0 +1,13 @@
+# Phase 6 security and confidentiality review
+
+**Release blocker.** All five Golden simulated commercial-terms artifacts contained the internal annual budget. A separate IT control confirmed that negotiation strategy and private buyer instructions typed in the shared terms field also appear in the buyer-generated supplier file. These were local simulated artifacts. All five outgoing addresses were fictional and the configured provider made no real email calls. [Defect P6-AUD-01](PHASE_6_DEFECT_REGISTER.md#p6-aud-01--internal-commercial-information-reaches-simulated-supplier-packages) · [Invitation reconciliation](PHASE_6_SUPPLIER_INVITATION_RECONCILIATION.csv)
+
+| Control | Observed evidence |
+| --- | --- |
+| Confidential fields | Buyer-only data in shared terms is copied verbatim. Known conversation/provider markers and peer names were absent from the five inspected envelope and terms texts. A dedicated buyer-only export projection is missing. |
+| Buyer publication and dispatch | False confirmation returned 422. Stale draft revision returned 412. A published edit and published conversational write returned 409, with the issued snapshot unchanged. Explicit null can preserve an old deadline, and invalid commercial scope can still be published. |
+| Scope boundary | Unknown IDs and legitimate message/document IDs paired with a different event returned 404. The documented single-workspace UI has no identity or tenant/supplier authorization. An event association check establishes object consistency within that workspace. |
+| Upload and original integrity | Input tests exercised unsupported type, invalid file content, oversize and retry after unavailable storage. HTTP download bytes and hashes were verified before and after restart; native file-save capture was unavailable in the automated browser. Storage resolution validates a hash and checks the resolved path against its configured root. |
+| Secrets | The three built public assets contained neither the configured provider key nor the provider host. No provider credential values were written into the QA evidence. Provider authentication remains server-side. |
+
+The audit used defensive code inspection and ordinary object-association and validation scenarios. Active adversarial input cases without execution evidence retain their recorded status. Address the supplier export disclosure first, then preserve explicit readiness and authorization boundaries. A supplier portal or production deployment would require separate authentication and access-control work. [Case matrix](PHASE_6_TEST_CASES.csv) · [Bundle scan](audit-evidence/bundle-scan.txt)

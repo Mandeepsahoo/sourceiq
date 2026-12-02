@@ -1,0 +1,6 @@
+Phase 6 source provenance recheck
+The working Golden v2 attachment metadata identified SYN-BUYER-30_requirements.xlsx. Retained bytes match the checked-in synthetic fixture with SHA-256 936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482. The Buyer Requirements worksheet has one header and 30 procurement rows, physical rows 2–31. The different Aster Vale XLSX is supplier quotation evidence.
+
+A fresh filename search in Downloads found only the named canonical workbook and its Office lock file among procurement-related workbook matches. The visible canonical Downloads copy was open and the fresh hash could not be read. Earlier Phase 5 evidence records the matching SHA-256 for that Downloads copy. The working database attachment and repository fixture hashes were checked afresh. No independent historical TC-503 workbook or historical original filename was identified.
+
+See golden-baseline.json, ../PHASE_6_RFQ_RECONCILIATION.csv and ../../phase-5/evidence/tc503/source-recovery.txt.

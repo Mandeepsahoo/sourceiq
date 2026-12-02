@@ -1,0 +1,21 @@
+{
+  "batch_http": 503,
+  "batch_successful": 0,
+  "batch_failed_records": 0,
+  "separate_four": {
+    "sent": 4,
+    "already_sent": 0
+  },
+  "failed_target_http": 503,
+  "retained_after_target_failure": 4,
+  "retry": {
+    "sent": 1,
+    "already_sent": 0
+  },
+  "replay": {
+    "sent": 0,
+    "already_sent": 5
+  },
+  "final_logical_invitation_count": 5,
+  "snapshot_unchanged": true
+}

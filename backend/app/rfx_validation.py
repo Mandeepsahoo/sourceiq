@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field as PydanticField, ValidationEr
 
 from app.config import Settings
 from app.datetime_utils import normalize_calendar_date, normalize_datetime_utc
+from app.rfx_rules import ProcurementBasis, require_unique_skus
 
 
 # ISO 4217 List One, 2026-09-17, codes with numeric minor units.
@@ -84,6 +85,8 @@ class DraftQuestionInput(BaseModel):
     prompt: str = PydanticField(min_length=1, max_length=1200)
     answer_type: str = PydanticField(default="text", max_length=32)
     mandatory: bool = False
+    evidence_required: bool | None = None
+    evaluation_rule: str | None = PydanticField(default=None, max_length=1000)
 
 
 class DraftPatch(BaseModel):
@@ -96,6 +99,9 @@ class DraftPatch(BaseModel):
     response_deadline: str | None = None
     base_currency: str | None = None
     commercial_terms: str | None = PydanticField(default=None, max_length=5000)
+    buyer_private_notes: str | None = PydanticField(default=None, max_length=8000)
+    procurement_basis: ProcurementBasis | None = None
+    unresolved_requirements: list[Annotated[str, PydanticField(min_length=1, max_length=300)]] | None = PydanticField(default=None, max_length=30)
     line_items: list[DraftLineInput] | None = None
     questionnaire: list[DraftQuestionInput] | None = None
     remove_line_codes: list[Annotated[str, PydanticField(min_length=1, max_length=32)]] | None = None
@@ -116,6 +122,7 @@ FIELD_LABELS = {
     "response_deadline": "Supplier response deadline",
     "base_currency": "Base currency",
     "commercial_terms": "Commercial terms",
+    "buyer_private_notes": "Buyer-only notes",
     "line_items": "Line items",
     "questionnaire": "Supplier questionnaire",
     "remove_line_codes": "Remove line items",
@@ -175,8 +182,9 @@ PATCH_SCHEMA = {
         "base_currency": {"type": ["string", "null"]},
         "commercial_terms": {
             "type": ["string", "null"],
-            "description": "Buyer-provided contract, budget, aggregate volume, payment, pricing, quoting currencies, freight/tax, delivery cadence and lead time, and award conditions. Keep all stated requirements that apply.",
+            "description": "Supplier-facing contract, volume, payment, pricing, currency, freight/tax, lead time and award terms. Exclude internal budget, negotiation strategy and private notes.",
         },
+        "buyer_private_notes": {"type": ["string", "null"], "description": "Buyer-only notes including any internal budget, private instructions or negotiation strategy. Preserve previous private notes when adding information."},
         "line_items": {"type": ["array", "null"], "items": LINE_SCHEMA},
         "questionnaire": {"type": ["array", "null"], "items": QUESTION_SCHEMA},
         "remove_line_codes": {
@@ -196,6 +204,7 @@ PATCH_SCHEMA = {
         "response_deadline",
         "base_currency",
         "commercial_terms",
+        "buyer_private_notes",
         "line_items",
         "questionnaire",
         "remove_line_codes",
@@ -253,8 +262,7 @@ def validate_model_patch(
                 candidate.base_currency = normalize_base_currency(candidate.base_currency)
             elif field == "line_items":
                 lines = candidate.line_items or []
-                if len({line.line_code for line in lines}) != len(lines):
-                    raise ValueError("Line item codes must be unique within the update.")
+                require_unique_skus(line.line_code for line in lines)
                 for line in lines:
                     try:
                         parse_requested_quantity(line.requested_quantity)

@@ -8,6 +8,7 @@ The `source_documents/` directory contains generated, fictional supplier respons
 - The five quote files cover XLSX, PDF, DOCX, a photographed/altered rate-card image, and unstructured email.
 - Each supplier also has a generated questionnaire response, a synthetic capability note, and a certificate-style demonstration artifact explicitly marked **not valid**.
 - The application/runtime extraction service may read source documents only through its normal submission/upload path. It must not read test ground truth.
+- Phase 6 checks the issued demo's buyer requirements against `phase6-demo-requirements.sha256` before replaying the five fixed responses. The digest covers scope, line items, quantities, technical and delivery requirements, currencies, commercial terms, and questionnaire. A new response deadline alone does not alter the fixture basis. Manual intake remains available for other RFxs.
 - Rebuild the documents with `python -m scripts.generate_demo_data` from the backend directory.
 - Resetting the database does not delete or regenerate this directory.
 

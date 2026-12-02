@@ -1,6 +1,6 @@
 # SourceIQ Phased Build Plan
 
-**Current status:** The application foundation, synthetic buyer dataset, and buyer RFx co-pilot shipped for Phase 5. Product Manager UAT accepted functional progression on 2 December 2026. See the [Phase 5 engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) for release evidence and Golden RFQ discrepancies. The next approved scope will be governed by the proposed [Phase 6 distribution and intake plan](PHASE_6_IMPLEMENTATION_PLAN.md). Phase 6 application work awaits explicit approval.
+**Current status:** Phase 5 received Product Manager UAT acceptance. Phase 6 implements immutable RFx publication, simulated supplier distribution and original-response intake. See the [Phase 6 implementation report](../PHASE_6_IMPLEMENTATION_REPORT.md) for verification and the [Phase 5 engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) for Golden RFQ discrepancies. Phase 7 requires separate approval.
 **Goal:** Build one trustworthy vertical slice at a time; follow [PRD.md](./PRD.md) and the original [ASSIGNMENT.md](./ASSIGNMENT.md).
 
 ## Original roadmap numbering
@@ -218,3 +218,23 @@ Browser writes now carry a draft revision. A stale save returns HTTP 412 while r
 ### Phase 5 product acceptance and engineering checkpoint
 
 The Product Manager completed manual UAT and approved functional progression. The final backend suite passed 78 tests, the frontend build passed, and all 33 live browser assertions passed. The checkpoint preserves the Golden RFQ and local database backup, and records budget and commercial discrepancies for buyer review. The next plan has four slices covering immutable publication, simulated distribution, raw supplier response intake, and revision-aware tracking. Implementation requires approval. [Engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) · [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
+
+### Phase 6 RFx distribution and supplier response management
+
+The buyer can confirm publication, preview and simulate supplier invitations, and review per-version inbox and outbox records. The original seeded demo supports the five heterogeneous supplier fixtures. Other versions can receive manual responses, including an original email body without files. Buyer association and revisions preserve evidence and record a history. Associated responses are available to Phase 7 as awaiting extraction. The backend passed 84 tests, the frontend build passed, and the isolated browser replay passed 15 checks. Native file-save capture was canceled by the browser driver. Served original bytes and attachment headers were verified. [Implementation report](../PHASE_6_IMPLEMENTATION_REPORT.md)
+
+### Phase 6 release blocker remediation
+
+Supplier packages exclude buyer-only information. The revised release checks block duplicate SKUs, missing deadlines, unresolved scope, and invalid units or allocation totals. Invitation retry preserves independent supplier outcomes. Published review uses immutable RFx and invitation facts through the OpenAI Responses API. Final focused verification passed 88 backend tests, the frontend production build and 15 browser checks. The buyer approved the canonical workbook as the replacement release source. Working Golden draft v3 reconciled all 30 SKUs and the four mandatory qualifications. Five simulated packages passed reconciliation on an isolated published copy. The working draft awaits buyer publication confirmation. [Remediation report](qa/phase-6/PHASE_6_REMEDIATION_REPORT.md)
+
+### Phase 7A document intelligence foundation
+
+The supplier inbox processes bounded UTF-8 text and already received email bodies with the configurable OpenAI Responses model. Source-specific attempts retain raw model outputs, validated observations, checked excerpts and review issues across retries and response revisions. Final verification passed 103 backend tests, the frontend production build and 15 Phase 6 browser regression checks. A separate live API and browser smoke test extracted a changed source price from ₹37.80 to ₹48.65 and preserved the earlier extraction. One format-specific adapter can be added in Phase 7B once its scope is accepted. [Implementation report](PHASE_7A_IMPLEMENTATION_REPORT.md) · [Extraction contract](EXTRACTION_SCHEMA.md)
+
+### Phase 7B Excel quotation intelligence
+
+The existing response inbox processes native XLSX quotations using OpenPyXL, the configurable OpenAI Responses model and workbook-verified cell evidence. The adapter separates requested from offered quantity and checks formal price-column coverage with bounded recovery. It leaves unresolved conditions visible and preserves original workbooks and raw attempts. The combined backend suite passed 111 tests and the frontend build passed. See the measured live results and Phase 7C readiness assessment. [Implementation report](PHASE_7B_IMPLEMENTATION_REPORT.md) · [Excel evaluation](qa/phase-7b/EXCEL_EXTRACTION_EVALUATION.md)
+
+### Phase 7C PDF quotation intelligence
+
+The common extraction job now processes PDF pricing tables, page text, document-level terms and scanned pages through PyMuPDF and the configured multimodal OpenAI Responses model. It preserves real PDF cell/block coordinates, page coverage and original bytes. Page-image-only values remain unverified, while deterministic row, code, price and quantity-basis checks constrain the model output. The buyer response workspace displays raw quotations, conditional discounts, evidence, page-rendered PNG previews and retry history. Live runs extracted the original 27 Vendor B prices, a changed source price, an independent two-page quote and a mixed scanned/digital quote. The latest runnable backend suite passed 119 tests and the frontend build passed. Two existing fixture-regeneration tests are blocked by the open Vendor A Excel workbook and need rerun after it is closed. See [implementation report](PHASE_7C_IMPLEMENTATION_REPORT.md) and [PDF evaluation](qa/phase-7c/PDF_EXTRACTION_EVALUATION.md). Phase 7D remains unapproved and unstarted.

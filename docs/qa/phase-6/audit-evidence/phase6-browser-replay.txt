@@ -1,0 +1,16 @@
+PASS Vite on port 56046 reached the disposable FastAPI database
+PASS Incomplete draft disabled publication in the browser
+PASS Existing draft API persisted an explicit cutoff and cleared readiness blockers
+PASS Published snapshot retained 30 SKUs and 15 demo questions
+PASS Five personalized invitations previewed actual package attachments
+PASS Confirmed dispatch recorded five version-bound simulated messages
+PASS Five original replies reached the browser inbox with exact record-based counts
+PASS Replay left five submissions and reported duplicates
+LIMIT Browser driver canceled the native file save. The same visible link is checked by fetching and hashing its bytes in the browser.
+PASS The original supplier link returned byte-for-byte identical contents
+PASS The response screen shows extraction and qualification as pending
+PASS The same original attachment survived a real backend restart
+PASS Unsupported upload showed a buyer-visible error and saved no response
+PASS Email-only intake kept the body, showed the late state and held unknown supplier association
+PASS Manual association created a separate revision with original reply history
+PASS New published version preserved original scope, and incompatible demo fixtures were blocked

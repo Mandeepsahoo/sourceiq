@@ -1,6 +1,6 @@
 # SourceIQ Technical Architecture
 
-**Status:** Local-prototype architecture; the frontend/backend foundation and conversational RFx creation workflow are implemented. Supplier intake, extraction, comparison, and sourcing analysis remain future work.
+**Status:** The local prototype implements buyer RFx drafting, versioned publication, simulated supplier distribution, raw response intake, and source-backed text, Excel and PDF quotation extraction. Comparison, normalization, eligibility and sourcing analysis remain future work.
 **Primary source:** [ASSIGNMENT.md](./ASSIGNMENT.md).  
 **Requested stack:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Python, FastAPI, SQLModel, SQLite, Pydantic, OpenAI Responses API, OpenPyXL, PyMuPDF, python-docx, Pillow, OR-Tools, and Pytest.
 
@@ -22,7 +22,34 @@ Buyer browser (React)
 - File staging validates an XLSX or CSV, associates it with the current draft and stores its original bytes and digest in SQLite. An explicit Send ties the staged file to one buyer turn. Attachment intent is assessed from the buyer's message before worksheet contents enter a model request. Spreadsheet read-only answers cannot apply changes.
 - OpenPyXL and the Python CSV reader recover physical rows. For an authorized import, the model may propose header mappings from a bounded sample. Deterministic code reconciles the source rows, retains worksheet/row references and persists source codes, quantities, units and technical specifications. Uncertain or inconsistent rows are held for review.
 - Buyer turns persist before processing. Turn ownership permits recovery after a worker stops and protects against a previous worker completing late. Browser draft writes use optimistic revisions. Draft reads use one SQLite snapshot so import counts and line rows agree when a write completes concurrently.
-- Publication rechecks completeness, supported currency, chronology and approval of assumptions in the write path. It creates a separate published version. Before supplier dispatch or amendment, Phase 6 must freeze event-level data such as title and objective in the distributed version contract. [Engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) · [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
+- Publication rechecks completeness, supported currency, chronology and approval of assumptions in the write path. An explicit buyer review creates a separate version that freezes title, objective, category, scope and the existing version fields. A revision copies the issued requirements into a new working draft and preserves the earlier conversation and distributed package. [Engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md)
+
+### Phase 6 distribution and response boundaries
+
+- `distribution.py` exposes typed version, preview, simulated dispatch, inbox, upload, association and download routes. `rfx_versions.py` builds issued snapshots and revision lineage. `supplier_mail.py` packages the issued lines, questionnaire and terms and implements the simulated provider. The provider creates mailbox records on the server and makes no external email calls.
+- The issued supplier projection excludes buyer-only notes and broader demand. Publication and dispatch check supplier-facing text for internal disclosures. Unsafe legacy invitations retain their stored evidence while the application blocks their preview, redistribution and download.
+- `rfx_rules.py` validates SKU uniqueness, supported units and structured procurement quantities. Supplier exports retain original SKU quantities and calculate indicative site quantities with deterministic rounding. Dispatch records each supplier's outcome separately and retries the same invitation ID without duplicating successful sends.
+- Published co-pilot review passes the issued snapshot and persisted invitation facts to the configured OpenAI Responses API without tools. It withholds unsafe legacy commercial content and does not persist review questions, replies or RFx changes.
+- `supplier_intake.py` binds an accepted raw response to its issued version and supplier. An unmatched record retains its original body, attachments and receipt time until the buyer confirms an association. Per-version invitation uniqueness and message identity protect against replay. Explicit quotation revisions refer to their predecessor. Lateness uses receipt time and the targeted version's UTC cutoff.
+- `supplier_documents.py` performs bounded format checks, preserves original bytes under ignored SHA-256-addressed storage, and verifies size and checksum on download. Each message retains its own attachment references, including repeated files. Downloads resolve through event, message and document identifiers. The UI renders original mail as text.
+- The Phase 7 handoff supplies the accepted response ID, RFx version, supplier, original email, safe document identifiers and keys, processing state and revision. The intake service never writes extraction, price, qualification or award data.
+
+### Phase 7A extraction boundary
+
+- `extraction_jobs.py` checks the original response association and attachment hashes through the Phase 6 handoff. A short SQLite transaction claims an extraction attempt. The worker releases that transaction before parsing or calling OpenAI and commits the terminal status with its result and evidence. An expired or stopped worker's attempt can be retried without discarding history.
+- `document_extraction.py` parses bounded text segments, sends only those segments to the server-configured Responses model and validates output using `extraction_schema.py`. Provider credentials, RFx private notes, historic pricing, and evaluation answer keys stay outside the extraction input. No model tools are configured.
+- The existing supplier message page displays source processing and evidence. Raw candidate values and their original evidence remain separate from future matching, normalization, qualification and awards. See the [extraction contract](EXTRACTION_SCHEMA.md).
+
+### Phase 7B Excel adapter
+
+- `excel_extraction.py` reads worksheet and cell structure, formula caches and original formatting. The provider receives bounded focus rows and nearby headings plus narrowly selected issued RFx context. Every returned citation is scoped to an actual input cell ID, then checked against the parsed workbook. Explicit column headings distinguish buyer demand from supplier quantity and support price basis without mapping SKUs or converting prices.
+- An Excel run records completed row groups and progress heartbeats in the existing extraction history. It preserves raw attempts even if a batch fails. The existing buyer inbox presents raw price, currency, unit, commercial terms, review flags and source coordinates. [Phase 7B implementation report](PHASE_7B_IMPLEMENTATION_REPORT.md)
+
+### Phase 7C PDF adapter
+
+- `pdf_extraction.py` uses PyMuPDF to read bounded page text blocks, table cells, row relationships and real PDF coordinates. It renders each processed page to a bounded PNG for the configured multimodal Responses model. An image-only page can yield candidate observations, but its citations remain unverified and require buyer review. Page parsing or model failures are retained as partial coverage issues.
+- `document_extraction.py` sends page groups through the existing strict `DocumentExtraction` schema, evidence checker and attempt history. Quoted table rows are reconciled against their source row; priced rows omitted by an incomplete response receive at most eight smaller recovery groups. Duplicate rows are not counted twice, while conflicting observations remain visible. Annual quantity columns are not accepted as supplier-offered capacity.
+- The same extraction job and inbox persist raw attempts, typed observations, checked or unresolved evidence, page coverage and retry lineage. The buyer can navigate safe server-rendered PNG previews and download immutable original PDF bytes. The application does not embed an active supplier PDF as a browser document. PDF extraction does not perform SKU matching, cost normalization or award eligibility. [Phase 7C implementation report](PHASE_7C_IMPLEMENTATION_REPORT.md)
 
 ## 2. Proposed components
 
@@ -50,7 +77,7 @@ These are logical responsibilities, not a requirement to create a microservice p
 
 ### Persistence and source files
 
-Phase 5 stores the original buyer workbook bytes in bounded SQLite attachment and import records. For supplier response intake, the proposed Phase 6 design stores original documents under ignored local directories, referenced by opaque storage keys, checksums and metadata. This gives later processing a stable source while preserving email bodies and file bytes. [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
+Phase 5 stores original buyer workbook bytes in bounded SQLite attachment and import records. Phase 6 stores inbound and outbound document objects under the database directory's ignored `supplier-objects/` folder by default. `SUPPLIER_STORAGE_DIR` can override that directory. A full post-intake backup must include the SQLite database and its supplier object directory. [Phase 6 implementation report](../PHASE_6_IMPLEMENTATION_REPORT.md)
 
 Use stable IDs and foreign keys. Reprocessing creates a new extraction/submission revision; it does not overwrite buyer-accepted history. See [DATA_MODEL.md](./DATA_MODEL.md).
 

@@ -16,7 +16,7 @@ SourceIQ is an AI-native strategic sourcing platform prototype for corrugated pa
 
 Read [the product requirements](./docs/PRD.md), [architecture](./docs/ARCHITECTURE.md), [business rules](./docs/BUSINESS_RULES.md), and [phased build plan](./docs/BUILD_PLAN.md) before extending the application.
 
-Phase 5 has Product Manager UAT acceptance. The [engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) records the final tests, remaining coverage gaps, and the saved Golden RFQ reconciliation. The [Phase 6 plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md) proposes versioned RFx distribution and supplier-response intake. Implementation awaits explicit approval.
+Phase 5 has Product Manager UAT acceptance. The [engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) records the saved Golden RFQ reconciliation. Phase 6 adds versioned RFx publication, simulated supplier invitations and raw response intake. See the [implementation report](./PHASE_6_IMPLEMENTATION_REPORT.md) for verification and a manual walkthrough.
 
 ## Requirements
 
@@ -81,10 +81,10 @@ Terminal 2 — frontend:
 
 ```powershell
 Set-Location F:\sourceiq\frontend
-npm run dev
+npm run dev -- --port 5174 --strictPort
 ```
 
-Open the Vite URL printed in the frontend terminal. The working Phase 5 frontend is on `http://127.0.0.1:5174`. Vite normally starts on 5173 unless configured otherwise or the port is occupied. The development server proxies `/api` to `http://127.0.0.1:8000`.
+Open `http://127.0.0.1:5174`. The Vite development server proxies `/api` to `http://127.0.0.1:8000`. If port 5174 is already in use, check the existing listener before starting a second frontend.
 
 Alternatively, after installing dependencies, run the root helper:
 

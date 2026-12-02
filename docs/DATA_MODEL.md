@@ -84,7 +84,7 @@ Persist the conversational drafting session and its buyer/assistant messages aga
 
 Buyer turns persist their state and processing owner. Staged buyer attachments retain bytes and a checksum in SQLite, tied to the conversation and then to the explicitly sent message. Accepted requirement imports retain original workbook bytes and row provenance. Draft revision checks protect browser edits, and reads use a consistent SQLite snapshot.
 
-Publishing requires complete required fields, resolved proposed assumptions, and explicit buyer confirmation. The service creates a new published RFx version with version fields, line items, questionnaire definitions and provenance. It marks the working version superseded. Event title and objective currently live on the parent sourcing event. The Phase 6 distribution contract must freeze those buyer-facing fields and bind submissions to the exact version issued. [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
+Publishing requires complete required fields, resolved proposed assumptions, and explicit buyer confirmation. The new published version freezes the buyer-facing title, objective and category alongside its commercial terms, delivery and deadline fields, line items, questionnaire definitions and provenance. A later revision has a reason and predecessor version link. The new draft and the previous published version coexist until the revision is published. Older versions remain available for download and response association.
 
 ### RFQQuestion
 
@@ -97,15 +97,21 @@ Publishing requires complete required fields, resolved proposed assumptions, and
 
 `Vendor` contains a fictional or approved supplier identity. `Invitation` joins a vendor to an RFQ version and records channel, invitation status, and whether sending was simulated. A simulated status must not imply actual delivery.
 
+### Mailbox messages and documents
+
+`MailboxMessage` records inbound and outbound envelopes, original body, source message identity when available, timestamps, version, optional supplier, invitation and submission. The inbound reply can link to the simulated invitation as its thread parent. A received response with unknown supplier retains its evidence before the buyer associates it.
+
+`MailboxDocument` links an original byte object to its message. It records filename, media type, byte size, SHA-256, document role and repeated-file status. Multiple references can point to one byte object. The server derives relative storage keys from the hash and authorizes each download with the event, message and document relationship.
+
 ### Submission and Attachment
 
 `Submission` associates a vendor response with an RFQ version and revision:
 
 - `id`, `rfq_version_id`, `vendor_id`, revision number, received timestamp
-- status: received, processing, needs review, completed, or failed
+- Phase 6 associated responses enter `awaiting_extraction`. An unassociated message has no `Submission` row. Qualification and quotation validation remain pending.
 - supersedes/authoritative revision information
 
-`Attachment` stores a safe relative storage reference, original display name, detected media type, size, checksum where appropriate, attachment role, and parent submission. Never trust a client-provided path as a storage path.
+`Attachment` links the associated submission to the original mailbox document and stores its safe relative storage key and evidence metadata. A typed handoff exposes this key, the received email body and revision lineage to the later processing service. A revised quotation creates another submission and does not overwrite evidence from a previous revision.
 
 ### ExtractionRun
 
@@ -117,7 +123,9 @@ One processing attempt against a specific submission revision:
 - failure category and safe diagnostic message
 - accepted-data snapshot relationship where needed
 
-An unsuccessful run remains visible and does not erase earlier accepted output.
+An unsuccessful run remains visible and does not erase earlier evidence. Phase 7A reuses `ExtractionRun` and adds one `ExtractionSourceRun` row per document or captured email-body attempt. The added table stores source and configuration hashes, lease owner, predecessor run, parsed content, raw provider attempts, validated observations, issues, and field-level evidence. The published version and supplier follow from `Submission`. The source ID resolves to the original mailbox document or message. The SQLite active-run index prevents multiple active attempts for the same response source and configuration. Existing data and extraction run columns stay intact.
+
+Phase 7A keeps the typed observations in a per-source snapshot. The downstream `ExtractedQuoteLine`, `QuoteTerm`, normalization and decision tables retain their separate roles and are not populated by the foundation. See the [common extraction schema](EXTRACTION_SCHEMA.md).
 
 ### ExtractedQuoteLine
 
