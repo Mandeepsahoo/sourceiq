@@ -42,13 +42,16 @@ Verify the buyer's key workflow, evidence drill-down, keyboard-accessible review
 | T01 | Prompt AI to draft an RFQ with missing material information | AI asks or visibly proposes editable assumptions; draft is not silently published |
 | T02 | Edit draft, refresh, and inspect published version | Buyer edits persist and the published version remains stable |
 | T01a | Send an arbitrary, previously unconfigured natural-language line requirement | Real model uses a validated function call; the line appears in the UI and is persisted in the database, with unknown critical values unfilled |
-| T01b | Import a buyer `.xlsx` with a missing quantity | Real model maps available row values; unknown quantity remains null and blocks publication |
+| T01b | Attach a buyer `.xlsx` with a missing quantity and request an import | The report identifies the source row with an unknown quantity and leaves the draft intact |
 | T01c | Propose an AI assumption and attempt to publish | Assumption remains unconfirmed and publication is blocked until buyer approval/edit and explicit confirmation |
 | T01d | Publish a complete draft after buyer confirmation | Service creates a new immutable RFx version and preserves its fields, lines, questionnaire, and provenance |
 | T01e | Submit date-only, naive, UTC, IST, null, and invalid deadline values | Normalize valid instants to UTC, preserve delivery calendar dates, flag the date-only 17:00 local assumption, and reject invalid input without changing saved values |
 | T01f | Refresh and restart the API after saving an RFx deadline | Existing draft and deadline remain persisted and load as timezone-aware UTC values |
 | T01g | Import a buyer spreadsheet containing 30 requirement lines | All 30 buyer lines are retained; missing specifications or quantities remain missing rather than inferred |
 | T01h | Change a contract duration from 12 to 18 months in a follow-up turn | The real co-pilot updates the persisted commercial terms while retaining the other stated terms |
+| T01i | Import buyer workbooks with titles, blanks, formatting, totals and extra worksheets | Source rows reconcile by worksheet and physical row, with explicit exclusions and exactly one stored line per valid item code |
+| T01j | Import ambiguous, invalid or incomplete buyer requirements | Reasons identify the affected rows and zero lines are saved until the workbook reconciles |
+| T01k | Fail or truncate the provider mapping, then retry twice | The first attempt preserves the draft, the corrected attempt saves once, and the identical re-upload adds zero lines |
 | T03 | Simulate invitations to five vendors | Status clearly says simulated; it does not claim delivery |
 | T04 | Upload each required file format and supporting documents | Correct parser path is used; original remains accessible; failures are explicit |
 | T05 | Process XLSX with reordered rows/custom headers | Candidate lines map to stable RFQ IDs, with evidence anchors |
@@ -70,9 +73,20 @@ Verify the buyer's key workflow, evidence drill-down, keyboard-accessible review
 | T21 | Simulate model/parser API failure | Preserve source and accepted history; show actionable error and retry |
 | T22 | Upload deceptive extension or unsafe path | Validate actual content and store under generated safe path or reject clearly |
 
-The current offline automated run passed 31 backend tests (one existing Starlette/httpx deprecation warning) and the frontend production build. Coverage includes tool-call validation, multi-turn persistence, spreadsheet row-count validation and unknowns, assumption approval, publication gates, legacy SQLite migration, UTC/IST/date-only parsing, invalid-input rollback, and persistence after reopening SQLite. Live configured-model checks on isolated databases generated a draft with a persisted deadline, changed the contract duration from 12 to 18 months, and imported all 30 synthetic buyer requirements. These are narrow functional checks, not accuracy claims.
+The earlier Phase 1 baseline passed 31 backend tests (one existing Starlette/httpx deprecation warning) and the frontend production build. Coverage included tool-call validation, multi-turn persistence, workbook validation and unknowns, assumption approval, publication gates, legacy SQLite migration, UTC/IST/date-only parsing, invalid-input rollback, and persistence after reopening SQLite. Live configured-model checks on isolated databases generated a draft with a persisted deadline, changed the contract duration from 12 to 18 months, and imported all 30 synthetic buyer requirements. These are narrow functional checks.
 
 The exact synthetic vendors, prices, expected totals, qualification evidence, and expected award allocations are deliberately not specified here. They are maintained as clearly fictional test fixtures and are not runtime extraction data.
+
+### TC-503 requirement import regression
+
+The original buyer workbook and failed request metadata could not be recovered. The controlled 30-row workbook reproduced the same 502 in the old importer. The repaired import was verified with live OpenAI column mappings and 30, 50 and 100 synthetic items. An isolated browser verified upload, the reconciliation report, refresh, backend restart and duplicate handling. The backend regression suite passed 46 tests, with the existing Starlette/httpx warning. Frontend checks and the production build passed. Exact source and result counts are recorded in the [Phase 5 exit report](../PHASE_5_EXIT_REPORT.md#8-bug-p5-003-follow-up--tc-503-requirement-upload).
+
+### Attachment lifecycle regression
+
+- Select the [buyer fixture](../backend/fixtures/buyer_requirements/SYN-BUYER-30_requirements.xlsx) with an empty composer, then with a typed prompt. The file and upload state appear in the composer, and file selection preserves the text. No model or chat call occurs while staging.
+- An isolated browser verified an upload failure and retry, Send gating during a delayed upload, removal, and double-click Send. One accepted turn imported 30 rows through the real model. Reopening the browser draft preserved the submitted filename and row provenance.
+- Automated regressions verified scoping across RFxs, missing and removed attachments, parse failures, saved-message retry, idempotence during processing, and unrelated RFx values. The genuine supplier fixture, including a renamed copy, triggered reference confirmation before any import.
+- This increment passed 52 backend tests with one existing Starlette/httpx warning. TypeScript checks and Vite production build passed.
 
 ## 4. Release gates
 

@@ -1,0 +1,22 @@
+{
+  "db_file": "F:\\sourceiq\\backend\\data\\sourceiq.db",
+  "quick_check": "ok",
+  "foreign_key_violations": 0,
+  "counts": {
+    "rfx_conversation": 8,
+    "rfx_conversation_message": 34,
+    "rfx_composer_attachment": 1,
+    "rfx_requirement_import": 0
+  },
+  "port_8000": 200,
+  "port_5173": 200,
+  "port_5174": 200,
+  "security_schemes": [],
+  "model_configured": "gpt-5.4-mini",
+  "server_credential_configured": true,
+  "browser_app_routes": [
+    "/",
+    "/events/new"
+  ],
+  "backend_responses_sites": 5
+}

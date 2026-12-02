@@ -4,7 +4,7 @@ from typing import Optional
 from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime
-from sqlalchemy import CheckConstraint, Column, Numeric, UniqueConstraint
+from sqlalchemy import CheckConstraint, Column, LargeBinary, Numeric, Text, UniqueConstraint
 from sqlmodel import Field, SQLModel
 
 from app.sql_types import UTCDateTime
@@ -95,9 +95,33 @@ class RFxConversationMessage(SQLModel, table=True):
     conversation_id: UUID = Field(foreign_key="rfx_conversation.id", index=True)
     role: str = Field(max_length=16)
     content: str = Field(max_length=12000)
+    turn_feedback_json: Optional[str] = None
     created_at: AwareDatetime = Field(
         default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
     )
+
+
+class RFxComposerAttachment(SQLModel, table=True):
+    __tablename__ = "rfx_composer_attachment"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    conversation_id: UUID = Field(foreign_key="rfx_conversation.id", index=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    message_id: UUID | None = Field(default=None, foreign_key="rfx_conversation_message.id", index=True)
+    filename: str = Field(max_length=255)
+    content: bytes = Field(sa_column=Column(LargeBinary, nullable=False))
+    size_bytes: int
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class RFxBuyerTurn(SQLModel, table=True):
+    __tablename__ = "rfx_buyer_turn"
+
+    message_id: UUID = Field(primary_key=True, foreign_key="rfx_conversation_message.id")
+    attachment_id: UUID | None = Field(default=None, foreign_key="rfx_composer_attachment.id")
+    processing_owner: str | None = Field(default=None, max_length=96)
+    state: str = Field(default="processing", max_length=16)
+    updated_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
 
 
 class RFxLine(SQLModel, table=True):
@@ -114,7 +138,7 @@ class RFxLine(SQLModel, table=True):
     version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
     line_code: str = Field(index=True, max_length=32)
     description: str = Field(max_length=500)
-    specifications_json: str = Field(default="{}", max_length=5000)
+    specifications_json: str = Field(default="{}", sa_column=Column(Text, nullable=False))
     requested_quantity: Optional[Decimal] = Field(
         default=None, sa_column=Column(Numeric(18, 4), nullable=True)
     )
@@ -123,6 +147,21 @@ class RFxLine(SQLModel, table=True):
         default=None, sa_column=Column(Numeric(18, 6), nullable=True)
     )
     delivery_requirement: str = Field(default="", max_length=500)
+
+
+class RFxRequirementImport(SQLModel, table=True):
+    __tablename__ = "rfx_requirement_import"
+    __table_args__ = (UniqueConstraint("version_id", "sha256", name="uq_rfx_requirement_file"),)
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    sha256: str = Field(max_length=64)
+    filename: str = Field(max_length=255)
+    original_file: bytes = Field(sa_column=Column(LargeBinary, nullable=False))
+    report_json: str = Field(sa_column=Column(Text, nullable=False))
+    created_at: AwareDatetime = Field(
+        default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
+    )
 
 
 class HistoricalSpendRecord(SQLModel, table=True):
@@ -471,6 +510,7 @@ class SourcingEventRead(SQLModel):
     title: str
     status: str
     created_at: AwareDatetime
+    has_rfx: bool = False
 
 
 class HealthRead(SQLModel):

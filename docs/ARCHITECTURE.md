@@ -4,23 +4,25 @@
 **Primary source:** [ASSIGNMENT.md](./ASSIGNMENT.md).  
 **Requested stack:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Python, FastAPI, SQLModel, SQLite, Pydantic, OpenAI Responses API, OpenPyXL, PyMuPDF, python-docx, Pillow, OR-Tools, and Pytest.
 
-## 1. Simple overview
+## 1. Implemented Phase 5 architecture
 
-The browser is the buyer's workspace. It calls a Python API. The API stores structured records in SQLite and original uploads in local file storage. A server-side pipeline parses documents and calls the OpenAI API for real interpretation. Validated output goes through buyer review before deterministic code calculates comparable values. The analyst model can request approved read-only analytical tools, but code—not the model—does arithmetic and enforces award rules.
+The React browser calls FastAPI through the Vite `/api` proxy in development. FastAPI persists RFx drafts, versioned buyer requirements, questionnaire rows, provenance, conversations, buyer turns, and staged attachments in SQLite through SQLModel and SQLAlchemy. The browser retains a navigation reference. A fresh session can reopen an RFx by event ID.
 
 ```text
 Buyer browser (React)
   └─ typed API requests
       └─ FastAPI routes and Pydantic validation
-          ├─ RFQ, vendor, submission, review, comparison and award services
-          ├─ SQLite (SQLModel records)
-          ├─ Local upload storage (original evidence)
-          ├─ Parsing adapters (XLSX / PDF / DOCX / image / email)
-          │    └─ OpenAI Responses API (server-side, real AI)
-          ├─ Validation, matching, qualification and deterministic calculations
-          ├─ Scoped analyst tools and optional OR-Tools scenarios
-          └─ CSV/XLSX export from the same analytical result
+          ├─ RFx drafts, conversations, validation, review and publishing
+          ├─ SQLite records and staged buyer workbook bytes
+          ├─ XLSX and CSV parsers with deterministic row reconciliation
+          └─ OpenAI Responses API (server-side)
 ```
+
+- The co-pilot uses the Responses API to interpret buyer turns and propose typed updates. The backend validates fields with Pydantic, limits changes to authorized scope where it can resolve intent deterministically, and allows a bounded correction attempt. The buyer can review proposals and retry saved turns. Provider credentials remain on the backend.
+- File staging validates an XLSX or CSV, associates it with the current draft and stores its original bytes and digest in SQLite. An explicit Send ties the staged file to one buyer turn. Attachment intent is assessed from the buyer's message before worksheet contents enter a model request. Spreadsheet read-only answers cannot apply changes.
+- OpenPyXL and the Python CSV reader recover physical rows. For an authorized import, the model may propose header mappings from a bounded sample. Deterministic code reconciles the source rows, retains worksheet/row references and persists source codes, quantities, units and technical specifications. Uncertain or inconsistent rows are held for review.
+- Buyer turns persist before processing. Turn ownership permits recovery after a worker stops and protects against a previous worker completing late. Browser draft writes use optimistic revisions. Draft reads use one SQLite snapshot so import counts and line rows agree when a write completes concurrently.
+- Publication rechecks completeness, supported currency, chronology and approval of assumptions in the write path. It creates a separate published version. Before supplier dispatch or amendment, Phase 6 must freeze event-level data such as title and objective in the distributed version contract. [Engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) · [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
 
 ## 2. Proposed components
 
@@ -48,7 +50,7 @@ These are logical responsibilities, not a requirement to create a microservice p
 
 ### Persistence and source files
 
-Use SQLModel with SQLite for relational application data. Store original files in a local uploads directory and store safe relative references plus metadata in the database; avoid putting large binary files directly into ordinary relational rows. Create required data directories during setup/startup and document the backend working directory.
+Phase 5 stores the original buyer workbook bytes in bounded SQLite attachment and import records. For supplier response intake, the proposed Phase 6 design stores original documents under ignored local directories, referenced by opaque storage keys, checksums and metadata. This gives later processing a stable source while preserving email bodies and file bytes. [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
 
 Use stable IDs and foreign keys. Reprocessing creates a new extraction/submission revision; it does not overwrite buyer-accepted history. See [DATA_MODEL.md](./DATA_MODEL.md).
 

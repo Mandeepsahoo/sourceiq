@@ -1,0 +1,23 @@
+We are procuring corrugated packaging materials for our warehouses in Gurugram, Bhiwandi and Bengaluru.
+
+The contract duration is 12 months, commencing on 1 January 2027.
+
+We have 30 unique packaging SKUs comprising 3-ply, 5-ply and 7-ply corrugated cartons. I will upload the detailed item requirements separately.
+
+Our estimated annual procurement volume is 1,200,000 pieces, with an annual budget of INR 4 crore.
+
+The base currency is INR, but international vendors may quote in USD.
+
+Payment terms are Net 45 days. GST and freight should be quoted separately. Prices should remain fixed throughout the contract period.
+
+The vendor response deadline is 10 December 2026 at 6 PM IST.
+
+Delivery should happen monthly, within 7 calendar days of purchase order issuance.
+
+Partial and split awards are permitted.
+
+Create a supplier questionnaire covering ISO 9001 certification, manufacturing capacity, years of experience, delivery lead time, product rejection rate, quality test reports, delivery coverage, quality inspection process, emergency order capability and fixed-price commitment.
+
+ISO 9001 certification and product quality test reports are mandatory qualification criteria.
+
+Create the structured RFQ draft. Do not generate hypothetical line items. I will upload the requirement file separately.

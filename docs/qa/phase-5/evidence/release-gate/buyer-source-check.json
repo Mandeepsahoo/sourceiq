@@ -1,0 +1,27 @@
+{
+  "filename": "SYN-BUYER-30_requirements.xlsx",
+  "sha256": "936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482",
+  "line_items": 30,
+  "distinct_codes": 30,
+  "quantities": "588000",
+  "units": [
+    "finished_carton"
+  ],
+  "row_delivery": [
+    "Palletized delivery to the buyer distribution hub; final schedule to be agreed."
+  ],
+  "annual_estimate_pieces": 1200000,
+  "db_integrity": "ok",
+  "foreign_key_violations": 0,
+  "existing_attachment_filenames": [
+    [
+      "SYN-01_aster_vale_quotation.xlsx",
+      4
+    ],
+    [
+      "SYN-BUYER-30_requirements.xlsx",
+      1
+    ]
+  ],
+  "existing_import_filenames": []
+}

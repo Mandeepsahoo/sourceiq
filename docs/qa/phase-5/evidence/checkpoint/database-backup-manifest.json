@@ -1,0 +1,16 @@
+{
+  "backup": "F:\\sourceiq\\backend\\data\\backups\\sourceiq-phase5-20261202-113059-148656-ist.db",
+  "created_ist": "2026-12-02T11:30:59.148656+05:30",
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "bytes": 761856,
+  "sha256": "7cd75576c58f8d4b80abe5e569b5b2c99b96827f66173ea306d5a12bab5e3d62",
+  "row_counts": {
+    "sourcingevent": 12,
+    "rfx_version": 12,
+    "rfx_line": 61,
+    "rfx_conversation": 11,
+    "rfx_composer_attachment": 6,
+    "rfx_requirement_import": 1
+  }
+}

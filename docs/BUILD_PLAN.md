@@ -1,7 +1,11 @@
 # SourceIQ Phased Build Plan
 
-**Status:** The application foundation, synthetic buyer-side schema/dataset, and conversational RFx creation increment (Phase 1) are implemented and verified as recorded below. Supplier intake/extraction, comparison, and analysis remain not started.
+**Current status:** The application foundation, synthetic buyer dataset, and buyer RFx co-pilot shipped for Phase 5. Product Manager UAT accepted functional progression on 2 December 2026. See the [Phase 5 engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) for release evidence and Golden RFQ discrepancies. The next approved scope will be governed by the proposed [Phase 6 distribution and intake plan](PHASE_6_IMPLEMENTATION_PLAN.md). Phase 6 application work awaits explicit approval.
 **Goal:** Build one trustworthy vertical slice at a time; follow [PRD.md](./PRD.md) and the original [ASSIGNMENT.md](./ASSIGNMENT.md).
+
+## Original roadmap numbering
+
+The milestones below preserve the original roadmap's feature sequence. The current delivery labels are Phase 5 for the buyer RFx co-pilot and Phase 6 for RFx distribution and supplier response management. The original roadmap's analyst, awards and exports remain later work.
 
 ## Phase 0 — Product decisions and repository foundation
 
@@ -94,7 +98,7 @@
 - Missing inputs lead to clarification or a disclosed limitation.
 - Qualification, coverage, exclusions, and infeasible awards are correct and cannot be bypassed silently.
 
-## Phase 6 — Exports, hardening, and demo readiness
+## Original roadmap Phase 6 — Exports, hardening, and demo readiness
 
 **Scope**
 
@@ -128,7 +132,7 @@
 | AI extraction and sourcing analysis | Not implemented or verified |
 | Synthetic buyer-side dataset and schema | Implemented: one 30-line annual RFx, 30 historical-spend rows reconciling to INR 40,000,000.00, five fictional suppliers, 15 questions, and empty response/award tables |
 | Synthetic vendor fixtures | Implemented: five quotation formats plus questionnaire and supporting documents; test-only ground truth is isolated from runtime code; repeated generation is byte-reproducible |
-| Automated tests | Backend schema/dataset, conversation/tool, datetime, spreadsheet, migration, publication, and assumption tests: 31 passed; one existing Starlette/httpx deprecation warning. Frontend TypeScript production build passed |
+| Automated tests | 52 backend tests passed, including staged attachments, explicit submission, message idempotency and buyer spreadsheet reconciliation. One existing Starlette/httpx deprecation warning. Frontend TypeScript checks and production build passed |
 | Demo, recording, and decision note | Not started |
 
 ### Application foundation increment (approved)
@@ -158,3 +162,59 @@ The smoke test checks connectivity/model access only. It does not certify extrac
 The Phase 5 acceptance blocker was fixed without resetting or rewriting the SQLite database. Procurement date-only values remain calendar dates; deadline timestamps are normalized to aware UTC using `Asia/Kolkata` as the default business timezone. A date-only deadline uses a proposed 17:00 local time, is recorded as an unconfirmed assumption, and blocks publication until approved. SQLite loads existing naive timestamp values as UTC-aware values. The scope editor displays values in the API-reported business timezone, and persistence failures roll back with sanitized diagnostic logging.
 
 **Verification evidence:** 31 backend tests passed, including date-only/naive/UTC/IST/null/invalid cases, invalid-edit preservation, SQLite engine reopen persistence, transaction rollback, and a 30-line import. The frontend production build passed. Live OpenAI Responses API checks on isolated temporary databases successfully generated a draft with an aware persisted deadline, changed the commercial term from 12 to 18 months, and mapped 30 of 30 buyer requirement rows. The target database was not reset. Both services were restarted; after backend restart and browser refresh, the saved deadline loaded as 17:00 Asia/Kolkata while the API and database retained `2026-12-10T11:30:00+00:00`. Existing records remained intact; one clearly unconfirmed date-persistence verification draft was added by the browser check. No Phase 6 work is in scope.
+
+### BUG-P5-002 — Conversational draft validation and recovery
+
+The TC-501 two-turn prompt reproduced the reported HTTP 502 against `gpt-5.4-mini`. The generated `update_rfx_draft` arguments placed `12-month contract commencing on 1 January 2027; monthly deliveries within 7 calendar days of purchase order issuance` in `delivery_date`. The tool schema accepted a string, but the database field represents a calendar date. `normalize_calendar_date()` rejected the prose and the turn rolled back the otherwise valid updates. The same response supplied `2026-12-10T18:00:00+05:30` for the actual supplier deadline. The UTC persistence path works for that input. A later live run exposed a separate schema mismatch when generated questionnaire codes exceeded the backend’s 24-character limit.
+
+The co-pilot now distinguishes single delivery dates, response deadlines and recurring supply terms in the tool schema. It validates independent field groups before applying them and keeps line and questionnaire lists atomic. One bounded Responses API correction can recover invalid groups, including moving a misfiled commercial schedule into terms while retaining valid terms. Remaining failures are attributed to the AI output with field-level feedback. The saved buyer message can be retried directly. SQLite adds one nullable message feedback column while preserving existing history. Buyer review and publication remain separate steps.
+
+Verification covered both captured rejection patterns, partial saves, retry without another buyer message, invalid final AI output, and migration of existing message history. The backend suite passed 37 tests with the existing Starlette/httpx warning. The frontend TypeScript checks and Vite build passed. The final live TC-501 replay saved the warehouse scope, 30 planned SKUs and ply grades, 12-month contract terms, ten questionnaire items with the two named mandatory criteria, and `2026-12-10T12:30:00+00:00`. It left the item list empty pending the buyer’s workbook and asked no follow-up question. In an isolated browser, an unavailable-model error exposed the retry action after refresh, and clicking it did not duplicate the buyer message.
+
+For manual UAT, start a fresh draft and enter the two TC-501 messages. Check the scope, terms and questionnaire against the supplied requirements. The scope panel should show the deadline at 18:00 Asia/Kolkata after refresh. On a previously failed turn, use **Retry saved message** to reuse the persisted buyer input. Existing draft rows remain available for buyer review. Contract timing and recurring delivery are stored in commercial terms because the draft currently has only a one-time delivery date. Qualification enforcement and the other exit-audit findings remain separate work.
+
+### BUG-P5-003 — Buyer requirement spreadsheet reconciliation
+
+OpenPyXL or the CSV reader retains source rows. The configured OpenAI model maps column headers from worksheet profiles and sample cells. Validated mappings drive deterministic copying and reconciliation, with source references on each saved line. The original file, report and new lines commit together. A file digest prevents duplicate imports, and existing codes are reviewed before a different file can be added. A file with unresolved rows leaves the existing draft intact.
+
+Verified 30, 50 and 100 synthetic item imports using real OpenAI. The 30-item controlled input reproduced the old 502 when the importer incorrectly expected 32 items. The revised run saved all 30 with exact codes and quantities and 100% row references. The browser test preserved the draft across refresh and backend restart. The original TC-503 file and filename remain unavailable, so original-file product acceptance is pending. See [Phase 5 exit evidence](../PHASE_5_EXIT_REPORT.md#8-bug-p5-003-follow-up--tc-503-requirement-upload) and [known issues](EDGE_CASES.md#6-requirement-spreadsheet-import-follow-up).
+
+### BUG-P5-004 and BUG-P5-005 — Stage attachments and process on Send
+
+The original file input called the direct import endpoint as soon as a file was selected. A browser reproduction with a typed prompt recorded one imported line and zero chat messages after selection. The attachment button already used `type="button"`. Explicit Send posted only text, so the message never owned an attachment ID. When a direct import succeeded, the model could infer a filename from draft provenance, which was separate from being able to retrieve the uploaded file for the message.
+
+The composer stages one XLSX or UTF-8 CSV, displays upload progress and errors, and allows removal before Send. Upload stores original bytes and metadata without a model call or draft update. Explicit Send atomically links the attachment to the buyer message, checks its RFx and version, and includes parsed worksheet context in the model request. Confirmed buyer import intent uses the existing reconciled row importer. A supplier-looking workbook triggers buyer confirmation and leaves the draft intact. Request IDs and a processing lease prevent duplicate turns and let a failed accepted message be retried without re-entering its prompt or uploading its file again.
+
+**Verification.** The isolated browser test covered empty and typed composers, an upload failure and retry, Send disabled during upload, removal, double-click Send, and refresh. Real OpenAI processed one explicit turn and imported all 30 canonical buyer items from [the generated buyer workbook](../backend/fixtures/buyer_requirements/SYN-BUYER-30_requirements.xlsx). Exact codes, quantities, units, specifications and source rows reconciled. Existing RFx fields were unchanged. The original synthetic supplier quotation prompted for confirmation with no draft change. Backend suite: 52 passed with the existing Starlette/httpx warning. Frontend checks and production build passed. The workbook was generated from the existing buyer seed rather than recovered from earlier TC-503 UAT.
+
+### Phase 5 buyer RFx release gate — December 2, 2026
+
+The audited release remains **NO-GO**. The buyer asked to remediate Phase 5 before supplier distribution. The audit recorded 314 cases, 249 executed, and seven P0 defects. The remediation added deadline and currency publication guards, preserved deadline approvals, made conversational edits and deletions more narrowly scoped, prevented silent loss of workbook rows, and enabled reopening a saved RFx from the event list. The full backend suite passed **67 tests** and the frontend TypeScript and Vite production checks passed. A fresh browser reopened the saved RFx, repeating live safety imports reconciled all 12 source rows across three trials, and the focused browser imported 30 canonical rows exactly.
+
+The historical TC-503 workbook and filename remain unavailable. Outstanding P0 coverage and a complete final-build golden rerun are required for Phase 5 acceptance. Supplier distribution has not begun. [UAT baseline](qa/phase-5/PHASE_5_UAT_REPORT.md) · [Remediation, evidence and manual checks](qa/phase-5/PHASE_5_REMEDIATION.md)
+
+### Quick-chat save regression — December 2, 2026
+
+An older working SQLite database contained `rfx_buyer_turn` without the nullable `attachment_id` added for staged attachments. SQLite table creation leaves existing tables as they are, so saving any new buyer turn against that schema returned HTTP 500 before reaching OpenAI. Startup now adds the missing foreign-key column in place. The migration preserves existing turns and can run on repeated startups.
+
+The failure was reproduced on a copy of the working database. The full backend suite passed **68 tests** with the existing Starlette/httpx warning. The regression test verifies the exact quick-chat prompt, persisted buyer history, and reopening the migrated database. In an isolated browser on the legacy database copy, selecting the quick prompt and clicking **Send** returned HTTP 200 and populated the title and objective using the configured OpenAI integration. The working database passed its integrity and foreign-key checks after the migration. To verify manually, select the corrugated-packaging quick prompt, click **Send**, and check that the co-pilot replies and fills the draft.
+
+### Supplier quotation import guidance — December 2, 2026
+
+The quotation warning invited a yes/no reply, but a text-only follow-up does not associate the earlier workbook with a new import request. The warning now directs buyers to attach their requirements file and send the import instructions in the same message, or enter the requirements they intend to request. Supplier quotations still leave the draft unchanged. The composer and importer regression suites passed **20 tests** with the existing Starlette/httpx warning.
+
+### Phase 5 release gate retest
+
+The buyer confirmed the 588,000-carton annual basis and the 40/35/25 warehouse allocation. QA reconciled all 30 SKU rows and verified the allocation through an isolated publication. The full golden browser replay passed 33 recorded assertions after scoped payment, location and deadline fixes. The full backend suite passed 70 tests with the existing warning, and the frontend build passed. Phase 5 remains NO-GO. A stale tab overwrote a newer edit, a backend restart left an interrupted message unable to retry immediately, one earlier browser import reconciliation remains unexplained, and the historical TC-503 file remains missing. [Release gate retest](qa/phase-5/PHASE_5_RELEASE_GATE.md)
+
+### TC-503 and workbook input boundary
+
+Workbook import authorization is determined from the buyer message before sending worksheet samples to the model. A file with no import instruction leaves the draft untouched. Read-only workbook answers cannot enter the import path. The exact TC-503 prompt imported the canonical workbook 30/30 in a live browser and retained its saved state after restart. Five P0 controls received direct defensive coverage. The original TC-503 file and its diagnostic trace could not be recovered. The full backend suite passed **73 tests**. For manual verification, attach the canonical buyer workbook and submit the import prompt, verify the 30 source references, and refresh the RFQ. [Release gate follow-up](qa/phase-5/PHASE_5_RELEASE_GATE.md#tc-503-and-document-boundary-follow-up)
+
+### Phase 5 closeout retest for stale editing, restart retry and import reads
+
+Browser writes now carry a draft revision. A stale save returns HTTP 412 while retaining the stale tab's form for review. Saved buyer turns track their current worker so a stopped worker's message can be retried immediately. RFx responses read a single SQLite snapshot, which fixes the reproduced split read of an import report and its line items. The full backend suite passed **76 tests**, the frontend build passed, and browser retests passed for two-tab editing, interrupted-turn recovery, and 30/30 exact live imports. To verify the edit guard manually, open the same RFx in two tabs, save in one, then save from the other and confirm it offers **Load saved draft**. Restart recovery was exercised only against disposable services. Historical TC-503 acceptance remains separate. [Closeout evidence](qa/phase-5/PHASE_5_RELEASE_GATE.md#closeout-for-stale-edits-interrupted-turns-and-import-snapshot-consistency)
+
+### Phase 5 product acceptance and engineering checkpoint
+
+The Product Manager completed manual UAT and approved functional progression. The final backend suite passed 78 tests, the frontend build passed, and all 33 live browser assertions passed. The checkpoint preserves the Golden RFQ and local database backup, and records budget and commercial discrepancies for buyer review. The next plan has four slices covering immutable publication, simulated distribution, raw supplier response intake, and revision-aware tracking. Implementation requires approval. [Engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) · [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)

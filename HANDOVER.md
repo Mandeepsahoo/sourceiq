@@ -1,6 +1,6 @@
 # SourceIQ — Engineering Handover
 
-**Purpose:** Transfer the verified project state to a new coding agent. This document describes the repository as inspected on 2026-12-01; it is not a claim that the full product is complete. The original assignment, [docs/ASSIGNMENT.md](./docs/ASSIGNMENT.md), remains the product source of truth.
+The original [Aerchain assignment](./docs/ASSIGNMENT.md) remains the product source of truth. On 2 December 2026 the Product Manager accepted Phase 5 functional progression. The [current engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) supersedes results from the initial handover. The [proposed Phase 6 plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md) awaits explicit approval.
 
 ## 1. Project overview and objectives
 
@@ -47,7 +47,7 @@ Core backend files: `backend/app/main.py`, `models.py`, `database.py`, `config.p
 
 ## 4. Roadmap and phase-wise progress
 
-Use the phase definitions in [docs/BUILD_PLAN.md](./docs/BUILD_PLAN.md); do not infer completion from generated fixtures or database tables.
+Use the current phase definitions at the top of [the build plan](./docs/BUILD_PLAN.md). The original roadmap table below is retained as historical context.
 
 | Build-plan phase | Scope | Verified status |
 |---|---|---|
@@ -59,7 +59,7 @@ Use the phase definitions in [docs/BUILD_PLAN.md](./docs/BUILD_PLAN.md); do not 
 | Phase 5 | Conversational analyst and award scenarios | Not implemented. |
 | Phase 6 | Exports, hardening, demo readiness | Not started; do not begin without an explicit request/approval. |
 
-**Phase-numbering warning:** Previous requests called the UI/database foundation “Phase 3” and the datetime repair “Phase 5.” Those task labels do **not** mean Build-plan Phases 3 or 5 are implemented. The roadmap above is the repository's feature-phase numbering.
+The current Phase 5 delivers the buyer RFx co-pilot. Current Phase 6 covers RFx distribution and supplier response management. The generated supplier fixtures and model stubs provide a starting point for Phase 6. Runtime supplier intake, extraction, comparison and awards remain pending.
 
 ## 5. Completed and verified functionality
 
@@ -114,7 +114,7 @@ Re-run on the handover snapshot:
 - Live Responses API checks on isolated temporary SQLite databases: detailed draft persisted an aware deadline; a follow-up changed the commercial duration from 12 to 18 months; live AI import mapped **30 of 30** buyer requirement rows. These were focused workflow checks, not extraction accuracy tests.
 - API/UI restart check previously passed: health endpoint returned OK, RFx page returned HTTP 200, and a saved date-only deadline survived backend restart/browser refresh and displayed as 17:00 Asia/Kolkata.
 
-The latest fresh service check during handover found **frontend listening on port 5173 but no API listener on port 8000**. Treat backend availability as not currently verified/running; start it using §12. Prior successful restart evidence does not guarantee the detached server remains alive.
+The working frontend used port 5174 for the checkpoint. Isolated browser runs exercised the Vite proxy and backend process restarts independently of the working services. Refer to the checkpoint for current test evidence.
 
 ## 9. Environment configuration (no secrets)
 
@@ -246,14 +246,9 @@ The datetime repair's test gate is separately verified: date-only `2026-12-10`; 
 
 ## 17. Next immediate tasks
 
-1. Preserve the current database and inspect the dirty worktree before making changes.
-2. Update the stale status text in `AGENTS.md` and reconcile phase labels so the next agent does not confuse task phases with roadmap phases.
-3. Ask the product owner to resolve the PRD decisions that affect quote comparison and eligibility.
-4. Propose the next build increment: roadmap Phase 2, one supplier + one source format + real extraction/review. Get the required approval before implementing it.
-5. Add the source/evidence, validation, failure/retry, and persistence tests required by that vertical slice. Keep ground truth test-only.
-6. Backend currently needs to be started for live manual checks; frontend was listening at the last handover service check.
-
-Do not begin roadmap Phase 6 or implement unrelated capabilities as part of this handover.
+1. Review the current [Phase 5 checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) and the Golden RFQ reconciliation before approving any edits or dispatch.
+2. Obtain explicit approval for the [Phase 6 implementation plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md). Apply one tested slice at a time once approved.
+3. Preserve the original Golden RFQ, the SQLite backup, and the supplier originals. Keep ground truth test-only for later extraction and normalization work.
 
 ## 18. Relevant documentation
 
@@ -282,4 +277,4 @@ Do not begin roadmap Phase 6 or implement unrelated capabilities as part of this
 
 ## 20. Handover safety
 
-At inspection, `git status --short` showed uncommitted tracked edits and untracked implementation, tests, and fixture files. No commit state is assumed. The API was not listening on port 8000; the frontend listener on port 5173 was present. A real ignored `.env` file is local to this machine; its contents are intentionally not included here. Do not discard work, reset the database, or expose credentials while continuing.
+The checkpoint backup is an integrity-checked local SQLite copy. Its filename and hash are in the [backup manifest](./docs/qa/phase-5/evidence/checkpoint/database-backup-manifest.json). Preserve the ignored `.env`, local databases, uploaded data and original supplier documents during development. The checkpoint is local. A remote push requires approval.

@@ -1,0 +1,2 @@
+{"id": "resp_03349036d8cbcd84006b0fadedbc4887d0b279a55704fcd8dd", "model": "gpt-5.4-mini-2026-03-17", "status": "completed", "input_tokens": 195, "output_tokens": 59, "cached_tokens": 0, "seconds": 3.733, "schema": "rfx_attachment_intent"}
+{"id": "resp_04839a62a5670682006b0fadf1138487d099022b54a38d50df", "model": "gpt-5.4-mini-2026-03-17", "status": "completed", "input_tokens": 779, "output_tokens": 59, "cached_tokens": 0, "seconds": 2.682, "schema": "buyer_requirement_column_mapping"}

@@ -1,5 +1,7 @@
 # Synthetic Source Documents
 
+The [buyer requirements workbook](buyer_requirements/SYN-BUYER-30_requirements.xlsx) contains the 30 canonical buyer items from `build_line_items()`, including buyer quantities, units, and technical specifications. It contains no quoted prices. From `backend`, run `python -m scripts.generate_buyer_workbook` to regenerate this fixture without updating the database.
+
 The `source_documents/` directory contains generated, fictional supplier response files for document-ingestion development and testing.
 
 - These are not real supplier quotes, real certifications, or buyer-approved procurement evidence.

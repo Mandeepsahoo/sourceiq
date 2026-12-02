@@ -1,0 +1,1 @@
+{"ids": [], "status": "Blocked", "actual": "Browser run did not finish: RuntimeError: Not ready http://127.0.0.1:59344/api/health", "data": null, "method": "Browser UI with isolated Vite/Uvicorn, real Responses API", "duration_seconds": null, "elapsed_run_seconds": 37.093, "defect": ""}

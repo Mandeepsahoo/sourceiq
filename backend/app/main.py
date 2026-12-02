@@ -11,7 +11,7 @@ from sqlmodel import Session, select
 
 from app.config import Settings
 from app.database import create_database_engine, initialize_database
-from app.models import HealthRead, SourcingEvent, SourcingEventCreate, SourcingEventRead
+from app.models import HealthRead, RFxConversation, SourcingEvent, SourcingEventCreate, SourcingEventRead
 from app.rfx_copilot import router as rfx_copilot_router
 
 logger = logging.getLogger("sourceiq.api")
@@ -55,14 +55,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=app_settings.cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "PATCH"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_headers=["Content-Type", "If-Match"],
     )
 
     @app.exception_handler(HTTPException)
     async def handle_http_error(_: Request, exc: HTTPException):
         code = {
             404: "not_found",
+            412: "draft_changed",
             422: "validation_error",
             503: "service_unavailable",
             500: "internal_error",
@@ -96,9 +97,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/events", response_model=list[SourcingEventRead], tags=["events"])
     def list_events():
         with Session(engine) as session:
-            return session.exec(
-                select(SourcingEvent).order_by(SourcingEvent.created_at.desc())
-            ).all()
+            has_rfx = select(RFxConversation.id).where(RFxConversation.event_id == SourcingEvent.id).exists()
+            rows = session.exec(select(SourcingEvent, has_rfx).order_by(SourcingEvent.created_at.desc()))
+            return [SourcingEventRead.model_validate(event, update={"has_rfx": linked}) for event, linked in rows]
 
     @app.post(
         "/api/events",

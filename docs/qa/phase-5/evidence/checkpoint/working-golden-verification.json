@@ -1,0 +1,33 @@
+{
+  "id": "b45214653d124a96b5b15db8d3231f18",
+  "title": "RFQ for Corrugated Packaging Materials",
+  "objective": "Procurement of corrugated packaging materials for warehouses in Gurugram, Bhiwandi and Bengaluru. 30 unique packaging SKUs comprising 3-ply, 5-ply and 7-ply corrugated cartons will be uploaded separately.",
+  "version_id": "d2ddaab68c0b455f9375b0d0c7210137",
+  "status": "draft",
+  "delivery_location": "Warehouses in Gurugram, Bhiwandi and Bengaluru",
+  "response_deadline": "2026-12-10 12:30:00.000000",
+  "base_currency": "INR",
+  "commercial_terms": "Contract duration: 12 months commencing on 2027-01-01. Estimated annual procurement volume: 1,200,000 pieces. Annual budget: INR 4 crore. Base currency: INR; international vendors may quote in USD. Payment terms: Net 45 days. GST and freight must be quoted separately. Prices must remain fixed throughout the contract period. Delivery schedule: monthly delivery, within 7 calendar days of purchase order issuance. Partial and split awards are permitted.",
+  "conversation_id": "e6b2627a8511413795ba1b624c11ea4f",
+  "event_route": "/events/b4521465-3d12-4a96-b5b1-5db8d3231f18",
+  "exact_source_rows": 30,
+  "sku_quantity_sum": "588000",
+  "questionnaire_count": 10,
+  "mandatory_questions": [
+    "Do you hold a valid ISO 9001 certification? Please attach supporting certificate.",
+    "Please provide recent product quality test reports."
+  ],
+  "pending_assumptions": 0,
+  "source_workbooks": [
+    {
+      "filename": "SYN-BUYER-30_requirements.xlsx",
+      "sha256": "936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482",
+      "bytes": 6687
+    }
+  ],
+  "delivery_texts": [
+    "Palletized delivery to the buyer distribution hub; final schedule to be agreed."
+  ],
+  "working_api_required_field_blockers": [],
+  "working_api_publication_state": "draft"
+}

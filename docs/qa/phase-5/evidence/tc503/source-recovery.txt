@@ -1,0 +1,17 @@
+TC-503 source recovery recheck
+Date: 2026-12-02 Asia/Kolkata
+
+Searched the SourceIQ workspace, Git workbook history, and common local attachment/download locations.
+Read working SQLite in read-only mode. Integrity check returned ok. No rows in rfx_requirement_import at inspection.
+
+The retained buyer attachment, checked-in fixture and Downloads/SYN-BUYER-30_requirements.xlsx shared this SHA-256:
+936e4771fe85eed65b544d4661910d2f10f2c4be3e889673ad74943919eef482
+This is the generated canonical buyer fixture. The Downloads copy was created on 2026-12-02 at 10:29:56 local time.
+The canonical Buyer Requirements worksheet has 31 physical rows, including one header and 30 unique procurement lines.
+
+The Aster Vale supplier workbook was the only other workbook identified in workspace/Git upload evidence.
+Its stored attachment hash was e91cd28268c5dd43a2059d5f55bc72d6a3b53384d7b236200376577c9a5d20e0.
+Three generically named Downloads workbooks were byte-identical to each other and had no procurement-related worksheet names or likely procurement headers in their first 15 rows. No cell values were recorded.
+
+No independent copy, stored filename, or provider trace for the original failed TC-503 upload was found.
+The historical report records that its earlier direct import handler returned before persisting the failed file.

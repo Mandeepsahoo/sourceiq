@@ -1,0 +1,135 @@
+..........................F..F.......................................... [ 93%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+___ test_reset_reseeds_pre_response_state_without_deleting_source_documents ___
+
+tmp_path = WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-48/test_reset_reseeds_pre_respons0')
+
+    def test_reset_reseeds_pre_response_state_without_deleting_source_documents(tmp_path):
+        items = build_line_items()
+        rates = calculate_historical_rates(items)
+        database_url = f"sqlite:///{tmp_path / 'reset.db'}"
+        seed_reference_data(items, rates, database_url=database_url)
+        engine = create_database_engine(database_url)
+
+        with Session(engine) as session:
+            event = session.exec(select(SourcingEvent).where(SourcingEvent.seed_key == SEED_KEY)).one()
+            version = session.exec(select(RFxVersion).where(RFxVersion.event_id == event.id)).one()
+            vendor = session.exec(select(Vendor)).first()
+            session.add(
+                Submission(version_id=version.id, vendor_id=vendor.id, status="received")
+            )
+            session.commit()
+            assert len(session.exec(select(Submission)).all()) == 1
+
+        source_files_before = {
+>           path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                                      ^^^^^^^^^^^^^^^^^
+            for path in SOURCE_DIR.iterdir()
+            if path.is_file()
+        }
+
+backend\tests\test_demo_dataset.py:169:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\pathlib\__init__.py:782: in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('F:/sourceiq/backend/fixtures/source_documents/~$SYN-01_aster_vale_quotation.xlsx')
+mode = 'rb', buffering = 0, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'F:\\sourceiq\\backend\\fixtures\\source_documents\\~$SYN-01_aster_vale_quotation.xlsx'
+
+C:\Python314\Lib\pathlib\__init__.py:776: PermissionError
+____________ test_source_document_generation_is_byte_reproducible _____________
+
+    def test_source_document_generation_is_byte_reproducible():
+        items = build_line_items()
+        rates = calculate_historical_rates(items)
+        manifest = build_ground_truth(items, rates)
+
+>       generate_source_documents(items, rates, manifest)
+
+backend\tests\test_demo_dataset.py:271:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\scripts\generate_demo_data.py:1136: in generate_source_documents
+    create_xlsx(items, historical_rates)
+backend\scripts\generate_demo_data.py:679: in create_xlsx
+    workbook.save(workbook_path)
+.venv\Lib\site-packages\openpyxl\workbook\workbook.py:386: in save
+    save_workbook(self, filename)
+.venv\Lib\site-packages\openpyxl\writer\excel.py:291: in save_workbook
+    archive = ZipFile(filename, 'w', ZIP_DEFLATED, allowZip64=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <zipfile.ZipFile [closed]>
+file = 'F:\\sourceiq\\backend\\fixtures\\source_documents\\SYN-01_aster_vale_quotation.xlsx'
+mode = 'w', compression = 8, allowZip64 = True, compresslevel = None
+strict_timestamps = True, metadata_encoding = None
+
+    def __init__(self, file, mode="r", compression=ZIP_STORED, allowZip64=True,
+                 compresslevel=None, *, strict_timestamps=True, metadata_encoding=None):
+        """Open the ZIP file with mode read 'r', write 'w', exclusive create 'x',
+        or append 'a'."""
+        if mode not in ('r', 'w', 'x', 'a'):
+            raise ValueError("ZipFile requires mode 'r', 'w', 'x', or 'a'")
+
+        _check_compression(compression)
+
+        self._allowZip64 = allowZip64
+        self._didModify = False
+        self.debug = 0  # Level of printing: 0 through 3
+        self.NameToInfo = {}    # Find file info given name
+        self.filelist = []      # List of ZipInfo instances for archive
+        self.compression = compression  # Method of compression
+        self.compresslevel = compresslevel
+        self.mode = mode
+        self.pwd = None
+        self._comment = b''
+        self._strict_timestamps = strict_timestamps
+        self.metadata_encoding = metadata_encoding
+
+        # Check that we don't try to write with nonconforming codecs
+        if self.metadata_encoding and mode != 'r':
+            raise ValueError(
+                "metadata_encoding is only supported for reading files")
+
+        # Check if we were passed a file-like object
+        if isinstance(file, os.PathLike):
+            file = os.fspath(file)
+        if isinstance(file, str):
+            # No, it's a filename
+            self._filePassed = 0
+            self.filename = file
+            modeDict = {'r' : 'rb', 'w': 'w+b', 'x': 'x+b', 'a' : 'r+b',
+                        'r+b': 'w+b', 'w+b': 'wb', 'x+b': 'xb'}
+            filemode = modeDict[mode]
+            while True:
+                try:
+>                   self.fp = io.open(file, filemode)
+                              ^^^^^^^^^^^^^^^^^^^^^^^
+E                   PermissionError: [Errno 13] Permission denied: 'F:\\sourceiq\\backend\\fixtures\\source_documents\\SYN-01_aster_vale_quotation.xlsx'
+
+C:\Python314\Lib\zipfile\__init__.py:1440: PermissionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  F:\sourceiq\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_demo_dataset.py::test_reset_reseeds_pre_response_state_without_deleting_source_documents
+FAILED backend/tests/test_demo_dataset.py::test_source_document_generation_is_byte_reproducible
+2 failed, 75 passed, 1 warning in 34.19s

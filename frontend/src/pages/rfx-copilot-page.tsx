@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Check,
   CheckCircle2,
@@ -14,12 +15,16 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { ApiError, sourceIqApi, type DraftLine, type DraftQuestion, type RfxConversation } from "@/lib/api";
+import { ApiError, sourceIqApi, type ComposerAttachment, type DraftLine, type DraftQuestion, type RfxConversation } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
 
 type DraftTab = "scope" | "line_items" | "questionnaire" | "terms";
+type StagedFile =
+  | { status: "uploading"; file: File; progress: number }
+  | { status: "failed"; file: File; error: string }
+  | { status: "uploaded"; attachment: ComposerAttachment };
 
 const tabs: Array<{ id: DraftTab; label: string; icon: typeof FileText }> = [
   { id: "scope", label: "Scope", icon: FileText },
@@ -115,14 +120,20 @@ function formatBusinessDateTime(value: string | null, timeZone: string) {
   return `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}`;
 }
 
-export function RfxCopilotPage() {
+export function RfxCopilotPage({ eventId }: { eventId?: string } = {}) {
+  const navigate = useNavigate();
   const [draft, setDraft] = useState<RfxConversation | null>(null);
   const [tab, setTab] = useState<DraftTab>("scope");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [draftConflict, setDraftConflict] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [stagedFile, setStagedFile] = useState<StagedFile | null>(null);
+  const [removingFile, setRemovingFile] = useState(false);
+  const composerLock = useRef(false);
+  const sendAttempt = useRef<{ id: string; text: string; attachmentId?: string } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const messageEnd = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
@@ -131,16 +142,23 @@ export function RfxCopilotPage() {
     if (initialized.current) return;
     initialized.current = true;
     const savedId = sessionStorage.getItem("sourceiq-rfx-conversation");
-    const load = savedId
-      ? sourceIqApi.getRfxConversation(savedId).catch(() => sourceIqApi.createRfxConversation())
-      : sourceIqApi.createRfxConversation();
+    const load = eventId
+      ? sourceIqApi.getSavedEventRfx(eventId)
+      : savedId
+        ? sourceIqApi.getRfxConversation(savedId).catch((reason: unknown) => {
+          if (reason instanceof ApiError && reason.status === 404) return sourceIqApi.createRfxConversation();
+          throw reason;
+        })
+        : sourceIqApi.createRfxConversation();
     load
       .then((result) => {
-        sessionStorage.setItem("sourceiq-rfx-conversation", result.conversation_id);
+        if (!eventId) sessionStorage.setItem("sourceiq-rfx-conversation", result.conversation_id);
         setDraft(result);
+        const attachment = result.staged_attachments?.[0];
+        if (attachment) setStagedFile({ status: "uploaded", attachment });
       })
       .catch((reason: unknown) => setError(messageFrom(reason)));
-  }, []);
+  }, [eventId]);
 
   useEffect(() => {
     messageEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -148,18 +166,53 @@ export function RfxCopilotPage() {
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft || !message.trim() || busy) return;
-    const content = message.trim();
-    setMessage("");
+    if (!draft || draft.version.status === "published" || busy || saving || composerLock.current) return;
+    if (stagedFile && stagedFile.status !== "uploaded") return;
+    const text = message.trim();
+    const attachmentId = stagedFile?.attachment.id;
+    if (!text && !attachmentId) return;
+    const previous = sendAttempt.current;
+    const attempt = previous?.text === text && previous.attachmentId === attachmentId
+      ? previous : { id: crypto.randomUUID(), text, attachmentId };
+    sendAttempt.current = attempt;
+    composerLock.current = true;
     setError(null);
     setNotice(null);
     setBusy(true);
     try {
-      setDraft(await sourceIqApi.sendRfxMessage(draft.conversation_id, content));
+      const result = await sourceIqApi.sendRfxMessage(draft.conversation_id, text, attachmentId ? [attachmentId] : [], attempt.id);
+      setDraft(result);
+      setMessage("");
+      setStagedFile(null);
+      sendAttempt.current = null;
+      if (attachmentId && result.requirement_import?.status === "imported") setTab("line_items");
     } catch (reason) {
-      setMessage(content);
+      const refreshed = await sourceIqApi.getRfxConversation(draft.conversation_id).catch(() => null);
+      if (refreshed) setDraft(refreshed);
+      if (refreshed?.messages.some((item) => item.id === attempt.id)) {
+        setMessage("");
+        setStagedFile(null);
+        sendAttempt.current = null;
+      }
       setError(messageFrom(reason));
     } finally {
+      composerLock.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function retryMessage() {
+    if (!draft?.retry_message_id || busy || composerLock.current) return;
+    composerLock.current = true;
+    setError(null);
+    setNotice(null);
+    setBusy(true);
+    try {
+      setDraft(await sourceIqApi.retryRfxMessage(draft.conversation_id, draft.retry_message_id));
+    } catch (reason) {
+      setError(messageFrom(reason));
+    } finally {
+      composerLock.current = false;
       setBusy(false);
     }
   }
@@ -168,9 +221,30 @@ export function RfxCopilotPage() {
     if (!draft) return;
     setSaving(true);
     setError(null);
+    setNotice(null);
     try {
-      setDraft(await sourceIqApi.updateRfxDraft(draft.conversation_id, patch));
+      setDraft(await sourceIqApi.updateRfxDraft(draft.conversation_id, patch, draft.draft_revision));
+      setDraftConflict(false);
       setNotice(confirmation);
+    } catch (reason) {
+      setDraftConflict(reason instanceof ApiError && reason.status === 412);
+      setError(messageFrom(reason));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function reloadSavedDraft() {
+    if (!draft || busy || saving) return;
+    if (!window.confirm("Load the saved RFx? Unsaved form edits in this tab will be discarded.")) return;
+    setSaving(true);
+    try {
+      const saved = await sourceIqApi.getRfxConversation(draft.conversation_id);
+      setDraft(saved);
+      const attachment = saved.staged_attachments?.[0];
+      setStagedFile(attachment ? { status: "uploaded", attachment } : null);
+      setDraftConflict(false);
+      setError(null);
     } catch (reason) {
       setError(messageFrom(reason));
     } finally {
@@ -178,28 +252,41 @@ export function RfxCopilotPage() {
     }
   }
 
-  async function importSpreadsheet(file?: File) {
-    if (!draft || !file) return;
-    setBusy(true);
+  async function uploadAttachment(file?: File) {
+    if (!draft || !file || busy || saving || composerLock.current) return;
+    composerLock.current = true;
     setError(null);
-    setNotice(null);
+    setStagedFile({ status: "uploading", file, progress: 0 });
     try {
-      const result = await sourceIqApi.importRfxSpreadsheet(draft.conversation_id, file);
-      setDraft(result);
-      setTab("line_items");
-      setNotice(
-        `Imported ${result.line_items.length} line item${result.line_items.length === 1 ? "" : "s"} from ${file.name}. Review missing values before publishing.`,
-      );
-      if (result.import_clarifying_questions?.length) {
-        setNotice(
-          `Imported ${result.line_items.length} lines. The AI needs clarification: ${result.import_clarifying_questions.join(" ")}`,
-        );
-      }
+      const attachment = await sourceIqApi.stageRfxAttachment(draft.conversation_id, file, (progress) => {
+        setStagedFile({ status: "uploading", file, progress });
+      });
+      setStagedFile({ status: "uploaded", attachment });
+    } catch (reason) {
+      setStagedFile({ status: "failed", file, error: messageFrom(reason) });
+    } finally {
+      composerLock.current = false;
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  }
+
+  async function removeAttachment() {
+    if (!draft || !stagedFile || composerLock.current) return;
+    if (stagedFile.status === "failed") {
+      setStagedFile(null);
+      return;
+    }
+    if (stagedFile.status !== "uploaded") return;
+    composerLock.current = true;
+    setRemovingFile(true);
+    try {
+      await sourceIqApi.removeRfxAttachment(draft.conversation_id, stagedFile.attachment.id);
+      setStagedFile(null);
     } catch (reason) {
       setError(messageFrom(reason));
     } finally {
-      setBusy(false);
-      if (fileInput.current) fileInput.current.value = "";
+      setRemovingFile(false);
+      composerLock.current = false;
     }
   }
 
@@ -208,8 +295,10 @@ export function RfxCopilotPage() {
     setSaving(true);
     setError(null);
     try {
-      setDraft(await sourceIqApi.approveRfxAssumption(draft.conversation_id, fieldKey));
+      setDraft(await sourceIqApi.approveRfxAssumption(draft.conversation_id, fieldKey, draft.draft_revision));
+      setDraftConflict(false);
     } catch (reason) {
+      setDraftConflict(reason instanceof ApiError && reason.status === 412);
       setError(messageFrom(reason));
     } finally {
       setSaving(false);
@@ -217,6 +306,7 @@ export function RfxCopilotPage() {
   }
 
   async function createAnotherDraft() {
+    if (busy || saving || composerLock.current) return;
     if (!window.confirm("Start a new RFx draft? The current conversation will remain saved.")) return;
     setBusy(true);
     setError(null);
@@ -224,8 +314,16 @@ export function RfxCopilotPage() {
     try {
       const newDraft = await sourceIqApi.createRfxConversation();
       sessionStorage.setItem("sourceiq-rfx-conversation", newDraft.conversation_id);
+      if (eventId) {
+        navigate("/events/new");
+        return;
+      }
       setDraft(newDraft);
+      setDraftConflict(false);
       setTab("scope");
+      setMessage("");
+      setStagedFile(null);
+      sendAttempt.current = null;
     } catch (reason) {
       setError(messageFrom(reason));
     } finally {
@@ -234,7 +332,7 @@ export function RfxCopilotPage() {
   }
 
   async function publishDraft() {
-    if (!draft) return;
+    if (!draft || busy || composerLock.current) return;
     const confirmed = window.confirm(
       "Publish this RFx as an immutable versioned snapshot? This is an explicit buyer approval.",
     );
@@ -242,11 +340,15 @@ export function RfxCopilotPage() {
     setSaving(true);
     setError(null);
     try {
-      const published = await sourceIqApi.publishRfx(draft.conversation_id);
+      const published = await sourceIqApi.publishRfx(draft.conversation_id, draft.draft_revision);
       setDraft(published);
-      sessionStorage.removeItem("sourceiq-rfx-conversation");
+      setDraftConflict(false);
+      if (sessionStorage.getItem("sourceiq-rfx-conversation") === draft.conversation_id) {
+        sessionStorage.removeItem("sourceiq-rfx-conversation");
+      }
       setNotice(`Published RFx version ${published.published_version}.`);
     } catch (reason) {
+      setDraftConflict(reason instanceof ApiError && reason.status === 412);
       setError(messageFrom(reason));
     } finally {
       setSaving(false);
@@ -259,6 +361,7 @@ export function RfxCopilotPage() {
         {error ? (
           <div className="max-w-md rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert">
             {error}
+            <Link to="/" className="mt-2 block font-semibold underline">Return to sourcing events</Link>
           </div>
         ) : (
           <div className="flex items-center gap-3 text-sm text-slate-500">
@@ -286,7 +389,7 @@ export function RfxCopilotPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className={cn("rounded-full px-3 py-1.5 text-xs font-semibold", published ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700")}>
-            {published ? `Published · v${draft.published_version}` : "Draft · v1"}
+            {published ? "Published" : "Draft"} · v{draft.version.version_number}
           </span>
           <Button type="button" variant="outline" onClick={createAnotherDraft}>
             <FilePlus2 size={14} /> New draft
@@ -311,13 +414,58 @@ export function RfxCopilotPage() {
       {error && (
         <div role="alert" className="flex items-start justify-between gap-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
           <span>{error}</span>
-          <button type="button" className="font-semibold" onClick={() => setError(null)}>Dismiss</button>
+          {draftConflict ? (
+            <button type="button" className="shrink-0 font-semibold" disabled={saving || busy}
+              onClick={() => void reloadSavedDraft()}>Load saved draft</button>
+          ) : (
+            <button type="button" className="font-semibold" onClick={() => setError(null)}>Dismiss</button>
+          )}
         </div>
       )}
       {notice && (
         <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {notice}
         </div>
+      )}
+
+      {draft.requirement_import && (
+        <section aria-label="Requirement import report" className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-semibold text-slate-900">{draft.requirement_import.filename}</h2>
+              <p className="mt-1 text-xs text-slate-600">
+                {draft.requirement_import.detected_count} procurement rows · {draft.requirement_import.mapped_count} mapped · {draft.requirement_import.review_count} to review · {draft.requirement_import.failed_count} invalid · {draft.requirement_import.excluded_count} excluded · {draft.requirement_import.imported_count} saved on this import
+              </p>
+            </div>
+            {!published && (draft.requirement_import.status === "requires_review" || draft.requirement_import.status === "failed") && (
+              <Button type="button" variant="outline" size="sm" disabled={busy || saving || removingFile || !!stagedFile} onClick={() => {
+                if (draft.requirement_import?.status === "failed" && draft.retry_message_id) void retryMessage();
+                else fileInput.current?.click();
+              }}>
+                {draft.requirement_import.status === "failed" && draft.retry_message_id ? "Retry saved message" : "Attach corrected file"}
+              </Button>
+            )}
+          </div>
+          {(draft.requirement_import.status === "requires_review" || draft.requirement_import.status === "failed") && (
+            <p role="status" className="mt-2 text-xs text-amber-800">No rows from this upload were saved. Review the source rows below before uploading again.</p>
+          )}
+          {draft.requirement_import.issues.map((issue) => <p key={issue} className="mt-1 text-xs text-amber-800">{issue}</p>)}
+          {draft.requirement_import.rows.length > 0 && (
+            <details className="mt-2 text-xs text-slate-700">
+              <summary className="cursor-pointer font-semibold">Source row reconciliation</summary>
+              <ul className="mt-2 max-h-52 space-y-1 overflow-auto">
+                {[...draft.requirement_import.rows].sort((a, b) => {
+                  const priority = { invalid: 0, requires_review: 0, mapped: 1, excluded: 2 };
+                  return priority[a.status] - priority[b.status];
+                }).map((row) => (
+                  <li key={`${row.worksheet}:${row.row}`}>
+                    <strong>{row.worksheet}!{row.row}</strong>{row.item_code && ` · ${row.item_code}`} · {row.status.replace("_", " ")}{row.reason && ` · ${row.reason}`}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
       )}
 
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(350px,0.82fr)_minmax(600px,1.35fr)]">
@@ -366,6 +514,15 @@ export function RfxCopilotPage() {
                     : "rounded-bl-md border border-slate-200 bg-white text-slate-700 shadow-sm",
                 )}>
                   {item.content}
+                  {!!item.attachments?.length && (
+                    <ul aria-label="Submitted attachments" className="mt-2 space-y-1 text-xs">
+                      {item.attachments.map((attachment) => (
+                        <li key={attachment.id} className="flex items-center gap-1.5 rounded border border-white/40 px-2 py-1">
+                          <FileSpreadsheet size={12} aria-hidden="true" /> {attachment.filename}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
             ))}
@@ -379,6 +536,31 @@ export function RfxCopilotPage() {
           </div>
 
           <div className="border-t border-slate-100 bg-white p-4">
+            {(draft.turn_feedback?.applied_fields.length || draft.retry_message_id) && (
+              <div role="status" className="mb-3 space-y-2 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-700">
+                {!!draft.turn_feedback?.applied_fields.length && (
+                  <p>Applied to the draft — {draft.turn_feedback.applied_fields.join(", ")}.</p>
+                )}
+                {!!draft.turn_feedback?.rejected_changes.length && (
+                  <div>
+                    <p className="font-semibold">AI output rejected</p>
+                    <ul className="list-disc space-y-1 pl-4">
+                      {draft.turn_feedback.rejected_changes.map((change) => (
+                        <li key={change.field}>{change.label} — {change.reason}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!!draft.retry_message_id && !draft.turn_feedback?.rejected_changes.length && (
+                  <p>Pending — the saved buyer message has no completed AI reply.</p>
+                )}
+                {!!draft.retry_message_id && !published && (
+                  <Button type="button" variant="outline" size="sm" onClick={() => void retryMessage()} disabled={busy || saving}>
+                    Retry saved message
+                  </Button>
+                )}
+              </div>
+            )}
             <form onSubmit={sendMessage} className="rounded-xl border border-slate-200 bg-white p-2 shadow-sm focus-within:border-indigo-300 focus-within:ring-4 focus-within:ring-indigo-50">
               <textarea
                 value={message}
@@ -396,26 +578,53 @@ export function RfxCopilotPage() {
                   }
                 }}
               />
+              {stagedFile && (
+                <div className="mx-1 mb-2 rounded border border-slate-200 p-2 text-xs text-slate-700" aria-label="Composer attachment">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 break-all">
+                      <FileSpreadsheet size={14} aria-hidden="true" />
+                      {stagedFile.status === "uploaded" ? stagedFile.attachment.filename : stagedFile.file.name}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span role="status">
+                        {stagedFile.status === "uploading" && `Uploading ${stagedFile.progress}%`}
+                        {stagedFile.status === "uploaded" && "Uploaded"}
+                        {stagedFile.status === "failed" && "Upload failed"}
+                      </span>
+                      {stagedFile.status === "failed" && (
+                        <Button type="button" variant="outline" size="sm" onClick={() => void uploadAttachment(stagedFile.file)}>Retry upload</Button>
+                      )}
+                      <Button type="button" variant="ghost" size="sm" onClick={() => void removeAttachment()}
+                        disabled={stagedFile.status === "uploading" || removingFile || busy} aria-label="Remove attachment">
+                        <Trash2 size={14} />
+                      </Button>
+                    </div>
+                  </div>
+                  {stagedFile.status === "uploading" && <progress aria-label="Attachment upload progress" value={stagedFile.progress} max={100} className="mt-2 w-full" />}
+                  {stagedFile.status === "failed" && <p role="alert" className="mt-1 text-rose-700">{stagedFile.error}</p>}
+                </div>
+              )}
               <div className="flex items-center justify-between border-t border-slate-100 px-1 pt-2">
                 <div className="flex items-center gap-1">
                   <input
                     ref={fileInput}
                     type="file"
-                    accept=".xlsx"
+                    accept=".xlsx,.csv"
+                    aria-label="Upload requirement spreadsheet"
                     className="hidden"
-                    onChange={(event) => void importSpreadsheet(event.target.files?.[0])}
+                    onChange={(event) => void uploadAttachment(event.target.files?.[0])}
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    disabled={busy || published}
+                    disabled={busy || saving || published || removingFile || !!stagedFile}
                     onClick={() => fileInput.current?.click()}
                   >
-                    <FileSpreadsheet size={14} /> Import .xlsx
+                    <FileSpreadsheet size={14} /> Attach XLSX or CSV
                   </Button>
                 </div>
-                <Button type="submit" size="sm" disabled={busy || published || !message.trim()} aria-label="Send message">
+                <Button type="submit" size="sm" disabled={busy || saving || published || removingFile || (!!stagedFile && stagedFile.status !== "uploaded") || (!message.trim() && !stagedFile)} aria-label="Send message">
                   {busy ? <LoaderCircle size={15} className="animate-spin" /> : <Send size={14} />}
                   Send
                 </Button>
@@ -581,7 +790,10 @@ function ScopeEditor({
       <Button type="button" disabled={busy} onClick={() => void onSave({
         ...values,
         delivery_date: values.delivery_date || null,
-        response_deadline: values.response_deadline || null,
+        response_deadline: values.response_deadline !== formatBusinessDateTime(
+          draft.version.response_deadline,
+          draft.business_timezone,
+        ) ? values.response_deadline || null : undefined,
       })}>
         <Check size={14} /> Save scope
       </Button>
@@ -600,7 +812,7 @@ function LineItemsEditor({
 }) {
   const [lines, setLines] = useState<DraftLine[]>(draft.line_items);
   useEffect(() => setLines(draft.line_items), [draft]);
-  function change(index: number, field: keyof DraftLine, value: string) {
+  function change(index: number, field: Exclude<keyof DraftLine, "source_reference">, value: string) {
     setLines((current) => current.map((line, position) => position === index ? { ...line, [field]: value } : line));
   }
   function addLine() {
@@ -626,14 +838,21 @@ function LineItemsEditor({
       {lines.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 py-12 text-center">
           <PackageOpen className="mx-auto text-slate-400" size={24} />
-          <p className="mt-2 text-xs text-slate-500">No line items yet. Describe your requirements or import an .xlsx sheet.</p>
+          <p className="mt-2 text-xs text-slate-500">No line items yet. Describe your requirements or import an XLSX or CSV file.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {lines.map((line, index) => (
             <div key={`${line.line_code}-${index}`} className="rounded-xl border border-slate-200 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <div className="text-xs font-bold text-slate-800">{line.line_code || `Line ${index + 1}`}</div>
+                <div>
+                  <div className="text-xs font-bold text-slate-800">{line.line_code || `Line ${index + 1}`}</div>
+                  {line.source_reference && (
+                    <p className="mt-1 text-[10px] text-slate-500">
+                      {line.source_reference.filename} · {line.source_reference.worksheet}!{line.source_reference.row}
+                    </p>
+                  )}
+                </div>
                 <button type="button" className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Remove ${line.line_code}`} onClick={() => setLines((current) => current.filter((_, position) => position !== index))}>
                   <Trash2 size={14} />
                 </button>
@@ -670,7 +889,9 @@ function LineItemsEditor({
           ))}
         </div>
       )}
-      <Button type="button" disabled={busy} onClick={() => void onSave({ line_items: lines }, "Line items saved.")}>
+      <Button type="button" disabled={busy} onClick={() => void onSave({
+        line_items: lines.map(({ source_reference: _source, ...line }) => line),
+      }, "Line items saved.")}>
         <Check size={14} /> Save line items
       </Button>
     </section>

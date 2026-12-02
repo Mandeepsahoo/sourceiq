@@ -148,7 +148,7 @@ export function EventsPage() {
               <tbody className="divide-y divide-slate-100">
                 {events.map((event) => (
                   <tr key={event.id} className="hover:bg-slate-50/60">
-                    <td className="px-6 py-4 font-medium text-slate-800">{event.title}</td>
+                    <td className="px-6 py-4 font-medium text-slate-800">{event.title || "Untitled RFx"}</td>
                     <td className="px-6 py-4">
                       <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium capitalize text-slate-600">
                         {event.status}
@@ -156,7 +156,11 @@ export function EventsPage() {
                     </td>
                     <td className="px-6 py-4 text-xs text-slate-500">{readableDate(event.created_at)}</td>
                     <td className="px-6 py-4 text-right text-slate-400">
-                      <ArrowRight size={16} className="ml-auto" />
+                      {event.has_rfx && (
+                        <Link to={"/events/" + event.id} className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline">
+                          Open RFx <ArrowRight size={16} aria-hidden />
+                        </Link>
+                      )}
                     </td>
                   </tr>
                 ))}

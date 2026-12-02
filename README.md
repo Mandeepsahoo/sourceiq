@@ -9,12 +9,14 @@ SourceIQ is an AI-native strategic sourcing platform prototype for corrugated pa
 - A desktop-first sourcing-event shell and split-screen conversational RFx co-pilot with editable scope, line item, questionnaire, and terms tabs.
 - A health endpoint and event create/list endpoints so the UI can demonstrate a real frontend-to-backend connection.
 - OpenAI Responses API integration using structured output and schema-validated draft-update function calls; conversations and draft state persist in SQLite.
-- Buyer spreadsheet import (.xlsx), source/assumption provenance, missing-field publication blocking, explicit buyer confirmation, and versioned published snapshots.
+- Buyer spreadsheet attachments (XLSX or UTF-8 CSV), source/assumption provenance, missing-field publication blocking, explicit buyer confirmation, and versioned published snapshots.
 - Buyer-side database records for one synthetic annual corrugated RFx, 30 line requirements, five fictional supplier profiles, 15 questionnaire definitions, and historical spend records.
 - Five actual synthetic supplier response source files plus questionnaire and supporting documents.
 - No extracted supplier quotations, seeded award results, AI extraction, or generated analyst answers are stored in the application database.
 
 Read [the product requirements](./docs/PRD.md), [architecture](./docs/ARCHITECTURE.md), [business rules](./docs/BUSINESS_RULES.md), and [phased build plan](./docs/BUILD_PLAN.md) before extending the application.
+
+Phase 5 has Product Manager UAT acceptance. The [engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) records the final tests, remaining coverage gaps, and the saved Golden RFQ reconciliation. The [Phase 6 plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md) proposes versioned RFx distribution and supplier-response intake. Implementation awaits explicit approval.
 
 ## Requirements
 
@@ -82,7 +84,7 @@ Set-Location F:\sourceiq\frontend
 npm run dev
 ```
 
-Open the Vite URL printed in the frontend terminal (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`.
+Open the Vite URL printed in the frontend terminal. The working Phase 5 frontend is on `http://127.0.0.1:5174`. Vite normally starts on 5173 unless configured otherwise or the port is occupied. The development server proxies `/api` to `http://127.0.0.1:8000`.
 
 Alternatively, after installing dependencies, run the root helper:
 
@@ -140,10 +142,10 @@ Set-Location F:\sourceiq\backend
 
 ## Create an RFx with the co-pilot
 
-1. Run the frontend and backend, then open `http://127.0.0.1:5173/events/new`.
+1. Run the frontend and backend, then open `/events/new` on the Vite URL shown in your terminal. Use 5174 for the existing working frontend.
 2. Describe the sourcing need in natural language. The co-pilot uses the configured model; it is not a scripted demo.
 3. Check that requirements appear in the right-hand draft. The conversation, updates, and questionnaire are persisted.
-4. Import a buyer requirement `.xlsx` from the composer to have the model map spreadsheet rows into line items. Review all values and fill missing quantities/specifications.
+4. Attach the [30-item synthetic buyer workbook](backend/fixtures/buyer_requirements/SYN-BUYER-30_requirements.xlsx) and wait for **Uploaded**. Enter “Import all items as buyer requirements” and press **Send**. Review the reconciliation report and source row links before publishing.
 5. Review the proposed-assumption panel. AI suggestions remain unconfirmed until explicitly approved; direct edits are recorded as buyer-provided.
 6. Fill the fields listed in the readiness panel. Publishing is blocked while required fields or unapproved assumptions remain.
 7. Choose **Review & publish** and confirm the browser prompt to create an immutable versioned snapshot.
@@ -152,7 +154,7 @@ Set-Location F:\sourceiq\backend
 
 - **Unseen natural-language requirement:** start a new draft and ask for an arbitrary line item with its quantity, unit, specifications, and delivery requirement. Verify it appears in the Line items tab and after a browser refresh. The line and chat should be present in SQLite through the API response for that conversation.
 - **Unknown quantity:** request a line without quantity. Confirm the quantity stays blank, a clarification is asked or the missing-field blocker appears, and publish remains disabled.
-- **Spreadsheet import:** upload an `.xlsx` with a missing quantity. Confirm other cells are mapped, the quantity remains unknown, and the draft asks for that information rather than filling it.
+- **Spreadsheet import:** attach an XLSX with a missing quantity and send an explicit import request. Confirm the report identifies the affected source row and leaves the existing draft intact. Upload a corrected file to try again.
 - **Date-only deadline:** enter a date without a time. Confirm SourceIQ proposes 17:00 in the configured business timezone, stores the equivalent UTC instant, marks the time assumption as unconfirmed, and requires approval before publishing. Refresh and verify that the displayed business-local time is unchanged.
 - **Assumptions:** ask the co-pilot to propose a term. Confirm it appears as unapproved and publishing stays blocked until you approve or replace it.
 - **Versioned publish:** complete all required values, clear assumption blockers, publish and confirm. Verify the draft changes to a published version and its content remains visible after refresh.

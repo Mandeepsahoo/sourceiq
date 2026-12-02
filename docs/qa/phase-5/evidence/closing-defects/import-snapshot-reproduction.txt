@@ -1,0 +1,17 @@
+Deterministic pre-fix reproduction of the SQLite RFx snapshot race
+Test: test_draft_reads_import_report_and_skus_from_one_snapshot
+Fixture: canonical 30-row buyer workbook, disposable SQLite database in WAL mode
+Method: pause an RFx read after SELECTing its line items, then finish an attachment import before allowing the rest of the read to continue.
+
+Before the fix the overlapping GET reported:
+  len(line_items) = 0
+  requirement_import.imported_count = 30
+  requirement_import.status = imported
+A fresh GET after completion contained the saved rows. The pre-fix assertion failed with (0, 30).
+
+After the fix the overlapping GET reports the coherent pre-import snapshot:
+  len(line_items) = 0
+  requirement_import = null
+A fresh GET returns all 30 lines and the matching import report.
+
+The original browser response body was not retained. This test reproduces and eliminates the mechanism that can produce the original count-versus-codes signature.

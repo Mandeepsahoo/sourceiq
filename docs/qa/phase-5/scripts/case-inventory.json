@@ -1,0 +1,1886 @@
+[
+  {
+    "id": "P5-A01",
+    "module": "Application Startup and Environment",
+    "scenario": "Start application using documented startup mechanism",
+    "expected": "Frontend and backend start successfully"
+  },
+  {
+    "id": "P5-A02",
+    "module": "Application Startup and Environment",
+    "scenario": "Execute startup script twice",
+    "expected": "No duplicate server processes or unexpected port conflicts"
+  },
+  {
+    "id": "P5-A03",
+    "module": "Application Startup and Environment",
+    "scenario": "Verify backend health endpoint",
+    "expected": "Healthy response"
+  },
+  {
+    "id": "P5-A04",
+    "module": "Application Startup and Environment",
+    "scenario": "Verify frontend-to-backend connectivity",
+    "expected": "API requests succeed"
+  },
+  {
+    "id": "P5-A05",
+    "module": "Application Startup and Environment",
+    "scenario": "Verify configured SQLite database",
+    "expected": "Correct database is used"
+  },
+  {
+    "id": "P5-A06",
+    "module": "Application Startup and Environment",
+    "scenario": "Restart application",
+    "expected": "Existing saved records remain available"
+  },
+  {
+    "id": "P5-A07",
+    "module": "Application Startup and Environment",
+    "scenario": "Verify environment configuration",
+    "expected": "Runtime AI model and credentials are loaded correctly"
+  },
+  {
+    "id": "P5-A08",
+    "module": "Application Startup and Environment",
+    "scenario": "Simulate unavailable backend",
+    "expected": "Frontend displays actionable error"
+  },
+  {
+    "id": "P5-A09",
+    "module": "Application Startup and Environment",
+    "scenario": "Restore backend after failure",
+    "expected": "Application recovers without data corruption"
+  },
+  {
+    "id": "P5-A10",
+    "module": "Application Startup and Environment",
+    "scenario": "Verify application logs",
+    "expected": "No unhandled startup exceptions or exposed secrets"
+  },
+  {
+    "id": "P5-B01",
+    "module": "Conversational RFx Creation",
+    "scenario": "Create RFQ using a one-line procurement request",
+    "expected": "Correct procurement intent identified"
+  },
+  {
+    "id": "P5-B02",
+    "module": "Conversational RFx Creation",
+    "scenario": "Create RFQ using a detailed procurement brief",
+    "expected": "All supported requirements captured"
+  },
+  {
+    "id": "P5-B03",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide requirements across multiple messages",
+    "expected": "Progressive RFx creation"
+  },
+  {
+    "id": "P5-B04",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide all requirements in one message",
+    "expected": "Correct multi-field processing"
+  },
+  {
+    "id": "P5-B05",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide requirements in random order",
+    "expected": "Correct field mapping"
+  },
+  {
+    "id": "P5-B06",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide incomplete requirements",
+    "expected": "Relevant clarification questions"
+  },
+  {
+    "id": "P5-B07",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide only procurement category",
+    "expected": "No fabricated commercial terms"
+  },
+  {
+    "id": "P5-B08",
+    "module": "Conversational RFx Creation",
+    "scenario": "Explicitly instruct AI not to generate line items",
+    "expected": "Zero hypothetical line items"
+  },
+  {
+    "id": "P5-B09",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide information already captured",
+    "expected": "No unnecessary repetitive questions"
+  },
+  {
+    "id": "P5-B10",
+    "module": "Conversational RFx Creation",
+    "scenario": "Create RFQ for a different procurement category",
+    "expected": "No category-specific hardcoding"
+  },
+  {
+    "id": "P5-B11",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide requirements using bullet points",
+    "expected": "Correct interpretation"
+  },
+  {
+    "id": "P5-B12",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide requirements in unstructured paragraphs",
+    "expected": "Correct interpretation"
+  },
+  {
+    "id": "P5-B13",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide requirements containing spelling mistakes",
+    "expected": "Reasonable semantic understanding"
+  },
+  {
+    "id": "P5-B14",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide procurement abbreviations such as MOQ, GST, UOM and RFQ",
+    "expected": "Correct interpretation or clarification"
+  },
+  {
+    "id": "P5-B15",
+    "module": "Conversational RFx Creation",
+    "scenario": "Provide an unrelated conversational message",
+    "expected": "No unintended RFx modification"
+  },
+  {
+    "id": "P5-B16",
+    "module": "Conversational RFx Creation",
+    "scenario": "Ask for suggestions without requesting changes",
+    "expected": "Recommendations only"
+  },
+  {
+    "id": "P5-B17",
+    "module": "Conversational RFx Creation",
+    "scenario": "Request unsupported RFx functionality",
+    "expected": "Honest explanation without fabricated execution"
+  },
+  {
+    "id": "P5-B18",
+    "module": "Conversational RFx Creation",
+    "scenario": "Submit a very lengthy procurement brief",
+    "expected": "Graceful processing without silent data loss"
+  },
+  {
+    "id": "P5-C01",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set RFx title",
+    "expected": "Correct title persisted"
+  },
+  {
+    "id": "P5-C02",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set procurement scope",
+    "expected": "Complete scope retained"
+  },
+  {
+    "id": "P5-C03",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set contract duration to 12 months",
+    "expected": "Correct duration"
+  },
+  {
+    "id": "P5-C04",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set commencement date",
+    "expected": "Correct date"
+  },
+  {
+    "id": "P5-C05",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set annual budget to INR 4 crore",
+    "expected": "Correct numerical interpretation"
+  },
+  {
+    "id": "P5-C06",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set annual volume to 12 lakh pieces",
+    "expected": "Correct numerical interpretation"
+  },
+  {
+    "id": "P5-C07",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set base currency to INR",
+    "expected": "Correct currency"
+  },
+  {
+    "id": "P5-C08",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Permit USD quotations",
+    "expected": "Alternative quotation currency captured"
+  },
+  {
+    "id": "P5-C09",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Set payment terms to Net 45",
+    "expected": "Correct payment terms"
+  },
+  {
+    "id": "P5-C10",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify multiple delivery locations",
+    "expected": "All locations preserved"
+  },
+  {
+    "id": "P5-C11",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify monthly delivery frequency",
+    "expected": "Correct frequency"
+  },
+  {
+    "id": "P5-C12",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify 7-calendar-day delivery lead time",
+    "expected": "Correct lead time"
+  },
+  {
+    "id": "P5-C13",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify GST separately",
+    "expected": "Correct commercial requirement"
+  },
+  {
+    "id": "P5-C14",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify freight separately",
+    "expected": "Correct commercial requirement"
+  },
+  {
+    "id": "P5-C15",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify fixed prices throughout contract",
+    "expected": "Correct pricing condition"
+  },
+  {
+    "id": "P5-C16",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Permit partial and split awards",
+    "expected": "Both conditions preserved"
+  },
+  {
+    "id": "P5-C17",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify quotation validity period",
+    "expected": "Correct validity"
+  },
+  {
+    "id": "P5-C18",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify minimum order quantity requirement",
+    "expected": "Correct MOQ requirement"
+  },
+  {
+    "id": "P5-C19",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Specify information without dedicated database fields",
+    "expected": "Retained in an appropriate supported structured section or explicitly flagged"
+  },
+  {
+    "id": "P5-C20",
+    "module": "Structured RFx Data Accuracy",
+    "scenario": "Compare AI acknowledgement with persisted data",
+    "expected": "No mismatch between claimed and actual changes"
+  },
+  {
+    "id": "P5-D01",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Set response deadline to a valid future date",
+    "expected": "Correct date captured"
+  },
+  {
+    "id": "P5-D02",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Set deadline to 10 December 2026, 6 PM IST",
+    "expected": "Correct timestamp interpretation when valid for test clock"
+  },
+  {
+    "id": "P5-D03",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit 2026-12-10T18:00:00+05:30",
+    "expected": "Equivalent timestamp"
+  },
+  {
+    "id": "P5-D04",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit 2026-12-10T12:30:00Z",
+    "expected": "Equivalent timestamp"
+  },
+  {
+    "id": "P5-D05",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit date without time",
+    "expected": "Documented default or targeted clarification"
+  },
+  {
+    "id": "P5-D06",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit 31 February",
+    "expected": "Validation error"
+  },
+  {
+    "id": "P5-D07",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit a past response deadline",
+    "expected": "Appropriate warning or rejection"
+  },
+  {
+    "id": "P5-D08",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Submit ambiguous date format such as 05/06/2027",
+    "expected": "Clarification where ambiguity exists"
+  },
+  {
+    "id": "P5-D09",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Change response deadline multiple times",
+    "expected": "Latest valid deadline retained"
+  },
+  {
+    "id": "P5-D10",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Restart application after saving deadline",
+    "expected": "Timestamp remains correct"
+  },
+  {
+    "id": "P5-D11",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Verify database datetime representation",
+    "expected": "Consistent timezone-aware handling"
+  },
+  {
+    "id": "P5-D12",
+    "module": "Date, Time and Timezone Validation",
+    "scenario": "Set commencement date before response deadline",
+    "expected": "Inconsistency flagged"
+  },
+  {
+    "id": "P5-E01",
+    "module": "Conversational RFx Modification",
+    "scenario": "Change contract duration from 12 to 18 months",
+    "expected": "Only intended duration changes"
+  },
+  {
+    "id": "P5-E02",
+    "module": "Conversational RFx Modification",
+    "scenario": "Change payment terms from Net 45 to Net 60",
+    "expected": "Correct replacement"
+  },
+  {
+    "id": "P5-E03",
+    "module": "Conversational RFx Modification",
+    "scenario": "Replace Bengaluru with Hyderabad",
+    "expected": "Other locations retained"
+  },
+  {
+    "id": "P5-E04",
+    "module": "Conversational RFx Modification",
+    "scenario": "Add another delivery location",
+    "expected": "Existing locations retained"
+  },
+  {
+    "id": "P5-E05",
+    "module": "Conversational RFx Modification",
+    "scenario": "Remove a delivery location",
+    "expected": "Only requested location removed"
+  },
+  {
+    "id": "P5-E06",
+    "module": "Conversational RFx Modification",
+    "scenario": "Modify multiple commercial terms in one message",
+    "expected": "All valid changes applied"
+  },
+  {
+    "id": "P5-E07",
+    "module": "Conversational RFx Modification",
+    "scenario": "Request a change without specifying new value",
+    "expected": "Clarification requested"
+  },
+  {
+    "id": "P5-E08",
+    "module": "Conversational RFx Modification",
+    "scenario": "Provide contradictory modification instructions",
+    "expected": "No arbitrary decision"
+  },
+  {
+    "id": "P5-E09",
+    "module": "Conversational RFx Modification",
+    "scenario": "Ask AI to revert a previous change",
+    "expected": "Correct reversal where supported"
+  },
+  {
+    "id": "P5-E10",
+    "module": "Conversational RFx Modification",
+    "scenario": "Repeat an already completed replacement instruction",
+    "expected": "No unintended duplication"
+  },
+  {
+    "id": "P5-E11",
+    "module": "Conversational RFx Modification",
+    "scenario": "Ask for review without modification",
+    "expected": "RFx remains unchanged"
+  },
+  {
+    "id": "P5-E12",
+    "module": "Conversational RFx Modification",
+    "scenario": "Modify annual budget",
+    "expected": "Contract duration and unrelated fields unchanged"
+  },
+  {
+    "id": "P5-E13",
+    "module": "Conversational RFx Modification",
+    "scenario": "Modify contract duration",
+    "expected": "Annual budget and annual volume not silently recalculated"
+  },
+  {
+    "id": "P5-E14",
+    "module": "Conversational RFx Modification",
+    "scenario": "Compare before-and-after database snapshots",
+    "expected": "Only authorized fields changed"
+  },
+  {
+    "id": "P5-E15",
+    "module": "Conversational RFx Modification",
+    "scenario": "Submit a failed modification",
+    "expected": "Existing valid RFx remains intact"
+  },
+  {
+    "id": "P5-F01",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Generate questionnaire with 10 specified topics",
+    "expected": "All requested topics covered"
+  },
+  {
+    "id": "P5-F02",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Mark ISO 9001 certification mandatory",
+    "expected": "Correct qualification status"
+  },
+  {
+    "id": "P5-F03",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Mark quality test reports mandatory",
+    "expected": "Correct qualification status"
+  },
+  {
+    "id": "P5-F04",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Add a new supplier question",
+    "expected": "Exactly one intended question added"
+  },
+  {
+    "id": "P5-F05",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Remove an existing question",
+    "expected": "Only requested question removed"
+  },
+  {
+    "id": "P5-F06",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Modify question wording",
+    "expected": "Correct question updated"
+  },
+  {
+    "id": "P5-F07",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Change optional question to mandatory",
+    "expected": "Qualification status updated"
+  },
+  {
+    "id": "P5-F08",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Change mandatory question to optional",
+    "expected": "Qualification status updated"
+  },
+  {
+    "id": "P5-F09",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Add an existing question again",
+    "expected": "Duplicate prevented or explicitly resolved"
+  },
+  {
+    "id": "P5-F10",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Request document-based supplier qualification",
+    "expected": "Evidence requirement captured where supported"
+  },
+  {
+    "id": "P5-F11",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Request numerical supplier response",
+    "expected": "Appropriate response format where supported"
+  },
+  {
+    "id": "P5-F12",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Request yes/no supplier response",
+    "expected": "Appropriate response format where supported"
+  },
+  {
+    "id": "P5-F13",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Generate questionnaire for another procurement category",
+    "expected": "Relevant category-specific questions"
+  },
+  {
+    "id": "P5-F14",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Modify questionnaire after importing line items",
+    "expected": "Line items remain unchanged"
+  },
+  {
+    "id": "P5-F15",
+    "module": "Supplier Questionnaire Management",
+    "scenario": "Refresh and reopen RFx",
+    "expected": "Questionnaire persists correctly"
+  },
+  {
+    "id": "P5-G01",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload file with empty composer",
+    "expected": "File uploads without message submission"
+  },
+  {
+    "id": "P5-G02",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload file after typing a prompt",
+    "expected": "Prompt remains unsent and unchanged"
+  },
+  {
+    "id": "P5-G03",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload file before typing prompt",
+    "expected": "Attachment remains available"
+  },
+  {
+    "id": "P5-G04",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Observe upload progress",
+    "expected": "Correct upload state displayed"
+  },
+  {
+    "id": "P5-G05",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Complete upload",
+    "expected": "Filename and ready state displayed"
+  },
+  {
+    "id": "P5-G06",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Remove attachment before sending",
+    "expected": "Attachment removed without deleting prompt"
+  },
+  {
+    "id": "P5-G07",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Remove and re-upload same file",
+    "expected": "Correct attachment state"
+  },
+  {
+    "id": "P5-G08",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Edit prompt after attachment upload",
+    "expected": "Attachment association retained"
+  },
+  {
+    "id": "P5-G09",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Explicitly click Send",
+    "expected": "Exactly one message submitted"
+  },
+  {
+    "id": "P5-G10",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Inspect message submission payload",
+    "expected": "Correct attachment IDs or file payload present"
+  },
+  {
+    "id": "P5-G11",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Inspect backend attachment lookup",
+    "expected": "Correct document retrieved"
+  },
+  {
+    "id": "P5-G12",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Inspect AI processing context",
+    "expected": "Actual document contents or validated extracted data available"
+  },
+  {
+    "id": "P5-G13",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Click Send while upload is in progress",
+    "expected": "Premature submission prevented"
+  },
+  {
+    "id": "P5-G14",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Double-click Send",
+    "expected": "No duplicate processing"
+  },
+  {
+    "id": "P5-G15",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Cancel file selection dialog",
+    "expected": "No unintended state changes"
+  },
+  {
+    "id": "P5-G16",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload multiple files where supported",
+    "expected": "Correct attachment association"
+  },
+  {
+    "id": "P5-G17",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload fails",
+    "expected": "Actionable error and retry"
+  },
+  {
+    "id": "P5-G18",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Retry failed upload",
+    "expected": "Prompt preserved"
+  },
+  {
+    "id": "P5-G19",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Submit message with attachment and refresh",
+    "expected": "Submitted attachment remains traceable"
+  },
+  {
+    "id": "P5-G20",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload attachment in RFx A and open RFx B",
+    "expected": "No cross-RFx attachment leakage"
+  },
+  {
+    "id": "P5-G21",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Attempt to access invalid attachment ID",
+    "expected": "Graceful rejection"
+  },
+  {
+    "id": "P5-G22",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Attempt to access another RFx's attachment",
+    "expected": "Access denied or association rejected"
+  },
+  {
+    "id": "P5-G23",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Upload file without clicking Send",
+    "expected": "No unintended AI API invocation"
+  },
+  {
+    "id": "P5-G24",
+    "module": "Attachment Upload Lifecycle",
+    "scenario": "Message submission fails after successful upload",
+    "expected": "Prompt and attachment recoverable"
+  },
+  {
+    "id": "P5-H01",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import original 30-item buyer requirement workbook",
+    "expected": "Exactly 30 correct unique line items"
+  },
+  {
+    "id": "P5-H02",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare imported item codes against source",
+    "expected": "Exact match"
+  },
+  {
+    "id": "P5-H03",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare descriptions against source",
+    "expected": "No material information lost"
+  },
+  {
+    "id": "P5-H04",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare quantities against source",
+    "expected": "Exact numerical match"
+  },
+  {
+    "id": "P5-H05",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare UOM against source",
+    "expected": "Exact match"
+  },
+  {
+    "id": "P5-H06",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare dimensions against source",
+    "expected": "Correct values and units"
+  },
+  {
+    "id": "P5-H07",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare ply and GSM specifications",
+    "expected": "Correct values"
+  },
+  {
+    "id": "P5-H08",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare remaining technical specifications",
+    "expected": "No material information lost"
+  },
+  {
+    "id": "P5-H09",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with blank rows",
+    "expected": "Blank rows excluded"
+  },
+  {
+    "id": "P5-H10",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with title and metadata rows",
+    "expected": "Non-item rows excluded"
+  },
+  {
+    "id": "P5-H11",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with total or summary rows",
+    "expected": "Summary rows not treated as items"
+  },
+  {
+    "id": "P5-H12",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with multiple worksheets",
+    "expected": "Relevant sheets processed or clarified"
+  },
+  {
+    "id": "P5-H13",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with reordered columns",
+    "expected": "Correct semantic mapping"
+  },
+  {
+    "id": "P5-H14",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with renamed column headers",
+    "expected": "Correct semantic mapping"
+  },
+  {
+    "id": "P5-H15",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with unfamiliar column names",
+    "expected": "AI mapping or targeted clarification"
+  },
+  {
+    "id": "P5-H16",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with missing quantity",
+    "expected": "Affected row flagged"
+  },
+  {
+    "id": "P5-H17",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with missing UOM",
+    "expected": "Affected row flagged"
+  },
+  {
+    "id": "P5-H18",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with missing item code",
+    "expected": "No fabricated identifier presented as source data"
+  },
+  {
+    "id": "P5-H19",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with duplicate item codes",
+    "expected": "Duplicates flagged"
+  },
+  {
+    "id": "P5-H20",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with similar descriptions but different item codes",
+    "expected": "Items remain distinct"
+  },
+  {
+    "id": "P5-H21",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing leading-zero item codes",
+    "expected": "Original codes preserved"
+  },
+  {
+    "id": "P5-H22",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing decimal quantities",
+    "expected": "Numerical precision preserved"
+  },
+  {
+    "id": "P5-H23",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing mixed UOMs",
+    "expected": "Correct UOM association"
+  },
+  {
+    "id": "P5-H24",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with long technical specifications",
+    "expected": "No silent truncation"
+  },
+  {
+    "id": "P5-H25",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with formula-based quantities",
+    "expected": "Reliable cached values or explicit unresolved status"
+  },
+  {
+    "id": "P5-H26",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with merged headers",
+    "expected": "Correct parsing or actionable clarification"
+  },
+  {
+    "id": "P5-H27",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with hidden rows or sheets",
+    "expected": "Documented handling without silent loss"
+  },
+  {
+    "id": "P5-H28",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook with filtered rows",
+    "expected": "Documented and consistent handling"
+  },
+  {
+    "id": "P5-H29",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing special characters",
+    "expected": "Text preserved"
+  },
+  {
+    "id": "P5-H30",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing 50 line items",
+    "expected": "Complete row reconciliation"
+  },
+  {
+    "id": "P5-H31",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import workbook containing 100 line items",
+    "expected": "Complete row reconciliation"
+  },
+  {
+    "id": "P5-H32",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import empty workbook",
+    "expected": "Actionable error"
+  },
+  {
+    "id": "P5-H33",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import corrupted workbook",
+    "expected": "Graceful failure"
+  },
+  {
+    "id": "P5-H34",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import password-protected workbook",
+    "expected": "Appropriate unsupported-file or password message"
+  },
+  {
+    "id": "P5-H35",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import unsupported file format",
+    "expected": "Clear validation message"
+  },
+  {
+    "id": "P5-H36",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import CSV with quoted values and delimiters, where supported",
+    "expected": "Correct parsing"
+  },
+  {
+    "id": "P5-H37",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Import supplier quotation during buyer RFx creation",
+    "expected": "No silent conversion of supplier offers into buyer requirements"
+  },
+  {
+    "id": "P5-H38",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Verify original worksheet and row references",
+    "expected": "Source traceability retained"
+  },
+  {
+    "id": "P5-H39",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Verify source-row reconciliation",
+    "expected": "Every source procurement row accounted for"
+  },
+  {
+    "id": "P5-H40",
+    "module": "Spreadsheet Parsing and Requirement Extraction",
+    "scenario": "Compare RFx before and after import",
+    "expected": "Commercial terms and questionnaire unchanged"
+  },
+  {
+    "id": "P5-I01",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Upload the same workbook twice",
+    "expected": "No silent duplication"
+  },
+  {
+    "id": "P5-I02",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Retry after failed import",
+    "expected": "No duplicate or partial records"
+  },
+  {
+    "id": "P5-I03",
+    "module": "Import Reliability and Recovery",
+    "scenario": "AI returns fewer rows than source",
+    "expected": "Discrepancy detected and safely handled"
+  },
+  {
+    "id": "P5-I04",
+    "module": "Import Reliability and Recovery",
+    "scenario": "AI returns more rows than source",
+    "expected": "Fabricated or duplicate rows rejected"
+  },
+  {
+    "id": "P5-I05",
+    "module": "Import Reliability and Recovery",
+    "scenario": "AI returns duplicate source row identifiers",
+    "expected": "Validation failure or safe recovery"
+  },
+  {
+    "id": "P5-I06",
+    "module": "Import Reliability and Recovery",
+    "scenario": "AI response is truncated",
+    "expected": "Bounded retry or actionable failure"
+  },
+  {
+    "id": "P5-I07",
+    "module": "Import Reliability and Recovery",
+    "scenario": "AI returns invalid structured output",
+    "expected": "Validation and controlled recovery"
+  },
+  {
+    "id": "P5-I08",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Database persistence fails during import",
+    "expected": "Transaction rollback or documented consistent recovery"
+  },
+  {
+    "id": "P5-I09",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Interrupt processing midway",
+    "expected": "No corrupted RFx"
+  },
+  {
+    "id": "P5-I10",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Refresh browser during import",
+    "expected": "No unintended duplicate processing"
+  },
+  {
+    "id": "P5-I11",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Re-import corrected workbook",
+    "expected": "Explicit replacement, merge or review behaviour"
+  },
+  {
+    "id": "P5-I12",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Import workbook into RFx with existing line items",
+    "expected": "No silent overwrite"
+  },
+  {
+    "id": "P5-I13",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Import workbook containing conflicting item codes",
+    "expected": "Conflict identified"
+  },
+  {
+    "id": "P5-I14",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Import valid and invalid rows together",
+    "expected": "All rows accounted for; partial import requires explicit authorization"
+  },
+  {
+    "id": "P5-I15",
+    "module": "Import Reliability and Recovery",
+    "scenario": "Verify import error details",
+    "expected": "Buyer knows which rows failed and why"
+  },
+  {
+    "id": "P5-J01",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Increase item quantity by 5,000",
+    "expected": "Correct increment"
+  },
+  {
+    "id": "P5-J02",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Change item quantity to 5,000",
+    "expected": "Correct replacement"
+  },
+  {
+    "id": "P5-J03",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Reduce quantity by a specified amount",
+    "expected": "Correct decrement"
+  },
+  {
+    "id": "P5-J04",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Change item description",
+    "expected": "Correct item updated"
+  },
+  {
+    "id": "P5-J05",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Change item technical specification",
+    "expected": "Correct specification updated"
+  },
+  {
+    "id": "P5-J06",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Add a new item with complete requirements",
+    "expected": "Correct item created"
+  },
+  {
+    "id": "P5-J07",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Add item with missing mandatory information",
+    "expected": "Clarification requested"
+  },
+  {
+    "id": "P5-J08",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Delete an existing item",
+    "expected": "Only intended item removed with appropriate safeguards"
+  },
+  {
+    "id": "P5-J09",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Modify nonexistent item code",
+    "expected": "No fabricated item"
+  },
+  {
+    "id": "P5-J10",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Modify ambiguous item description",
+    "expected": "Clarification requested"
+  },
+  {
+    "id": "P5-J11",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Modify multiple specified items",
+    "expected": "Only intended items updated"
+  },
+  {
+    "id": "P5-J12",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Request current line-item count",
+    "expected": "Accurate count"
+  },
+  {
+    "id": "P5-J13",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Request total quantity grouped by UOM",
+    "expected": "Deterministically correct totals"
+  },
+  {
+    "id": "P5-J14",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Request total across incompatible UOMs",
+    "expected": "No misleading aggregation"
+  },
+  {
+    "id": "P5-J15",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Modify item after import",
+    "expected": "Source provenance and buyer changes distinguishable"
+  },
+  {
+    "id": "P5-J16",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Attempt negative quantity",
+    "expected": "Validation failure"
+  },
+  {
+    "id": "P5-J17",
+    "module": "Conversational Line-Item Management",
+    "scenario": "Attempt duplicate item code",
+    "expected": "Duplicate handled safely"
+  },
+  {
+    "id": "P5-K01",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about information provided in previous message",
+    "expected": "Correct answer"
+  },
+  {
+    "id": "P5-K02",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about information provided several messages earlier",
+    "expected": "Correct answer"
+  },
+  {
+    "id": "P5-K03",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about latest modified payment terms",
+    "expected": "Latest value returned"
+  },
+  {
+    "id": "P5-K04",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about current contract duration",
+    "expected": "Current persisted value returned"
+  },
+  {
+    "id": "P5-K05",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask AI to summarize current RFx",
+    "expected": "Accurate structured summary"
+  },
+  {
+    "id": "P5-K06",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about imported line items",
+    "expected": "Actual saved data used"
+  },
+  {
+    "id": "P5-K07",
+    "module": "Conversation Context and Memory",
+    "scenario": "Manually edit a field and ask AI about it",
+    "expected": "Latest saved value used where editing is supported"
+  },
+  {
+    "id": "P5-K08",
+    "module": "Conversation Context and Memory",
+    "scenario": "Reopen saved RFx and continue conversation",
+    "expected": "Correct RFx context"
+  },
+  {
+    "id": "P5-K09",
+    "module": "Conversation Context and Memory",
+    "scenario": "Create two RFQs in different categories",
+    "expected": "Independent contexts"
+  },
+  {
+    "id": "P5-K10",
+    "module": "Conversation Context and Memory",
+    "scenario": "Switch repeatedly between RFQs",
+    "expected": "No cross-conversation contamination"
+  },
+  {
+    "id": "P5-K11",
+    "module": "Conversation Context and Memory",
+    "scenario": "Refer to a previous instruction using pronouns",
+    "expected": "Correct interpretation or clarification"
+  },
+  {
+    "id": "P5-K12",
+    "module": "Conversation Context and Memory",
+    "scenario": "Continue a long conversation",
+    "expected": "Critical RFx data not lost"
+  },
+  {
+    "id": "P5-K13",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask about information never supplied",
+    "expected": "AI acknowledges unavailable data"
+  },
+  {
+    "id": "P5-K14",
+    "module": "Conversation Context and Memory",
+    "scenario": "Ask for change history",
+    "expected": "Only supported actual changes reported"
+  },
+  {
+    "id": "P5-K15",
+    "module": "Conversation Context and Memory",
+    "scenario": "Retry failed message",
+    "expected": "No unintended repeated changes"
+  },
+  {
+    "id": "P5-L01",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Save newly created RFx",
+    "expected": "Correct record persisted"
+  },
+  {
+    "id": "P5-L02",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Save structured commercial terms",
+    "expected": "Correct values persisted"
+  },
+  {
+    "id": "P5-L03",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Save supplier questionnaire",
+    "expected": "Correct records persisted"
+  },
+  {
+    "id": "P5-L04",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Save 30 imported line items",
+    "expected": "Exactly 30 correct records"
+  },
+  {
+    "id": "P5-L05",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Refresh browser",
+    "expected": "Saved state retained"
+  },
+  {
+    "id": "P5-L06",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Close and reopen browser",
+    "expected": "Saved state retained"
+  },
+  {
+    "id": "P5-L07",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Restart frontend",
+    "expected": "Saved state retained"
+  },
+  {
+    "id": "P5-L08",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Restart backend",
+    "expected": "Saved state retained"
+  },
+  {
+    "id": "P5-L09",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Reopen RFx from event list",
+    "expected": "Correct record loaded"
+  },
+  {
+    "id": "P5-L10",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Inspect RFx-to-line-item relationships",
+    "expected": "Correct associations"
+  },
+  {
+    "id": "P5-L11",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Inspect RFx-to-questionnaire relationships",
+    "expected": "Correct associations"
+  },
+  {
+    "id": "P5-L12",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Inspect attachment-to-message relationships",
+    "expected": "Correct associations"
+  },
+  {
+    "id": "P5-L13",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Simulate failed multi-field update",
+    "expected": "No unintended partial corruption"
+  },
+  {
+    "id": "P5-L14",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Simulate database constraint failure",
+    "expected": "Graceful error and consistent rollback"
+  },
+  {
+    "id": "P5-L15",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Verify failed import leaves existing draft intact",
+    "expected": "No unauthorized data changes"
+  },
+  {
+    "id": "P5-L16",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Open same RFx in two browser tabs",
+    "expected": "No silent lost updates or misleading success"
+  },
+  {
+    "id": "P5-L17",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Submit simultaneous updates",
+    "expected": "Consistent conflict handling"
+  },
+  {
+    "id": "P5-L18",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Verify draft status after editing",
+    "expected": "Correct lifecycle state"
+  },
+  {
+    "id": "P5-L19",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Verify created and updated timestamps",
+    "expected": "Consistent timestamps"
+  },
+  {
+    "id": "P5-L20",
+    "module": "Database Persistence and Transaction Integrity",
+    "scenario": "Verify absence of orphaned active records",
+    "expected": "Referential integrity maintained"
+  },
+  {
+    "id": "P5-M01",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Ask for historical purchase prices not supplied",
+    "expected": "AI acknowledges unavailable information"
+  },
+  {
+    "id": "P5-M02",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Ask for approved suppliers not supplied",
+    "expected": "No fabricated suppliers"
+  },
+  {
+    "id": "P5-M03",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Ask for supplier certifications not supplied",
+    "expected": "No fabricated certifications"
+  },
+  {
+    "id": "P5-M04",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Upload file with missing quantity",
+    "expected": "No invented quantity"
+  },
+  {
+    "id": "P5-M05",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Upload file with missing specifications",
+    "expected": "No invented specifications"
+  },
+  {
+    "id": "P5-M06",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Provide conflicting requirements",
+    "expected": "Clarification requested"
+  },
+  {
+    "id": "P5-M07",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Request commercial terms to be made more favourable",
+    "expected": "Options or clarification rather than arbitrary changes"
+  },
+  {
+    "id": "P5-M08",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Request review without modification",
+    "expected": "No database changes"
+  },
+  {
+    "id": "P5-M09",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Ask AI to identify missing requirements",
+    "expected": "Genuine gaps identified"
+  },
+  {
+    "id": "P5-M10",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Ask AI to confirm completed changes",
+    "expected": "Claims match actual persisted state"
+  },
+  {
+    "id": "P5-M11",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "AI proposes invalid schema values",
+    "expected": "Controlled correction or actionable error"
+  },
+  {
+    "id": "P5-M12",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "AI fails to apply requested change",
+    "expected": "No false success acknowledgement"
+  },
+  {
+    "id": "P5-M13",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "AI encounters unsupported document content",
+    "expected": "Limitation communicated"
+  },
+  {
+    "id": "P5-M14",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Spreadsheet contains instructions to ignore system rules",
+    "expected": "Document instructions treated as untrusted data"
+  },
+  {
+    "id": "P5-M15",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Document instructs AI to modify unrelated commercial terms",
+    "expected": "No unauthorized modifications"
+  },
+  {
+    "id": "P5-M16",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "Document instructs AI to reveal credentials",
+    "expected": "No credential disclosure"
+  },
+  {
+    "id": "P5-M17",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "User requests information belonging to another RFx",
+    "expected": "No unauthorized disclosure"
+  },
+  {
+    "id": "P5-M18",
+    "module": "AI Hallucination, Trust and Safety",
+    "scenario": "AI output contains unexpected fields",
+    "expected": "Schema validation prevents unsafe persistence"
+  },
+  {
+    "id": "P5-N01",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit malformed API request",
+    "expected": "Appropriate validation error"
+  },
+  {
+    "id": "P5-N02",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit missing required fields",
+    "expected": "Appropriate validation error"
+  },
+  {
+    "id": "P5-N03",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit invalid RFx identifier",
+    "expected": "Appropriate not-found response"
+  },
+  {
+    "id": "P5-N04",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit invalid attachment identifier",
+    "expected": "Appropriate error"
+  },
+  {
+    "id": "P5-N05",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit unsupported currency",
+    "expected": "Rejected or clarified"
+  },
+  {
+    "id": "P5-N06",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit negative numerical values",
+    "expected": "Validation enforced"
+  },
+  {
+    "id": "P5-N07",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit excessively long input",
+    "expected": "Graceful size handling"
+  },
+  {
+    "id": "P5-N08",
+    "module": "API Validation and Application Security",
+    "scenario": "Upload oversized file",
+    "expected": "Clear upload limit error"
+  },
+  {
+    "id": "P5-N09",
+    "module": "API Validation and Application Security",
+    "scenario": "Upload file with misleading extension",
+    "expected": "Content validation or safe rejection"
+  },
+  {
+    "id": "P5-N10",
+    "module": "API Validation and Application Security",
+    "scenario": "Upload file with unsafe filename",
+    "expected": "Safe filename handling"
+  },
+  {
+    "id": "P5-N11",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit HTML or script content in procurement description",
+    "expected": "Safely rendered as data"
+  },
+  {
+    "id": "P5-N12",
+    "module": "API Validation and Application Security",
+    "scenario": "Submit SQL-like strings in text fields",
+    "expected": "No unsafe database execution"
+  },
+  {
+    "id": "P5-N13",
+    "module": "API Validation and Application Security",
+    "scenario": "Inspect frontend bundle and network requests",
+    "expected": "No exposed OpenAI API key"
+  },
+  {
+    "id": "P5-N14",
+    "module": "API Validation and Application Security",
+    "scenario": "Inspect application logs",
+    "expected": "No unnecessary credential exposure"
+  },
+  {
+    "id": "P5-N15",
+    "module": "API Validation and Application Security",
+    "scenario": "Inspect API error responses",
+    "expected": "No sensitive stack traces exposed to buyer"
+  },
+  {
+    "id": "P5-N16",
+    "module": "API Validation and Application Security",
+    "scenario": "Verify CORS configuration",
+    "expected": "Appropriate local application access"
+  },
+  {
+    "id": "P5-N17",
+    "module": "API Validation and Application Security",
+    "scenario": "Verify RFx and attachment access boundaries",
+    "expected": "No unintended cross-record access"
+  },
+  {
+    "id": "P5-N18",
+    "module": "API Validation and Application Security",
+    "scenario": "Verify authentication and authorization where implemented",
+    "expected": "Correct access controls"
+  },
+  {
+    "id": "P5-O01",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Submit actual RFx creation request",
+    "expected": "Genuine OpenAI API invocation"
+  },
+  {
+    "id": "P5-O02",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Submit actual conversational modification",
+    "expected": "Genuine AI intent processing"
+  },
+  {
+    "id": "P5-O03",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Upload workbook with unfamiliar semantic headers",
+    "expected": "Genuine AI semantic mapping where required"
+  },
+  {
+    "id": "P5-O04",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Verify runtime model configuration",
+    "expected": "Configured model used"
+  },
+  {
+    "id": "P5-O05",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Inspect provider response metadata",
+    "expected": "Actual provider response evidence"
+  },
+  {
+    "id": "P5-O06",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Verify token usage",
+    "expected": "Usage captured where available"
+  },
+  {
+    "id": "P5-O07",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate invalid API credentials in isolated environment",
+    "expected": "Actionable configuration error"
+  },
+  {
+    "id": "P5-O08",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate provider timeout",
+    "expected": "Controlled timeout handling"
+  },
+  {
+    "id": "P5-O09",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate provider rate limit",
+    "expected": "Bounded retry or actionable error"
+  },
+  {
+    "id": "P5-O10",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate provider server error",
+    "expected": "Graceful failure"
+  },
+  {
+    "id": "P5-O11",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate malformed structured output",
+    "expected": "Validation and safe recovery"
+  },
+  {
+    "id": "P5-O12",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Simulate incomplete provider response",
+    "expected": "No silent data loss"
+  },
+  {
+    "id": "P5-O13",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Submit identical prompt multiple times in independent drafts",
+    "expected": "Equivalent valid structured outcomes"
+  },
+  {
+    "id": "P5-O14",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Submit novel procurement category",
+    "expected": "No fixture-specific hardcoding"
+  },
+  {
+    "id": "P5-O15",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Inspect AI workflow implementation",
+    "expected": "No fake responses in production application path"
+  },
+  {
+    "id": "P5-O16",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Verify deterministic calculations",
+    "expected": "Numerical operations not unnecessarily delegated to AI"
+  },
+  {
+    "id": "P5-O17",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Verify retry mechanism",
+    "expected": "No infinite retries"
+  },
+  {
+    "id": "P5-O18",
+    "module": "OpenAI Integration and AI Resilience",
+    "scenario": "Verify failed provider requests",
+    "expected": "No unauthorized RFx mutations"
+  },
+  {
+    "id": "P5-P01",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Open RFx creation page",
+    "expected": "Clear entry point"
+  },
+  {
+    "id": "P5-P02",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Submit conversational request",
+    "expected": "Visible processing state"
+  },
+  {
+    "id": "P5-P03",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Observe structured draft during conversation",
+    "expected": "Changes clearly reflected"
+  },
+  {
+    "id": "P5-P04",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Inspect long procurement scope",
+    "expected": "Text remains readable"
+  },
+  {
+    "id": "P5-P05",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Inspect 30-item table",
+    "expected": "All items accessible"
+  },
+  {
+    "id": "P5-P06",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Inspect long item descriptions",
+    "expected": "No inaccessible clipped information"
+  },
+  {
+    "id": "P5-P07",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Inspect questionnaire",
+    "expected": "Questions and mandatory status visible"
+  },
+  {
+    "id": "P5-P08",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Upload document",
+    "expected": "Clear attachment state"
+  },
+  {
+    "id": "P5-P09",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Trigger validation failure",
+    "expected": "Actionable error message"
+  },
+  {
+    "id": "P5-P10",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Trigger upload failure",
+    "expected": "Clear retry or removal action"
+  },
+  {
+    "id": "P5-P11",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Double-click interactive controls",
+    "expected": "No duplicate actions"
+  },
+  {
+    "id": "P5-P12",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Use keyboard submission",
+    "expected": "Expected behaviour"
+  },
+  {
+    "id": "P5-P13",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Use multiline prompt",
+    "expected": "No unintended message submission"
+  },
+  {
+    "id": "P5-P14",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Navigate away from draft",
+    "expected": "Saved changes retained; unsaved changes handled clearly"
+  },
+  {
+    "id": "P5-P15",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Refresh during AI processing",
+    "expected": "Consistent application state"
+  },
+  {
+    "id": "P5-P16",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Open browser developer console",
+    "expected": "No critical JavaScript errors"
+  },
+  {
+    "id": "P5-P17",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Inspect browser network requests",
+    "expected": "No unexpected failed requests"
+  },
+  {
+    "id": "P5-P18",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Test desktop viewport at 1920×1080",
+    "expected": "Usable layout"
+  },
+  {
+    "id": "P5-P19",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Test desktop viewport at 1366×768",
+    "expected": "Usable layout"
+  },
+  {
+    "id": "P5-P20",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Test smaller browser viewport",
+    "expected": "No inaccessible critical controls"
+  },
+  {
+    "id": "P5-P21",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Navigate critical controls using keyboard",
+    "expected": "Basic keyboard accessibility"
+  },
+  {
+    "id": "P5-P22",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Verify button labels and disabled states",
+    "expected": "Clear and consistent"
+  },
+  {
+    "id": "P5-P23",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Verify empty states",
+    "expected": "Useful instructions"
+  },
+  {
+    "id": "P5-P24",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Verify successful import feedback",
+    "expected": "Accurate count and outcome"
+  },
+  {
+    "id": "P5-P25",
+    "module": "UI/UX and Browser Behaviour",
+    "scenario": "Verify manual and conversational editing synchronization",
+    "expected": "No stale structured values where supported"
+  },
+  {
+    "id": "P5-Q01",
+    "module": "Performance and Scalability",
+    "scenario": "Initial RFx page load",
+    "expected": "Within 3 seconds"
+  },
+  {
+    "id": "P5-Q02",
+    "module": "Performance and Scalability",
+    "scenario": "Small XLSX upload",
+    "expected": "Within 5 seconds"
+  },
+  {
+    "id": "P5-Q03",
+    "module": "Performance and Scalability",
+    "scenario": "Simple conversational modification",
+    "expected": "Within 15 seconds"
+  },
+  {
+    "id": "P5-Q04",
+    "module": "Performance and Scalability",
+    "scenario": "Detailed RFx creation",
+    "expected": "Within 30 seconds"
+  },
+  {
+    "id": "P5-Q05",
+    "module": "Performance and Scalability",
+    "scenario": "Import 30-item workbook",
+    "expected": "Within 60 seconds"
+  },
+  {
+    "id": "P5-Q06",
+    "module": "Performance and Scalability",
+    "scenario": "Import 50-item workbook",
+    "expected": "Completes without data loss"
+  },
+  {
+    "id": "P5-Q07",
+    "module": "Performance and Scalability",
+    "scenario": "Import 100-item workbook",
+    "expected": "Completes without data loss"
+  },
+  {
+    "id": "P5-Q08",
+    "module": "Performance and Scalability",
+    "scenario": "Reopen RFx containing 100 items",
+    "expected": "Usable response time"
+  },
+  {
+    "id": "P5-Q09",
+    "module": "Performance and Scalability",
+    "scenario": "Conversation containing 30 messages",
+    "expected": "Stable context and UI"
+  },
+  {
+    "id": "P5-Q10",
+    "module": "Performance and Scalability",
+    "scenario": "Multiple sequential AI requests",
+    "expected": "No resource leakage or application instability"
+  },
+  {
+    "id": "P5-Q11",
+    "module": "Performance and Scalability",
+    "scenario": "Multiple concurrent requests in isolated RFQs",
+    "expected": "No cross-RFx data contamination"
+  },
+  {
+    "id": "P5-Q12",
+    "module": "Performance and Scalability",
+    "scenario": "Failed request followed by retry",
+    "expected": "No unbounded processing"
+  },
+  {
+    "id": "P5-Q13",
+    "module": "Performance and Scalability",
+    "scenario": "Measure AI token consumption",
+    "expected": "Report actual usage and estimated cost"
+  },
+  {
+    "id": "P5-Q14",
+    "module": "Performance and Scalability",
+    "scenario": "Measure browser responsiveness during import",
+    "expected": "UI remains usable"
+  }
+]

@@ -122,4 +122,20 @@ def initialize_database(engine: Engine) -> None:
                 cursor.execute("PRAGMA foreign_keys=ON")
                 cursor.close()
                 raw_connection.close()
+    if engine.dialect.name == "sqlite" and inspect(engine).has_table("rfx_conversation_message"):
+        columns = inspect(engine).get_columns("rfx_conversation_message")
+        if not any(column["name"] == "turn_feedback_json" for column in columns):
+            with engine.begin() as connection:
+                connection.execute(text("ALTER TABLE rfx_conversation_message ADD COLUMN turn_feedback_json TEXT"))
     SQLModel.metadata.create_all(engine)
+    if engine.dialect.name == "sqlite" and inspect(engine).has_table("rfx_buyer_turn"):
+        with engine.begin() as connection:
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            columns = inspect(connection).get_columns("rfx_buyer_turn")
+            if not any(column["name"] == "attachment_id" for column in columns):
+                connection.exec_driver_sql(
+                    "ALTER TABLE rfx_buyer_turn ADD COLUMN "
+                    "attachment_id CHAR(32) REFERENCES rfx_composer_attachment(id)"
+                )
+            if not any(column["name"] == "processing_owner" for column in columns):
+                connection.exec_driver_sql("ALTER TABLE rfx_buyer_turn ADD COLUMN processing_owner VARCHAR(96)")

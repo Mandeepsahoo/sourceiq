@@ -13,3 +13,4 @@ coverage/
 frontend/dist/
 frontend/node_modules/
 backend/data/
+~$*.xls*

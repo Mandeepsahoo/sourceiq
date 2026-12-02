@@ -1,5 +1,14 @@
 # SourceIQ Edge Cases and Exception Handling
 
+## Phase 5 checkpoint limitations
+
+- The historical TC-503 workbook and original filename could not be recovered. The canonical synthetic workbook matches 30/30 source rows. Three original active attachment probes remain unexecuted. Benign and controlled defensive coverage is recorded in the QA evidence.
+- The saved Golden RFQ has an older deadline, contract, payment terms, warehouse coverage, and qualification set. Its source rows match the workbook. Reconcile the commercial record and explicitly verify which budget applies before using it for supplier dispatch.
+- The local prototype has no authentication or tenant security boundary. Tested RFx isolation covers record association inside one workspace.
+- A second development launcher invocation was previously observed taking another Vite port. Use the displayed URL or verify the existing listener on 5174 before starting another instance.
+
+See the [engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) for release evidence.
+
 **Status:** Required behaviors for future implementation.  
 **Related:** [BUSINESS_RULES.md](./BUSINESS_RULES.md) and [TEST_PLAN.md](./TEST_PLAN.md).
 
@@ -77,3 +86,19 @@ Which mandatory quality conditions are blocking requires buyer approval. See [PR
 ## 5. Synthetic fixtures
 
 All generated supplier identities, commercial statements, questionnaire responses, certificate-style artifacts, and historical records are fictional. Certificate samples visibly state that they are not valid and must not qualify a real supplier. The photographed rate card intentionally contains ambiguous printed characters; its intended test values are kept only in the test ground truth. The email's per-kg price cannot be normalized because no SKU-specific carton weights are included. The cited prior-year quotation is not supplied and its terms remain unknown.
+
+## 6. Requirement spreadsheet import follow-up
+
+- **Original TC-503 upload.** The earlier handler discarded failed upload metadata and workbook bytes. A later buyer attachment and Downloads copy match the generated canonical fixture by SHA-256. The original filename and bytes remain unavailable. The canonical 30-line control passed with the exact TC-503 prompt. [Recovery and retest evidence](qa/phase-5/PHASE_5_RELEASE_GATE.md#tc-503-and-document-boundary-follow-up)
+- **Workbook content and import authority.** SourceIQ determines import intent from the buyer's message before providing worksheet data to the model. File-only turns and workbook review questions preserve the structured draft. Mapping output may describe columns only and cannot apply RFQ terms. [Defensive QA evidence](qa/phase-5/PHASE_5_RELEASE_GATE.md#tc-503-and-document-boundary-follow-up)
+- **Concurrent edits and interrupted turns.** The browser's revision is checked on form saves, assumption approval and publication. A conflict preserves the unsaved form until the buyer chooses to load the latest draft. Processing ownership is checked on the local backend host. If worker liveness cannot be queried, the existing 15-minute lease remains the fallback. Draft responses read line items and import reports in the same SQLite snapshot. [Closeout evidence](qa/phase-5/PHASE_5_RELEASE_GATE.md#closeout-for-stale-edits-interrupted-turns-and-import-snapshot-consistency)
+- **Workbook structure.** XLSX and UTF-8 comma-delimited CSV are supported with bounded sheet and file sizes. Titles before the selected header, blank or formatting-only rows, repeated headers and recognized totals are explicitly excluded. Competing headings, a plausible procurement sheet with no mapping, missing source values and duplicate codes require review. Workbooks with data outside the supported bounds should be narrowed before upload.
+- **Source cell limitations.** Supply verified values for mapped cells containing formulas or Excel errors. Use an identifiable source item code and unit. Technical specification text is retained as provided, with header labels where multiple columns contribute. The upload does not generate codes, infer quantities or select a unit when it is unclear.
+- **Correction and retry.** An unresolved row blocks the whole upload. Correct the source workbook and re-upload it. An incomplete provider response leaves draft data intact and can be retried from its report. Successful files and row references persist in SQLite. Blocked reports describe the current attempt. After refresh, re-upload the source to reproduce a blocked report.
+- **Duplicates.** Re-uploading identical bytes reports the prior completed import and adds zero rows. A changed workbook that reuses existing item codes is flagged for review and leaves existing draft rows available.
+
+## 7. Composer attachment limits
+
+- Each buyer message supports one staged XLSX or UTF-8 CSV. Upload and removal operate on the active RFx version. Accepted files stay linked to their messages and are retained in SQLite.
+- Upload accepts the file envelope and format. Parsing runs after Send, so a structurally invalid workbook can stage successfully and then receive a parsing error. Retry the saved message for transient failures. If the source is malformed, attach a corrected file in a new message.
+- Supplier quotation detection uses document naming, worksheet headings and offer signals. A likely quotation is held for reference confirmation. Supplier quote-to-requirement conversion and supplier intake remain separate workflows.

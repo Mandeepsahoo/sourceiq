@@ -1,0 +1,76 @@
+................................................                     [100%]
+============================== warnings summary ===============================
+F:\sourceiq\.venv\Lib\site-packages\fastapi\testclient.py:1
+  F:\sourceiq\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== PASSES ====================================
+_____________ test_failed_commit_rolls_back_database_transaction ______________
+------------------------------ Captured log call ------------------------------
+ERROR    sourceiq.copilot:rfx_copilot.py:403 RFx persistence failed; stage=test_duplicate_record conversation_id=unavailable error_type=IntegrityError database_code=SQLITE_CONSTRAINT_UNIQUE
+____ test_keeps_questionnaire_group_atomic_and_retries_only_failed_fields _____
+------------------------------ Captured log call ------------------------------
+WARNING  sourceiq.copilot:rfx_copilot.py:719 OpenAI RFx patch correction failed: APIConnectionError
+WARNING  sourceiq.copilot:rfx_copilot.py:889 OpenAI RFx turn has unresolved output validation issues (count=1)
+______ test_retries_a_saved_buyer_message_after_initial_provider_failure ______
+------------------------------ Captured log call ------------------------------
+WARNING  sourceiq.copilot:rfx_copilot.py:870 OpenAI Responses API request failed: APIConnectionError
+________ test_saves_valid_fields_when_the_final_model_reply_is_invalid ________
+------------------------------ Captured log call ------------------------------
+WARNING  sourceiq.copilot:rfx_copilot.py:884 OpenAI returned an invalid RFx reply: ValidationError
+WARNING  sourceiq.copilot:rfx_copilot.py:889 OpenAI RFx turn has unresolved output validation issues (count=1)
+=========================== short test summary info ===========================
+PASSED tests/test_api.py::test_health_check_confirms_database_is_ready
+PASSED tests/test_api.py::test_events_start_empty_and_created_event_persists
+PASSED tests/test_api.py::test_invalid_event_title_uses_standard_error_response
+PASSED tests/test_composer_attachment.py::test_upload_only_then_explicit_send_imports_seed_items_once_and_keeps_provenance
+PASSED tests/test_composer_attachment.py::test_attachment_isolation_remove_and_upload_failure_keep_draft_intact
+PASSED tests/test_composer_attachment.py::test_supplier_commercial_offer_is_held_for_buyer_confirmation[False]
+PASSED tests/test_composer_attachment.py::test_supplier_commercial_offer_is_held_for_buyer_confirmation[True]
+PASSED tests/test_composer_attachment.py::test_unreadable_staged_zip_remains_attached_for_saved_message_retry
+PASSED tests/test_composer_attachment.py::test_already_accepted_inflight_send_cannot_start_second_provider_turn
+PASSED tests/test_datetime_utils.py::test_normalizes_procurement_datetimes_to_utc[2026-12-10-2026-12-10T11:30:00+00:00]
+PASSED tests/test_datetime_utils.py::test_normalizes_procurement_datetimes_to_utc[2026-12-10T12:00:00-2026-12-10T06:30:00+00:00]
+PASSED tests/test_datetime_utils.py::test_normalizes_procurement_datetimes_to_utc[2026-12-10T12:00:00Z-2026-12-10T12:00:00+00:00]
+PASSED tests/test_datetime_utils.py::test_normalizes_procurement_datetimes_to_utc[2026-12-10T17:30:00+05:30-2026-12-10T12:00:00+00:00]
+PASSED tests/test_datetime_utils.py::test_normalizes_null_and_calendar_date
+PASSED tests/test_datetime_utils.py::test_rejects_invalid_date_formats[not-a-date]
+PASSED tests/test_datetime_utils.py::test_rejects_invalid_date_formats[2026/12/10]
+PASSED tests/test_datetime_utils.py::test_rejects_invalid_date_formats[2026-02-30]
+PASSED tests/test_datetime_utils.py::test_date_only_deadline_is_assumed_in_ist_and_persisted_after_engine_restart
+PASSED tests/test_datetime_utils.py::test_invalid_deadline_returns_validation_error_without_saving
+PASSED tests/test_datetime_utils.py::test_failed_commit_rolls_back_database_transaction
+PASSED tests/test_demo_dataset.py::test_synthetic_historical_quantities_and_rates_reconcile_to_40m
+PASSED tests/test_demo_dataset.py::test_seed_contains_only_pre_response_buyer_and_master_data
+PASSED tests/test_demo_dataset.py::test_reset_reseeds_pre_response_state_without_deleting_source_documents
+PASSED tests/test_demo_dataset.py::test_previous_foundation_database_schema_is_migrated_without_losing_event
+PASSED tests/test_demo_dataset.py::test_source_documents_cover_required_formats_and_variations
+PASSED tests/test_demo_dataset.py::test_source_document_generation_is_byte_reproducible
+PASSED tests/test_demo_dataset.py::test_questionnaires_and_supporting_docs_are_synthetic_and_not_valid_certificates
+PASSED tests/test_demo_dataset.py::test_test_only_award_design_excludes_cheapest_and_split_differs_from_single
+PASSED tests/test_demo_dataset.py::test_ground_truth_is_separate_from_runtime_application_package
+PASSED tests/test_requirement_import.py::test_reconciles_thirty_rows_and_preserves_the_rfx_across_reopen
+PASSED tests/test_requirement_import.py::test_missing_values_block_whole_import_without_fabrication[2-quantity]
+PASSED tests/test_requirement_import.py::test_missing_values_block_whole_import_without_fabrication[3-unit of measure]
+PASSED tests/test_requirement_import.py::test_missing_values_block_whole_import_without_fabrication[0-item code]
+PASSED tests/test_requirement_import.py::test_duplicate_codes_flag_each_row_without_collapsing
+PASSED tests/test_requirement_import.py::test_conflicting_headers_and_ambiguous_units_need_review
+PASSED tests/test_requirement_import.py::test_model_maps_one_header_and_preserves_long_text_for_large_workbooks[50]
+PASSED tests/test_requirement_import.py::test_model_maps_one_header_and_preserves_long_text_for_large_workbooks[100]
+PASSED tests/test_requirement_import.py::test_incomplete_provider_output_has_no_writes_and_same_file_can_retry[missing_sheet]
+PASSED tests/test_requirement_import.py::test_incomplete_provider_output_has_no_writes_and_same_file_can_retry[truncated]
+PASSED tests/test_requirement_import.py::test_csv_preserves_leading_zeros_and_duplicate_draft_code_is_visible
+PASSED tests/test_rfx_copilot.py::test_recovers_contract_schedule_misfiled_as_a_delivery_date
+PASSED tests/test_rfx_copilot.py::test_keeps_questionnaire_group_atomic_and_retries_only_failed_fields
+PASSED tests/test_rfx_copilot.py::test_correction_replaces_overlong_question_codes_and_retains_all_questions
+PASSED tests/test_rfx_copilot.py::test_retries_a_saved_buyer_message_after_initial_provider_failure
+PASSED tests/test_rfx_copilot.py::test_saves_valid_fields_when_the_final_model_reply_is_invalid
+PASSED tests/test_rfx_copilot.py::test_legacy_message_history_survives_additive_feedback_migration
+PASSED tests/test_rfx_copilot.py::test_real_model_tool_call_updates_persisted_rfx_and_chat
+PASSED tests/test_rfx_copilot.py::test_follow_up_turn_receives_persisted_conversation_context
+PASSED tests/test_rfx_copilot.py::test_ai_added_line_does_not_replace_existing_buyer_lines
+PASSED tests/test_rfx_copilot.py::test_publish_blocks_missing_required_fields_then_creates_confirmed_snapshot
+PASSED tests/test_rfx_copilot.py::test_assumptions_require_buyer_approval_before_publication
+PASSED tests/test_rfx_copilot.py::test_legacy_rfx_line_table_migrates_to_allow_unknown_quantities
+52 passed, 1 warning in 23.87s

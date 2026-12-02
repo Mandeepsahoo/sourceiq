@@ -82,7 +82,9 @@ Persist the conversational drafting session and its buyer/assistant messages aga
 
 ### Publication snapshot
 
-Publishing requires complete required fields, no unresolved proposed assumptions, and explicit buyer confirmation. The service copies event/version fields, line items, questionnaire definitions, and provenance into a new immutable published version. The working draft version is marked superseded; supplier responses will bind to the published version.
+Buyer turns persist their state and processing owner. Staged buyer attachments retain bytes and a checksum in SQLite, tied to the conversation and then to the explicitly sent message. Accepted requirement imports retain original workbook bytes and row provenance. Draft revision checks protect browser edits, and reads use a consistent SQLite snapshot.
+
+Publishing requires complete required fields, resolved proposed assumptions, and explicit buyer confirmation. The service creates a new published RFx version with version fields, line items, questionnaire definitions and provenance. It marks the working version superseded. Event title and objective currently live on the parent sourcing event. The Phase 6 distribution contract must freeze those buyer-facing fields and bind submissions to the exact version issued. [Phase 6 plan](PHASE_6_IMPLEMENTATION_PLAN.md)
 
 ### RFQQuestion
 

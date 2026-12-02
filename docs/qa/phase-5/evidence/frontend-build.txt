@@ -1,0 +1,7 @@
+✓ 1599 modules transformed.
+rendering chunks...
+computing gzip size...
+<isolated-build>/index.html                   0.60 kB │ gzip:  0.35 kB
+<isolated-build>/assets/index-DLjPReFl.css   24.69 kB │ gzip:  5.48 kB
+<isolated-build>/assets/index-Dxws7WIU.js   263.76 kB │ gzip: 82.20 kB
+✓ built in 4.57s

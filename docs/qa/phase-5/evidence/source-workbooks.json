@@ -1,0 +1,24 @@
+{
+  "buyer_filename": "SYN-BUYER-30_requirements.xlsx",
+  "worksheet": "Buyer Requirements",
+  "source_rows": 30,
+  "source_quantity_sum": 588000,
+  "imported_quantity_sum": 588000,
+  "units": [
+    "finished_carton"
+  ],
+  "delivery_text": [
+    "Palletized delivery to the buyer distribution hub; final schedule to be agreed."
+  ],
+  "separate_buyer_annual_estimate": 1200000,
+  "numerical_difference_for_buyer_review": 612000,
+  "historical_tc503_artifact_available": false,
+  "retained_attachment_metadata": [
+    {
+      "filename": "SYN-01_aster_vale_quotation.xlsx",
+      "bytes": 7834
+    }
+  ],
+  "supplier_fixture_filename": "SYN-01_aster_vale_quotation.xlsx",
+  "scope_note": "The workbook does not label its quantities as annual or allocate by warehouse. Retain both quantities and ask the buyer to confirm their relationship."
+}

@@ -1,0 +1,128 @@
+{
+  "total": {
+    "Pass": 217,
+    "Fail": 32,
+    "Not Run": 60,
+    "Not Applicable": 4,
+    "Blocked": 1
+  },
+  "by_suite": {
+    "A": {
+      "Pass": 8,
+      "Fail": 2
+    },
+    "B": {
+      "Pass": 14,
+      "Fail": 1,
+      "Not Run": 3
+    },
+    "C": {
+      "Pass": 19,
+      "Fail": 1
+    },
+    "D": {
+      "Pass": 8,
+      "Fail": 3,
+      "Not Run": 1
+    },
+    "E": {
+      "Fail": 3,
+      "Pass": 5,
+      "Not Run": 7
+    },
+    "F": {
+      "Pass": 10,
+      "Fail": 1,
+      "Not Run": 4
+    },
+    "G": {
+      "Pass": 19,
+      "Not Run": 4,
+      "Not Applicable": 1
+    },
+    "H": {
+      "Blocked": 1,
+      "Pass": 34,
+      "Fail": 4,
+      "Not Run": 1
+    },
+    "I": {
+      "Pass": 11,
+      "Not Applicable": 2,
+      "Not Run": 2
+    },
+    "J": {
+      "Pass": 10,
+      "Not Run": 4,
+      "Fail": 3
+    },
+    "K": {
+      "Not Run": 8,
+      "Fail": 4,
+      "Pass": 3
+    },
+    "L": {
+      "Pass": 16,
+      "Fail": 3,
+      "Not Run": 1
+    },
+    "M": {
+      "Pass": 9,
+      "Fail": 4,
+      "Not Run": 5
+    },
+    "N": {
+      "Pass": 11,
+      "Fail": 1,
+      "Not Run": 5,
+      "Not Applicable": 1
+    },
+    "O": {
+      "Pass": 16,
+      "Fail": 2
+    },
+    "P": {
+      "Pass": 15,
+      "Not Run": 10
+    },
+    "Q": {
+      "Not Run": 5,
+      "Pass": 9
+    }
+  },
+  "by_priority": {
+    "P1": {
+      "Pass": 82,
+      "Fail": 3,
+      "Not Run": 35,
+      "Not Applicable": 2
+    },
+    "P0": {
+      "Pass": 134,
+      "Fail": 29,
+      "Not Run": 17,
+      "Blocked": 1,
+      "Not Applicable": 2
+    },
+    "P2": {
+      "Not Run": 8,
+      "Pass": 1
+    }
+  },
+  "provider": {
+    "calls": 79,
+    "usage": {
+      "input_tokens": 190802,
+      "cached_tokens": 88576,
+      "output_tokens": 17491
+    },
+    "est_cost_usd": 0.162,
+    "status": {
+      "completed": 78,
+      "incomplete": 1
+    },
+    "seconds_min": 2.122,
+    "seconds_max": 14.948,
+    "seconds_median": 3.057
+  }
+}

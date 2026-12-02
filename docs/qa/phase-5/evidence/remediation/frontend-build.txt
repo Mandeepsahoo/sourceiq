@@ -1,0 +1,13 @@
+vite v6.4.6 building for production...
+
+(!) outDir <temporary frontend build> is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 1599 modules transformed.
+rendering chunks...
+computing gzip size...
+<temporary frontend build>/index.html                   0.60 kB │ gzip:  0.35 kB
+<temporary frontend build>/assets/index-ziPdVJq-.css   24.79 kB │ gzip:  5.50 kB
+<temporary frontend build>/assets/index-DisUY2yG.js   264.64 kB │ gzip: 82.45 kB
+✓ built in 7.38s

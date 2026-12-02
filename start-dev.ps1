@@ -13,12 +13,12 @@ if (-not (Test-Path $python)) {
 $backendCommand = "Set-Location -LiteralPath '$backend'; & '$python' -m uvicorn app.main:app --reload"
 $frontendCommand = "Set-Location -LiteralPath '$frontend'; & '$npm' run dev"
 
-Start-Process -FilePath "powershell.exe" -WorkingDirectory $backend -ArgumentList @(
+Start-Process -FilePath "powershell.exe" -WorkingDirectory $backend -WindowStyle Hidden -ArgumentList @(
     "-NoExit",
     "-Command",
     $backendCommand
 )
-Start-Process -FilePath "powershell.exe" -WorkingDirectory $frontend -ArgumentList @(
+Start-Process -FilePath "powershell.exe" -WorkingDirectory $frontend -WindowStyle Hidden -ArgumentList @(
     "-NoExit",
     "-Command",
     $frontendCommand
