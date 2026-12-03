@@ -132,7 +132,7 @@ export function AppShell() {
               Keep source evidence and buyer review at the center of every sourcing decision.
             </p>
             <a
-              href="http://127.0.0.1:8000/docs"
+              href="/api/docs"
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:text-indigo-800"
