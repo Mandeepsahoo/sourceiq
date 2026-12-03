@@ -400,6 +400,35 @@ class ExtractedQuoteLine(SQLModel, table=True):
     raw_source_text: str = Field(default="", max_length=4000)
 
 
+class QuoteLineMapping(SQLModel, table=True):
+    __tablename__ = "quote_line_mapping"
+    __table_args__ = (UniqueConstraint("source_run_id", "line_index", name="uq_source_quote_mapping_line"),)
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    line_index: int = Field(ge=0)
+    line_fingerprint: str = Field(max_length=64)
+    status: str = Field(default="needs_review", max_length=32)
+    suggested_rfx_line_id: UUID | None = Field(default=None, foreign_key="rfx_line.id", index=True)
+    confirmed_rfx_line_id: UUID | None = Field(default=None, foreign_key="rfx_line.id", index=True)
+    suggestion_json: str = Field(default="{}", sa_column=Column(Text, nullable=False))
+    decision_reason: str | None = Field(default=None, max_length=1000)
+    updated_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteLineMappingDecision(SQLModel, table=True):
+    __tablename__ = "quote_line_mapping_decision"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    mapping_id: UUID = Field(foreign_key="quote_line_mapping.id", index=True)
+    action: str = Field(max_length=24)
+    previous_rfx_line_id: UUID | None = Field(default=None, foreign_key="rfx_line.id")
+    selected_rfx_line_id: UUID | None = Field(default=None, foreign_key="rfx_line.id")
+    reason: str = Field(max_length=1000)
+    actor: str = Field(default="Category Buyer", max_length=160)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
 class QuoteTerm(SQLModel, table=True):
     __tablename__ = "quote_term"
 
@@ -444,6 +473,152 @@ class NormalizedQuoteLine(SQLModel, table=True):
     comparison_basis: str = Field(default="pre_tax_material_cost", max_length=100)
     calculation_state: str = Field(default="blocked", max_length=24)
     blockers_json: str = Field(default="[]", max_length=4000)
+
+
+class QuoteNormalizationSnapshot(SQLModel, table=True):
+    """Append-only calculated result tied to one immutable source line and mapping decision."""
+    __tablename__ = "quote_normalization_snapshot"
+    __table_args__ = (UniqueConstraint("source_run_id", "line_index", "input_fingerprint",
+                                       name="uq_quote_normalization_input"),)
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    line_index: int = Field(ge=0)
+    mapping_id: UUID = Field(foreign_key="quote_line_mapping.id", index=True)
+    input_fingerprint: str = Field(max_length=64)
+    source_values_json: str = Field(sa_column=Column(Text, nullable=False))
+    result_json: str = Field(sa_column=Column(Text, nullable=False))
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteFieldCorrection(SQLModel, table=True):
+    """Append-only buyer correction; never overwrites source extraction content."""
+    __tablename__ = "quote_field_correction"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    line_index: int = Field(ge=0)
+    field_name: str = Field(max_length=64)
+    original_value: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    prior_corrected_value: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    corrected_value: str = Field(sa_column=Column(Text, nullable=False))
+    reason: str = Field(max_length=1000)
+    actor: str = Field(default="Category Buyer", max_length=160)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteTermReviewDecision(SQLModel, table=True):
+    """Append-only buyer disposition of a source-backed supplier commercial term."""
+    __tablename__ = "quote_term_review_decision"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    field_path: str = Field(max_length=240, index=True)
+    action: str = Field(max_length=24)
+    scope: str = Field(max_length=32)
+    applicability: str = Field(default="", max_length=1000)
+    reason: str = Field(max_length=1000)
+    actor: str = Field(default="Category Buyer", max_length=160)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteTermNormalizationApplication(SQLModel, table=True):
+    """Explicit deterministic calculation effect attached to a buyer term decision."""
+    __tablename__ = "quote_term_normalization_application"
+    __table_args__ = (
+        UniqueConstraint("decision_id", name="uq_quote_term_application_decision"),
+        CheckConstraint("rate_percent >= 0 AND rate_percent <= 100", name="ck_quote_term_application_rate"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    decision_id: UUID = Field(foreign_key="quote_term_review_decision.id", index=True)
+    operation: str = Field(max_length=40)
+    rate_percent: Decimal = Field(sa_column=Column(Numeric(9, 6), nullable=False))
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteLineMoqApplication(SQLModel, table=True):
+    """Buyer-confirmed, source-backed MOQ used only as a deterministic eligibility constraint."""
+    __tablename__ = "quote_line_moq_application"
+    __table_args__ = (UniqueConstraint("decision_id", name="uq_quote_line_moq_decision"),
+                      CheckConstraint("quantity > 0", name="ck_quote_line_moq_positive"))
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    decision_id: UUID = Field(foreign_key="quote_term_review_decision.id", index=True)
+    quantity: Decimal = Field(sa_column=Column(Numeric(18, 4), nullable=False))
+    uom: str = Field(max_length=40)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class QuoteLineFreightApplication(SQLModel, table=True):
+    """Exact, buyer-reviewed line freight rate; never changes the raw quote."""
+    __tablename__ = "quote_line_freight_application"
+    __table_args__ = (UniqueConstraint("decision_id", name="uq_quote_line_freight_decision"),
+                      CheckConstraint("amount >= 0", name="ck_quote_line_freight_nonnegative"))
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    decision_id: UUID = Field(foreign_key="quote_term_review_decision.id", index=True)
+    amount: Decimal = Field(sa_column=Column(Numeric(18, 6), nullable=False))
+    currency: str = Field(max_length=3)
+    uom: str = Field(max_length=40)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class SupplierAnswerDecision(SQLModel, table=True):
+    """Append-only review outcome for one extracted questionnaire answer."""
+    __tablename__ = "supplier_answer_decision"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    answer_index: int = Field(ge=0)
+    question_id: UUID = Field(foreign_key="questionnaire_question.id", index=True)
+    answer_text: str = Field(sa_column=Column(Text, nullable=False))
+    outcome: str = Field(max_length=16)
+    evidence_json: str = Field(default="[]", sa_column=Column(Text, nullable=False))
+    reason: str = Field(max_length=1000)
+    actor: str = Field(default="Category Buyer", max_length=160)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class SupplierQualificationSnapshot(SQLModel, table=True):
+    __tablename__ = "supplier_qualification_snapshot"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    status: str = Field(default="pending", max_length=24)
+    rule_version: str = Field(max_length=100)
+    result_json: str = Field(sa_column=Column(Text, nullable=False))
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class SupplierDeliveryCoverageDecision(SQLModel, table=True):
+    """Buyer-reviewed site capability tied to one supplier submission and source run."""
+    __tablename__ = "supplier_delivery_coverage_decision"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    submission_id: UUID = Field(foreign_key="submission.id", index=True)
+    source_run_id: UUID = Field(foreign_key="extraction_source_run.run_id", index=True)
+    location: str = Field(max_length=140, index=True)
+    outcome: str = Field(max_length=24)
+    raw_source_value: str = Field(sa_column=Column(Text, nullable=False))
+    evidence_json: str = Field(default="{}", sa_column=Column(Text, nullable=False))
+    reason: str = Field(max_length=1000)
+    actor: str = Field(default="Category Buyer", max_length=160)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class ComparisonSnapshot(SQLModel, table=True):
+    __tablename__ = "comparison_snapshot"
+    __table_args__ = (UniqueConstraint("event_id", "version_id", "fingerprint", name="uq_comparison_snapshot_fingerprint"),)
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    fingerprint: str = Field(max_length=64)
+    calculation_version: str = Field(max_length=100)
+    data_json: str = Field(sa_column=Column(Text, nullable=False))
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
 
 
 class QuestionnaireResponse(SQLModel, table=True):
@@ -524,11 +699,36 @@ class AnalysisRun(SQLModel, table=True):
     intent: str = Field(default="", max_length=160)
     data_snapshot_json: str = Field(default="{}", max_length=4000)
     assumptions_json: str = Field(default="{}", max_length=4000)
-    tool_results_json: str = Field(default="{}", max_length=10000)
+    # Tool lineage can include a full multi-supplier comparison result. Store it
+    # as text so a successful answer is never persisted with its evidence silently removed.
+    tool_results_json: str = Field(default="{}", sa_column=Column(Text, nullable=False))
     status: str = Field(default="completed", max_length=24)
     created_at: AwareDatetime = Field(
         default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False)
     )
+
+
+class AnalystConversation(SQLModel, table=True):
+    __tablename__ = "analyst_conversation"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    event_id: UUID = Field(foreign_key="sourcingevent.id", index=True)
+    version_id: UUID = Field(foreign_key="rfx_version.id", index=True)
+    comparison_snapshot_id: UUID = Field(foreign_key="comparison_snapshot.id", index=True)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+    updated_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
+
+
+class AnalystMessage(SQLModel, table=True):
+    __tablename__ = "analyst_message"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    conversation_id: UUID = Field(foreign_key="analyst_conversation.id", index=True)
+    role: str = Field(max_length=16)
+    content: str = Field(sa_column=Column(Text, nullable=False))
+    status: str = Field(default="completed", max_length=24)
+    analysis_run_id: UUID | None = Field(default=None, foreign_key="analysis_run.id", index=True)
+    created_at: AwareDatetime = Field(default_factory=utc_now, sa_column=Column(UTCDateTime(), nullable=False))
 
 
 class AwardScenario(SQLModel, table=True):
@@ -575,6 +775,23 @@ class Allocation(SQLModel, table=True):
     )
     status: str = Field(default="unawarded", max_length=24)
     evidence_reference_json: str = Field(default="{}", max_length=2000)
+
+
+class AllocationSiteQuantity(SQLModel, table=True):
+    """Reconciled RFx location share for a proposed SKU allocation."""
+    __tablename__ = "allocation_site_quantity"
+    __table_args__ = (
+        UniqueConstraint("allocation_id", "location", name="uq_allocation_site_location"),
+        CheckConstraint("percentage > 0 AND percentage <= 100", name="ck_allocation_site_percentage"),
+        CheckConstraint("quantity >= 0", name="ck_allocation_site_quantity"),
+    )
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    allocation_id: UUID = Field(foreign_key="allocation.id", index=True)
+    location: str = Field(max_length=140)
+    percentage: Decimal = Field(sa_column=Column(Numeric(7, 4), nullable=False))
+    quantity: Decimal = Field(sa_column=Column(Numeric(18, 4), nullable=False))
+    supplier_coverage_status: str = Field(default="not_assessed", max_length=24)
 
 
 class SourcingEventCreate(SQLModel):

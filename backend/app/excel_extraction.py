@@ -259,7 +259,8 @@ def merge_batches(parsed: ParsedSource, results: list[tuple[dict, DocumentExtrac
         focus = {(row["sheet"], row["row"]) for row in batch["focus"]}
         output.quotation_header = _merge_fields(output.quotation_header, extraction.quotation_header)
         output.commercial_terms = _merge_fields(output.commercial_terms, extraction.commercial_terms)
-        for field in ("business_purposes", "discounts", "document_notes", "questionnaire_answers", "supporting_document_facts", "issues"):
+        for field in ("business_purposes", "discounts", "document_notes", "questionnaire_answers", "supporting_document_facts",
+                      "group_pricing_observations", "historical_references", "amendment_observations", "issues"):
             _append_unique(getattr(output, field), getattr(extraction, field))
         for line in extraction.lines:
             line = line.model_copy(deep=True)

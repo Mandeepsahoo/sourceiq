@@ -1,6 +1,6 @@
 # SourceIQ Procurement Business Rules
 
-**Status:** Proposed calculation and decision rules. This document does not contain supplier quotes or calculated results.  
+**Status:** Phase 7 extraction observation rules are implemented; calculation and decision rules below remain proposed until later phases. This document does not contain supplier quotes or calculated results.
 **Authority:** The assignment's commercial and trust requirements in [ASSIGNMENT.md](./ASSIGNMENT.md) take precedence.
 
 ## 1. Core rules
@@ -11,6 +11,14 @@
 4. Preserve source value, normalized value, transformation, assumptions, and review decision separately.
 5. Label the basis of comparison. Do not describe a partial or pre-tax material comparison as a complete landed-cost comparison.
 6. A recommendation is advisory until an authorized buyer reviews and approves it.
+
+## 1A. Phase 7 extraction rules
+
+- Preserve original values and source records. Candidate observations are not buyer-accepted quote data.
+- A line-level price needs source-backed line identity and price evidence. Group-level prices stay group-level; the application must not fan them out to buyer SKUs.
+- Only a source classified as questionnaire or captured email may create supplier questionnaire-answer observations. Supporting documents can substantiate documentary facts, but document presence does not establish an answer or certificate validity.
+- Prior quotes remain unresolved without the cited historical source. Amendment precedence remains unclear unless the supplier explicitly states supersession.
+- Image-only values and other unreadable or unsupported evidence stay review-required. No normalization, qualification, award or calculation occurs in the Phase 7 extraction pipeline.
 
 ## 2. Quote matching
 
@@ -62,9 +70,11 @@ If no approved FX assumption exists, do not compare currencies as if equivalent.
 - Apply a discount only after its value, scope (line/vendor/order), conditions, and order are understood and accepted.
 - Do not apply a discount twice or apply an order-level discount independently to every line unless the terms specify that behavior.
 - Distinguish tax-inclusive from tax-exclusive prices. Do not add tax a second time when included.
-- Include freight only when the amount and allocation basis are known and comparable. If freight is extra but unknown, show material cost separately and mark landed cost incomplete.
+- Include freight only when the amount and allocation basis are known and comparable. The current application path supports only buyer-accepted, checked, explicit per-unit line freight whose currency matches the quotation and unit matches the confirmed RFx line; it is displayed separately from material rate. If freight is fixed, location/vendor-level, or otherwise ambiguous, keep it excluded and mark landed cost incomplete.
 - Keep vendor-level fixed charges separate unless a valid documented allocation/scenario rule applies.
 - Surface MOQ, rebates, capacity, validity, lead time, and payment terms; do not silently assume they do not affect feasibility.
+- An extracted MOQ blocks award eligibility until the buyer has checked its evidence, confirmed the SKU mapping, and matched its explicit unit to the RFx line. A confirmed MOQ greater than requested quantity is ineligible; a missing value stays unknown and never becomes zero.
+- Geographic award proposals require buyer-confirmed supplier coverage for each nonzero SKU/site allocation. A named location in checked source text is necessary but the buyer reviews its local positive/negative wording; conflicts, deferrals, or missing statements remain unresolved. Geographic allocations use published RFx percentages and reconcile per SKU. They never infer supplier site capability.
 - A prior-year term mentioned but not supplied remains unresolved.
 
 ## 6. Comparable costs and precision

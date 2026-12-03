@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
-SCHEMA_VERSION = "7c.1"
+SCHEMA_VERSION = "7g.1"
 PhysicalFormat = Literal["xlsx", "csv", "pdf", "docx", "jpeg", "png", "email_body", "text", "other"]
 BusinessPurpose = Literal[
     "commercial_quotation", "technical_proposal", "questionnaire_response", "quality_certificate",
@@ -102,8 +102,14 @@ class QuestionnaireAnswer(StrictModel):
     question_reference: Fact | None
     original_answer: Fact | None
     structured_answer: Literal["yes", "no"] | None
-    answer_status: Literal["stated", "not_stated", "not_applicable", "unreadable", "conflicting"]
+    answer_status: Literal["stated", "not_stated", "not_applicable", "unreadable", "conflicting", "conditional"]
     documentary_evidence: Fact | None
+    candidate_buyer_question_code: str | None = None
+    mapping_status: Literal["exact_id", "semantic_candidate", "ambiguous", "unmapped"] = "unmapped"
+    answer_scope: Fact | None = None
+    measurement_unit: Fact | None = None
+    reporting_period: Fact | None = None
+    supporting_document_references: list[Fact] = Field(default_factory=list)
 
 
 class SupportingDocumentFact(StrictModel):
@@ -114,6 +120,32 @@ class SupportingDocumentFact(StrictModel):
     expires_on: Fact | None
     issuer: Fact | None
     claims: Fact | None
+
+
+class GroupPricingObservation(StrictModel):
+    product_group: Fact | None
+    original_wording: Fact | None
+    quoted_price: Fact | None
+    original_currency: Fact | None
+    pricing_unit: Fact | None
+    conditions: Fact | None
+
+
+class HistoricalReference(StrictModel):
+    reference_wording: Fact | None
+    reference_type: Literal["previous_quotation", "last_year", "existing_contract", "prior_discussion", "other"]
+    referenced_period: Fact | None
+    reference_scope: Fact | None
+    resolution_status: Literal["unresolved", "ambiguous", "no_candidate"]
+
+
+class AmendmentObservation(StrictModel):
+    original_wording: Fact | None
+    amended_field: Fact | None
+    previous_value: Fact | None
+    replacement_value: Fact | None
+    applicable_scope: Fact | None
+    precedence: Literal["explicit_supersession", "unclear", "no_supersession"]
 
 
 class ExtractionIssue(StrictModel):
@@ -132,6 +164,9 @@ class DocumentExtraction(StrictModel):
     supporting_document_facts: list[SupportingDocumentFact]
     issues: list[ExtractionIssue]
     document_notes: list[Fact] = Field(default_factory=list)
+    group_pricing_observations: list[GroupPricingObservation] = Field(default_factory=list)
+    historical_references: list[HistoricalReference] = Field(default_factory=list)
+    amendment_observations: list[AmendmentObservation] = Field(default_factory=list)
 
 
 class SourceLocation(BaseModel):
@@ -143,6 +178,8 @@ class SourceLocation(BaseModel):
     pdf_bbox: tuple[float, float, float, float] | None = None
     paragraph: int | None = None
     table: str | None = None
+    heading_level: int | None = None
+    heading_text: str | None = None
     image_region: tuple[int, int, int, int] | None = None
     email_message_reference: str | None = None
 
@@ -181,6 +218,7 @@ class ParsedSource(BaseModel):
     issues: list[ExtractionIssue]
     sheets: list[WorkbookSheet] = Field(default_factory=list)
     pdf_pages: list[dict] = Field(default_factory=list)
+    image_metadata: list[dict] = Field(default_factory=list)
 
 
 class FieldEvidence(BaseModel):

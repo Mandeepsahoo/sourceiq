@@ -1,6 +1,6 @@
 # SourceIQ AI Workflows
 
-**Status:** Conversational RFx drafting and Phase 7A bounded-text extraction use real Responses API calls and structured validation. The [Phase 7A extraction contract](EXTRACTION_SCHEMA.md) describes the implemented adapters. Broader format extraction and conversational sourcing analysis remain future work.
+**Status:** Conversational RFx drafting and Phase 7 structured extraction use real Responses API calls with typed validation across XLSX, PDF, DOCX, JPEG/PNG, captured email and bounded text. The [extraction contract](EXTRACTION_SCHEMA.md) describes evidence and review semantics. Final matching, normalization, qualification, comparison, award analysis and exports remain future work.
 **Related:** [ARCHITECTURE.md](./ARCHITECTURE.md), [BUSINESS_RULES.md](./BUSINESS_RULES.md), and [EDGE_CASES.md](./EDGE_CASES.md).
 
 ## 1. AI's job and limits
@@ -66,6 +66,13 @@ AI can compare supplier language with RFQ line descriptions/specifications and s
 
 For questionnaire content, AI may map a supplier answer to a structured candidate and cite supporting evidence. Qualification status is determined by buyer-defined rules and review decisions, not by a free-form model judgment. A missing required answer or document stays pending or fails according to the configured rule.
 
+### Phase 7 role and recovery controls
+
+- Source role comes from intake metadata, not from an AI decision. Only questionnaire and captured-email sources may create questionnaire-answer observations; other sources retain their documentary facts and surface a reclassify/reprocess issue for proposed answers.
+- Captured email item-price candidates use generic, conservative text cues. At most four focused AI recovery calls of four rows each are made. A returned row is accepted as a candidate only when item identity and raw price cite the same source segment. Unrecovered rows remain visible as incomplete.
+- Group pricing, prior-quotation references, and supplier amendments stay in their own typed observation groups. Differences across sources remain review-required and processing order never chooses precedence.
+- Visual-only evidence has an image/page locator but is unavailable for text verification. The UI keeps these candidates review-required; the system makes no OCR accuracy claim.
+
 ## 5. Workflow D: conversational analyst
 
 1. Receive buyer question and current RFQ/scenario context.
@@ -99,3 +106,7 @@ Before any live demo claims, test actual Responses API calls with the selected a
 ## 9. User-visible uncertainty
 
 Confidence scores, if exposed, are advisory and not calibrated proof. Pair uncertainty with the underlying source and a concrete reason (for example, “the rate is partly illegible” or “the quoted unit is unclear”). A blocking issue cannot be overridden by a high model confidence score.
+
+# Snapshot-scoped procurement analyst (Phase 10)
+
+The analyst operates only on an immutable Phase 9 comparison snapshot belonging to the selected published RFx version. OpenAI Responses API selects one of three strict-schema read-only functions (line comparison, supplier summary, overall comparison). Application code validates arguments, executes deterministic lookups against the parsed snapshot, and provides that exact result to the model for a grounded response. It does not expose SQL, mutate RFx/supplier data, or ask the model to compute totals. Conversations, messages, AnalysisRun status, snapshot fingerprint and bounded tool result are persisted. Live-provider and browser verification remain pending; see `PHASE_10_IMPLEMENTATION_REPORT.md`.

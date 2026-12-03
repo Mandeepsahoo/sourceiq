@@ -9,6 +9,16 @@
 
 See the [engineering checkpoint](qa/phase-5/PHASE_5_CHECKPOINT.md) for release evidence.
 
+## Phase 7 document-intelligence limitations
+
+- A source-stated itemized email price missed by the first structured response receives bounded focused recovery. If identity and price still lack same-row evidence, the row remains unconfirmed and the source stays available. Group rates are never expanded to buyer SKUs.
+- Scanned, photographed, rotated or low-resolution pages may produce vision candidates, but those fields have unavailable text evidence and require visual review. The current pipeline does not claim OCR, deskew, or pixel-to-field verification.
+- DOCX nested tables and content in tracked changes, comments, footnotes, text boxes, and embedded images may not be extracted. A limitation issue directs the reviewer to the original.
+- A prior quotation named but not attached remains unresolved. The system does not retrieve vendor historical prices or carry prior terms forward.
+- Questionnaire answers from quote, certificate or technical-support sources are not accepted as questionnaire responses. Reclassify and reprocess the original if that role was wrong.
+- Cross-document differing terms or prices remain review-required. Processing order does not determine which observation supersedes another.
+- Raw AI observations are not buyer-approved values. SKU acceptance, financial normalization, qualification decisions, comparisons, analyst calculations, optimization and awards are not part of Phase 7.
+
 **Status:** Required behaviors for future implementation.  
 **Related:** [BUSINESS_RULES.md](./BUSINESS_RULES.md) and [TEST_PLAN.md](./TEST_PLAN.md).
 
@@ -102,3 +112,10 @@ All generated supplier identities, commercial statements, questionnaire response
 - Each buyer message supports one staged XLSX or UTF-8 CSV. Upload and removal operate on the active RFx version. Accepted files stay linked to their messages and are retained in SQLite.
 - Upload accepts the file envelope and format. Parsing runs after Send, so a structurally invalid workbook can stage successfully and then receive a parsing error. Retry the saved message for transient failures. If the source is malformed, attach a corrected file in a new message.
 - Supplier quotation detection uses document naming, worksheet headings and offer signals. A likely quotation is held for reference confirmation. Supplier quote-to-requirement conversion and supplier intake remain separate workflows.
+
+## 8. OpenAI provider rate limits and quota
+
+- A provider HTTP 429 is a technical failure, not a buyer-input validation error. Keep the buyer message saved and expose the retry action.
+- When the provider explicitly returns an insufficient-quota/billing code, tell the buyer to restore project API credits or adjust its billing limit before retrying. For other 429 responses, explain the rate-limit wait and retry path.
+- Do not repeatedly retry live requests while the provider is rejecting them. This application cannot restore account credits or change project limits.
+- Verified 2026-12-03 against the reported RFx co-pilot failure: the isolated backend log recorded `RateLimitError`; the live response body/code was not retained, so this specific turn cannot be conclusively classified as quota exhaustion versus request throttling. The co-pilot now returns distinct actionable messaging when a recognized quota code is present. Focused mocked regression: 2 passed; the API key was not used in the test.

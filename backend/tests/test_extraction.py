@@ -147,11 +147,18 @@ def test_provider_retries_rate_limit_and_sends_source_as_data_without_tools(monk
     (APIStatusError("key denied", response=httpx.Response(401, request=httpx.Request("POST", "https://example.invalid")), body=None), "authentication"),
 ])
 def test_provider_failure_is_explicit_and_bounded(monkeypatch, response, category):
-    calls = mock_sdk(monkeypatch, iter([response]))
+    correction_attempt = category in {"incomplete_output", "invalid_output"}
+    calls = mock_sdk(monkeypatch, iter([response, response] if correction_attempt else [response]))
     settings = Settings(_env_file=None, openai_api_key="isolated-test-key", openai_model="test-model")
     with pytest.raises(document_extraction.ExtractionFailure) as failed:
         OpenAIExtractionProvider(settings).extract(parse_source("text", b"Synthetic quote", None))
-    assert failed.value.category == category and len(calls) == 1
+    assert failed.value.category == category and len(calls) == (2 if correction_attempt else 1)
+    if category == "incomplete_output":
+        assert calls[0]["max_output_tokens"] == 10000
+        assert calls[1]["max_output_tokens"] == 16000
+        assert "previous output was incomplete" in calls[1]["input"][0]["content"]
+    if category == "invalid_output":
+        assert "previous attempt returned invalid status/value pairs" in calls[1]["input"][0]["content"]
     assert failed.value.attempts[0]["latency_ms"] >= 0
     if category == "refusal":
         assert failed.value.attempts[0]["refusals"] == ["Declined"]
@@ -178,10 +185,12 @@ def test_source_pipeline_persists_attempts_documents_and_revision_isolation(setu
         return native_open(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", no_answer_keys)
-    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract", offline_provider)
+    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract_contextual",
+                        lambda _self, source, context: offline_provider(None, source))
     initial = client.get(route).json()
     assert initial["version_id"] == version and initial["supplier_id"] == original["vendor_id"]
     assert {item["physical_format"] for item in initial["sources"]} == {"email_body", "text", "csv"}
+    assert {item["role"] for item in initial["sources"]} == {"email_body", "supplier_response"}
     created = client.post(route, json={"source_id": source["id"]})
     assert created.status_code == 202, created.text
     run = created.json()[0]["id"]
@@ -233,11 +242,13 @@ def test_an_ai_failure_has_no_validated_result_and_a_saved_source_can_be_retried
     def refused(*_):
         raise document_extraction.ExtractionFailure("refusal", "The model declined this document.")
 
-    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract", refused)
+    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract_contextual",
+                        lambda _self, source, context: refused(source))
     run = client.post(route, json={}).json()[0]["id"]
     failed = client.get(route).json()["sources"][0]
     assert failed["status"] == "failed" and failed["preview"]["extraction"] is None
-    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract", lambda *_: ModelExtraction(quotation(), "mock", []))
+    monkeypatch.setattr(extraction_jobs.OpenAIExtractionProvider, "extract_contextual",
+                        lambda *_: ModelExtraction(quotation(), "mock", []))
     retry = client.post(route, json={"source_id": original["id"], "predecessor_run_id": run})
     assert retry.status_code == 202
     extracted = client.get(route).json()["sources"][0]

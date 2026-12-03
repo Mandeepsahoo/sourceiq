@@ -141,9 +141,9 @@ def fixture_mismatch(requirements: IssuedRequirements, is_seeded_demo: bool) -> 
     try:
         expected = (FIXTURES / "phase6-demo-requirements.sha256").read_text(encoding="ascii").strip()
     except OSError:
-        return "The demo fixture manifest is unavailable. Manual supplier intake is available."
+        return "The five responses below are synthetic demo fixtures. The fixture compatibility manifest is unavailable, so their values may not match this RFx. They are not supplier offers."
     if not is_seeded_demo or requirement_digest(requirements) != expected:
-        return "The published requirements differ from the supplier fixtures. Use the original seeded demo RFx or receive responses manually."
+        return "These are synthetic demo fixture responses, not actual supplier offers. Their quoted values and terms were prepared for a different RFx and may not match this event. Review every source document before using them."
     return None
 
 

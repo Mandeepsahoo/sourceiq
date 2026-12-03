@@ -5,8 +5,8 @@ from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
-from httpx import Request
-from openai import APIConnectionError
+from httpx import Request, Response
+from openai import APIConnectionError, RateLimitError
 from sqlmodel import Session, select
 
 from app.config import Settings
@@ -255,6 +255,27 @@ def test_retries_a_saved_buyer_message_after_initial_provider_failure(tmp_path, 
         assert retry.status_code == 200
         assert retry.json()["event"]["title"] == "Recovered title"
         assert len(retry.json()["messages"]) == 2
+
+
+def test_provider_rate_limit_returns_actionable_retryable_error(tmp_path, monkeypatch):
+    _, client = make_client(tmp_path)
+    request = Request("POST", "https://api.openai.com/v1/responses")
+    outage = RateLimitError(
+        "Rate limit exceeded", response=Response(429, request=request),
+        body={"code": "insufficient_quota", "type": "insufficient_quota"},
+    )
+    use_scripted_responses(monkeypatch, outage)
+    with client:
+        conversation = create_draft(client)
+        endpoint = f"/api/rfx/conversations/{conversation['conversation_id']}"
+        failed = client.post(f"{endpoint}/messages", json={"message": "Create a packaging RFQ."})
+        assert failed.status_code == 502
+        message = failed.json()["error"]["message"]
+        assert "no available API quota" in message
+        assert "Restore API credits or adjust the project's billing limit" in message
+        saved = client.get(endpoint).json()
+        assert saved["messages"][-1]["role"] == "user"
+        assert saved["retry_message_id"] == saved["messages"][-1]["id"]
 
 
 def test_saves_valid_fields_when_the_final_model_reply_is_invalid(tmp_path, monkeypatch):

@@ -15,6 +15,15 @@ from app.distribution import router as distribution_router
 from app.extraction_jobs import router as extraction_router
 from app.models import HealthRead, RFxConversation, RFxVersion, SourcingEvent, SourcingEventCreate, SourcingEventRead
 from app.rfx_copilot import router as rfx_copilot_router
+from app.sku_mapping_api import router as sku_mapping_router
+from app.quote_normalization_api import router as quote_normalization_router
+from app.quote_review_api import router as quote_review_router
+from app.qualification_api import router as qualification_router
+from app.comparison_api import router as comparison_router
+from app.analyst_api import router as analyst_router
+from app.award_api import router as award_router
+from app.commercial_term_review_api import router as commercial_term_review_router
+from app.delivery_coverage_api import router as delivery_coverage_router
 
 logger = logging.getLogger("sourceiq.api")
 
@@ -55,6 +64,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(rfx_copilot_router)
     app.include_router(distribution_router)
     app.include_router(extraction_router)
+    app.include_router(sku_mapping_router)
+    app.include_router(quote_normalization_router)
+    app.include_router(quote_review_router)
+    app.include_router(qualification_router)
+    app.include_router(comparison_router)
+    app.include_router(analyst_router)
+    app.include_router(award_router)
+    app.include_router(commercial_term_review_router)
+    app.include_router(delivery_coverage_router)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=app_settings.cors_origins,

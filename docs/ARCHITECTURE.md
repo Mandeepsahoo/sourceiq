@@ -1,6 +1,6 @@
 # SourceIQ Technical Architecture
 
-**Status:** The local prototype implements buyer RFx drafting, versioned publication, simulated supplier distribution, raw response intake, and source-backed text, Excel and PDF quotation extraction. Comparison, normalization, eligibility and sourcing analysis remain future work.
+**Status:** The local prototype implements buyer RFx drafting, versioned publication, simulated supplier distribution and raw response intake. Phase 7 adds source-backed extraction for XLSX, PDF, DOCX, captured email and image quotations plus questionnaire and supporting-document observations. Comparison, normalization, qualification, analyst scenarios and awards remain outside Phase 7.
 **Primary source:** [ASSIGNMENT.md](./ASSIGNMENT.md).  
 **Requested stack:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Python, FastAPI, SQLModel, SQLite, Pydantic, OpenAI Responses API, OpenPyXL, PyMuPDF, python-docx, Pillow, OR-Tools, and Pytest.
 
@@ -50,6 +50,24 @@ Buyer browser (React)
 - `pdf_extraction.py` uses PyMuPDF to read bounded page text blocks, table cells, row relationships and real PDF coordinates. It renders each processed page to a bounded PNG for the configured multimodal Responses model. An image-only page can yield candidate observations, but its citations remain unverified and require buyer review. Page parsing or model failures are retained as partial coverage issues.
 - `document_extraction.py` sends page groups through the existing strict `DocumentExtraction` schema, evidence checker and attempt history. Quoted table rows are reconciled against their source row; priced rows omitted by an incomplete response receive at most eight smaller recovery groups. Duplicate rows are not counted twice, while conflicting observations remain visible. Annual quantity columns are not accepted as supplier-offered capacity.
 - The same extraction job and inbox persist raw attempts, typed observations, checked or unresolved evidence, page coverage and retry lineage. The buyer can navigate safe server-rendered PNG previews and download immutable original PDF bytes. The application does not embed an active supplier PDF as a browser document. PDF extraction does not perform SKU matching, cost normalization or award eligibility. [Phase 7C implementation report](PHASE_7C_IMPLEMENTATION_REPORT.md)
+
+### Phase 7D Word and image adapters
+
+- `parse_docx` preserves body order across paragraphs and tables, table cell coordinates, heading context, and section headers/footers. Large tables are sent in bounded row groups with header and surrounding paragraph context; output lines must cite cells in their assigned focus rows. Unsupported Word package features are reported for original-file review.
+- JPEG and PNG are decoded with Pillow under size and pixel limits. The original image bytes go to the configured multimodal Responses API. Dimensions, color mode and EXIF orientation are recorded; no OCR or image transformation is claimed. Image-only evidence is marked unavailable for text verification and remains buyer-review required.
+
+### Phase 7E response context and multi-document observations
+
+- Extraction receives only the published RFx context needed to interpret supplier response scope and questionnaire question identifiers. It does not receive independent ground-truth answer records. The source role comes from intake metadata, is passed to the model and is exposed in the response activity API and UI.
+- Only a questionnaire source or captured email source can populate `questionnaire_answers`. Other source roles may retain source-backed documentary facts, but proposed questionnaire answers are withheld with an actionable processing issue so a buyer can reclassify and reprocess the original.
+- Group pricing, prior-quotation references and amendment statements have separate typed structures. Cross-document differences are surfaced as review-required observations; processing order never chooses the accepted value. Unresolved history is not used as current pricing.
+- For captured email bodies, generic source-text heuristics locate explicitly itemized candidate price rows. If the first valid structured response omits those rows, at most four focused model recovery batches of four rows are allowed. Recovered lines require an explicitly source-backed item identity and price on the same segment. Anything still missing remains a visible issue.
+
+### Phase 7F/7G integrated buyer workspace
+
+- The existing Response Inbox and Document Intelligence workspace display original source links, source roles, per-format progress, raw quotation observations, questionnaire answers, group pricing, historical references, amendments, field evidence and review issues. Retry and reprocessing create new source-run history; source bytes remain immutable.
+- The common strict schema version is `7g.1`. The current end-to-end scope is observation extraction and buyer review. Final SKU acceptance, normalization, qualification decisions, price comparison, optimization and award execution are not implemented here.
+- Actual live smoke runs use the configured OpenAI Responses model and a temporary isolated SQLite database. Raw source runs, typed results, evidence, statuses and latency/token metadata are persisted during the run. Ground truth is read only by the separate offline evaluator in `backend/tests`.
 
 ## 2. Proposed components
 
@@ -156,3 +174,7 @@ Start with one deployable application, one local relational database, and local 
 ## 9. Alternatives and substitutions
 
 The assignment suggests SQLAlchemy; the requested product stack specifies SQLModel, which builds on SQLAlchemy concepts and is the planned choice. Reuse an existing compatible repository setup if discovered during implementation, and record any change. OR-Tools is for constrained optimization, not routine arithmetic; simple independent-line comparisons should remain straightforward deterministic code.
+
+# Phase 10 analyst boundary
+
+`analyst_api.py` pins a persisted conversation to an event, published RFx version, and ComparisonSnapshot. The AI can select only strict-schema functions implemented by the application; `_execute_tool` reads the validated `ComparisonData` payload and rejects unknown functions/arguments. Numeric results are produced in the comparison service and returned unchanged in the grounded answer context. AnalysisRun and AnalystMessage persist conversation history and the snapshot fingerprint. This boundary is scoped but not authenticated: the application still lacks a tenant/user authorization model. See `PHASE_10_IMPLEMENTATION_REPORT.md` for actual checks and limits.

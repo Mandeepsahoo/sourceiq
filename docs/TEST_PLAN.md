@@ -1,7 +1,7 @@
 # SourceIQ Test Plan
 
-**Status:** Phase 1 RFx creation tests and datetime persistence regressions are verified. Supplier response, extraction, comparison, and award acceptance tests remain planned.
-**Test framework:** Pytest for Python; choose a compatible frontend test runner when UI implementation begins.
+**Status:** Phases 1–7 have automated backend coverage; Phase 7 has live OpenAI synthetic-source evaluation. Comparison, normalization, qualification decisions, analyst, award and export acceptance remain planned for Phase 8. See [Phase 7 exit evidence](PHASE_7_EXIT_REPORT.md).
+**Test framework:** Pytest for Python; frontend validation uses the repository TypeScript/Vite production build (no separate frontend test runner is configured).
 
 ## 1. Test principles
 
@@ -110,3 +110,9 @@ Report extraction accuracy by format and critical field; false acceptance of amb
 ## 6. Test data and secrets
 
 Keep fixture documents and expected manifests clearly labeled as synthetic. Keep the manifest outside runtime ingestion paths. Use environment-based API credentials, never checked-in secrets. Tests that require a live API must skip or fail with a clear configuration reason, not silently substitute canned output.
+
+### Phase 7 final regression additions
+
+- Validate multiple DOCX tables/row batches, source coordinates, image metadata, original-byte multimodal API input, visual-only review status, and source-role enforcement.
+- Validate published questionnaire-code allowlisting, same-row email item identity/price recovery, captured group pricing, source evidence, revisions and cross-document variance behavior.
+- Live evaluation: run `backend/scripts/smoke_phase7_formats.py` against the original synthetic five-supplier set using the configured Responses API on a disposable database; score the resulting artifact with `backend/tests/evaluate_phase7_live.py`. Preserve the ground-truth file as evaluation-only input and do not load it into the app.

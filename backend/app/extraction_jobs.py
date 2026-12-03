@@ -8,20 +8,20 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, select
 
 from app.config import Settings
 from app.document_extraction import (
-    EXCEL_PROMPT_VERSION, PDF_PROMPT_VERSION, PARSER_VERSION, PROMPT_VERSION, SUPPORTED_FORMATS, ExtractionFailure, OpenAIExtractionProvider,
-    check_evidence, parse_source,
+    EXCEL_PROMPT_VERSION, PDF_PROMPT_VERSION, DOCX_PROMPT_VERSION, IMAGE_PROMPT_VERSION, PARSER_VERSION, PROMPT_VERSION, SUPPORTED_FORMATS, ExtractionFailure, OpenAIExtractionProvider,
+    check_evidence, parse_source, enforce_source_backed_line_identity, enforce_document_role,
 )
 from app.excel_extraction import EXCEL_PARSER_VERSION
 from app.pdf_extraction import PDF_PARSER_VERSION
 from app.extraction_schema import SCHEMA_VERSION, DocumentExtraction, ExtractionIssue, FieldEvidence, PhysicalFormat
 from app.models import ExtractionRun, ExtractionSourceRun, MailboxDocument, MailboxMessage, RFxVersion, SourcingEvent, Submission, utc_now
-from app.rfx_versions import record_audit, version_lines
+from app.rfx_versions import record_audit, version_lines, version_questions
 from app.supplier_documents import DocumentStore
 from app.supplier_intake import extraction_handoff
 from app.turn_worker import claim_owner, owner_is_running
@@ -42,6 +42,7 @@ class Source:
     sha256: str
     physical_format: PhysicalFormat
     size: int
+    role: str = "supplier_response"
     body: bytes | None = None
     message_reference: str | None = None
 
@@ -72,6 +73,7 @@ class ExtractionPreview(BaseModel):
     evidence: list[FieldEvidence]
     issues: list[ExtractionIssue]
     pdf_pages: list[dict] = []
+    image_metadata: list[dict] = Field(default_factory=list)
 
 
 class SourceActivity(BaseModel):
@@ -79,6 +81,7 @@ class SourceActivity(BaseModel):
     name: str
     sha256: str
     physical_format: PhysicalFormat
+    role: str
     supported: bool
     status: JobState | Literal["received"]
     history: list[ExtractionActivity]
@@ -94,6 +97,7 @@ class ResponseActivity(BaseModel):
     revision: int
     status: str
     sources: list[SourceActivity]
+    cross_document_variances: list[dict] = Field(default_factory=list)
 
 
 class StartExtraction(BaseModel):
@@ -122,11 +126,11 @@ def _response_sources(session: Session, event_id: UUID, response_id: UUID):
     if originals != {(doc.id, doc.sha256, doc.size_bytes) for doc in handoff.documents}:
         raise HTTPException(409, "The associated response documents do not match the immutable mailbox originals.")
     sources = [Source(doc.id, doc.original_filename, doc.sha256, FORMATS.get(PurePath(doc.original_filename).suffix.lower(), "other"),
-                      doc.size_bytes) for doc in handoff.documents]
+                      doc.size_bytes, doc.role) for doc in handoff.documents]
     if message.body.strip():
         body = message.body.encode("utf-8")
         sources.insert(0, Source(message.id, "Original email body", sha256(body).hexdigest(), "email_body",
-                                 len(body), body, message.source_message_id or str(message.id)))
+                                 len(body), "email_body", body, message.source_message_id or str(message.id)))
     return handoff, sources
 
 
@@ -192,7 +196,42 @@ def _activity(run: ExtractionRun, detail: ExtractionSourceRun) -> ExtractionActi
 def _preview(run: ExtractionRun, detail: ExtractionSourceRun) -> ExtractionPreview:
     parsed = json.loads(detail.parsed_json) if detail.parsed_json else {}
     return ExtractionPreview(run_id=run.id, extraction=DocumentExtraction.model_validate_json(detail.extraction_json) if detail.extraction_json else None,
-        evidence=json.loads(detail.evidence_json), issues=json.loads(detail.issues_json), pdf_pages=parsed.get("pdf_pages", []))
+        evidence=json.loads(detail.evidence_json), issues=json.loads(detail.issues_json), pdf_pages=parsed.get("pdf_pages", []),
+        image_metadata=parsed.get("image_metadata", []))
+
+
+def _cross_document_variances(sources: list[SourceActivity]) -> list[dict]:
+    observations: dict[str, list[dict]] = {}
+    shared_terms = {"payment", "freight_status", "freight_amount", "taxes_and_duties", "delivery",
+                    "delivery_locations", "validity", "warranty_or_replacement"}
+    for source in sources:
+        extraction = source.preview.extraction if source.preview else None
+        if not extraction:
+            continue
+        terms = extraction.commercial_terms
+        if terms:
+            for field in shared_terms:
+                fact = getattr(terms, field)
+                if fact and fact.status in {"stated", "conflicting"} and fact.raw_value:
+                    observations.setdefault(f"commercial_terms.{field}", []).append({
+                        "source_id": str(source.id), "source_name": source.name, "value": fact.raw_value})
+        for line in extraction.lines:
+            identity = next((fact for fact in (line.supplier_item_code, line.referenced_buyer_sku)
+                             if fact and fact.status == "stated" and fact.raw_value), None)
+            if not identity or identity.status != "stated" or not identity.raw_value:
+                continue
+            for field in ("quoted_price", "original_currency", "original_pricing_unit", "pricing_basis_quantity", "pricing_basis_unit"):
+                fact = getattr(line, field)
+                if fact and fact.status in {"stated", "conflicting"} and fact.raw_value:
+                    observations.setdefault(f"line.{identity.raw_value}.{field}", []).append({
+                        "source_id": str(source.id), "source_name": source.name, "value": fact.raw_value})
+    differences = []
+    for field, rows in observations.items():
+        distinct = {" ".join(row["value"].casefold().split()) for row in rows}
+        if len(rows) > 1 and len(distinct) > 1:
+            differences.append({"field": field, "status": "review_required", "observations": rows,
+                "message": "Source documents contain different stated values. Applicability and precedence are unresolved."})
+    return differences
 
 
 @router.get("/{event_id}/responses/{response_id}/extraction", response_model=ResponseActivity)
@@ -211,12 +250,12 @@ def extraction_activity(event_id: UUID, response_id: UUID, request: Request):
             if not preview and attempts and attempts[0][0].status == "failed":
                 preview = attempts[0]
             activity.append(SourceActivity(id=source.id, name=source.name, sha256=source.sha256,
-                physical_format=source.physical_format, supported=source.physical_format in SUPPORTED_FORMATS,
+                physical_format=source.physical_format, role=source.role, supported=source.physical_format in SUPPORTED_FORMATS,
                 status=attempts[0][0].status if attempts else "received", history=[_activity(*row) for row in attempts[:15]],
                 preview=_preview(*preview) if preview else None))
         result = ResponseActivity(response_id=handoff.response_id, event_id=event_id, supplier_id=handoff.supplier_id,
             version_id=handoff.version_id, version_number=handoff.version_number, revision=handoff.revision,
-            status=status, sources=activity)
+            status=status, sources=activity, cross_document_variances=_cross_document_variances(activity))
         if recovered:
             session.commit()
         return result
@@ -243,6 +282,8 @@ def queue_extraction(event_id: UUID, response_id: UUID, payload: StartExtraction
         for source in selected:
             parser, prompt = ((EXCEL_PARSER_VERSION, EXCEL_PROMPT_VERSION) if source.physical_format == "xlsx" else
                               (PDF_PARSER_VERSION, PDF_PROMPT_VERSION) if source.physical_format == "pdf" else
+                              ("docx.2", DOCX_PROMPT_VERSION) if source.physical_format == "docx" else
+                              ("image.2", IMAGE_PROMPT_VERSION) if source.physical_format in {"jpeg", "png"} else
                               (PARSER_VERSION, PROMPT_VERSION))
             config = sha256(json.dumps([model, SCHEMA_VERSION, prompt, parser]).encode()).hexdigest()
             history = existing.get(source.id, [])
@@ -303,11 +344,25 @@ def _run_job(engine, settings: Settings, event_id: UUID, response_id: UUID, run_
         handoff, sources = _response_sources(session, event_id, response_id)
         source = next((source for source in sources if source.id == detail.source_id and source.sha256 == detail.source_sha256), None)
         rfx_context = {}
-        if source and source.physical_format in {"xlsx", "pdf"}:
+        email_context = {}
+        if source:
             version = session.get(RFxVersion, handoff.version_id)
-            rfx_context = {"reference": str(event_id), "version": handoff.version_number, "category": version.snapshot_category,
-                           "requested_items": [{"code": line.line_code, "description": line.description[:180]}
-                                               for line in version_lines(session, version.id)[:120]]}
+            event = session.get(SourcingEvent, event_id)
+            rfx_context = {"reference": str(event_id), "version": handoff.version_number,
+                "category": version.snapshot_category, "title": event.title[:200],
+                "document_role": source.role,
+                "requested_items": [{"code": line.line_code, "description": line.description[:180]}
+                                    for line in version_lines(session, version.id)[:120]],
+                "published_questionnaire": [{"code": question.question_code, "question": question.prompt[:300],
+                    "mandatory": question.mandatory, "evidence_required": question.evidence_required}
+                    for question in version_questions(session, version.id)[:80]]}
+            message = session.exec(select(MailboxMessage).where(MailboxMessage.submission_id == response_id)).one()
+            documents = list(session.exec(select(MailboxDocument).where(MailboxDocument.message_id == message.id)))
+            email_context = {"message_id": message.source_message_id or str(message.id), "sender": message.sender,
+                "recipient": message.recipient, "subject": message.subject, "received_at": message.created_at.isoformat(),
+                "response_revision": handoff.revision, "supersedes_response_id": str(handoff.supersedes_response_id) if handoff.supersedes_response_id else None,
+                "attachments": [{"document_id": str(doc.id), "filename": doc.original_filename,
+                    "sha256": doc.sha256, "role": doc.role} for doc in documents]}
         run.status, run.started_at = "processing", utc_now()
         _update_submission(session, response_id, sources)
         session.commit()
@@ -330,9 +385,20 @@ def _run_job(engine, settings: Settings, event_id: UUID, response_id: UUID, run_
         elif source.physical_format == "pdf":
             answer = provider.extract_pdf(parsed, content, rfx_context,
                                           lambda completed, total: _update_progress(engine, run_id, owner, completed, total))
+        elif source.physical_format == "docx":
+            answer = provider.extract_docx(parsed, {"issued_rfx": rfx_context, "response_email": email_context,
+                "document_filename": source.name, "document_role": source.role},
+                lambda completed, total: _update_progress(engine, run_id, owner, completed, total))
+        elif source.physical_format in {"jpeg", "png"}:
+            answer = provider.extract_image(parsed, content, {"issued_rfx": rfx_context, "response_email": email_context,
+                "document_role": source.role})
         else:
-            answer = provider.extract(parsed)
+            answer = provider.extract_contextual(parsed, {"issued_rfx": rfx_context,
+                "response_email": email_context if source.physical_format == "email_body" else None,
+                "document_filename": source.name, "document_role": source.role})
         extracted, actual_model, attempts = answer.data, answer.model, answer.attempts
+        enforce_source_backed_line_identity(parsed, extracted)
+        enforce_document_role(source.role, extracted)
         evidence, issues = check_evidence(str(source.id), parsed, extracted)
     except HTTPException as error:
         category, diagnostic = "source_unavailable", str(error.detail)

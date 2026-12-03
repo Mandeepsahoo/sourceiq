@@ -1,6 +1,6 @@
 # SourceIQ — Engineering Handover
 
-The original [Aerchain assignment](./docs/ASSIGNMENT.md) remains the product source of truth. On 2 December 2026 the Product Manager accepted Phase 5 functional progression. The [current engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) supersedes results from the initial handover. The [proposed Phase 6 plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md) awaits explicit approval.
+The original [Aerchain assignment](./docs/ASSIGNMENT.md) remains the product source of truth. Phase 5 received Product Manager UAT acceptance and Phase 6 distribution/intake is implemented. Phase 7A–7G extraction is implemented in the working tree but is **not release-accepted**; see the [Phase 7 exit report](./docs/PHASE_7_EXIT_REPORT.md) and [live evaluation](./docs/qa/phase-7/AI_EXTRACTION_EVALUATION_REPORT.md). Phase 8 has not started. The [Phase 5 checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) remains the Golden RFQ reference.
 
 ## 1. Project overview and objectives
 
@@ -47,19 +47,18 @@ Core backend files: `backend/app/main.py`, `models.py`, `database.py`, `config.p
 
 ## 4. Roadmap and phase-wise progress
 
-Use the current phase definitions at the top of [the build plan](./docs/BUILD_PLAN.md). The original roadmap table below is retained as historical context.
+Use the current delivery status in [the build plan](./docs/BUILD_PLAN.md). Original assignment roadmap numbering overlaps the later delivery-phase labels; the table below is updated to distinguish what is complete.
 
 | Build-plan phase | Scope | Verified status |
 |---|---|---|
-| Phase 0 | Product decisions and repository foundation | Foundation and documentation exist. Product decisions are still open, so the exit gate is not fully met. |
-| Phase 1 | Conversational RFx drafting | Implemented and tested; live Responses API workflow also exercised. |
-| Phase 2 | One supplier, one format, real extraction | Not implemented. |
-| Phase 3 | Bid comparison and deterministic normalization | Not implemented. |
-| Phase 4 | Five suppliers, all formats, questionnaires and evidence | Fixture groundwork exists; runtime processing is not implemented. |
-| Phase 5 | Conversational analyst and award scenarios | Not implemented. |
-| Phase 6 | Exports, hardening, demo readiness | Not started; do not begin without an explicit request/approval. |
+| Delivery increment | Current status |
+|---|---|
+| Application foundation and buyer RFx drafting | Implemented; Phase 5 UAT accepted. |
+| Supplier distribution and response intake | Implemented; simulated distribution and immutable raw intake. |
+| Phase 7A–7G document intelligence | Adapters and review UI implemented; **NO-GO** pending final live provider replay, evidence remediation and browser UAT. |
+| Phase 8 comparison/normalization/analyst/award | Not started. |
 
-The current Phase 5 delivers the buyer RFx co-pilot. Current Phase 6 covers RFx distribution and supplier response management. The generated supplier fixtures and model stubs provide a starting point for Phase 6. Runtime supplier intake, extraction, comparison and awards remain pending.
+The current Phase 5 delivers the buyer RFx co-pilot. Current Phase 6 covers RFx distribution and supplier response management. Phase 7 uses real OpenAI extraction for XLSX, PDF, DOCX, images, captured email and text, with persistent source runs and review evidence. Comparison and sourcing decisions remain pending Phase 8.
 
 ## 5. Completed and verified functionality
 
@@ -70,17 +69,22 @@ The current Phase 5 delivers the buyer RFx co-pilot. Current Phase 6 covers RFx 
 - Buyer-provided vs proposed-assumption provenance, approval workflow, required-field blockers, explicit publish confirmation, and versioned RFx snapshot.
 - `.xlsx` import keeps unknown values unknown and now validates that the number of mapped rows equals the number of non-empty data rows.
 - Reproducible fictional buyer/supplier demo fixture generation. Live seed contains buyer requirements, vendor master profiles, questionnaire definitions, and historical records—not extracted supplier quotes, questionnaire answers, or award results.
+- Source-backed supplier extraction with strict structured output, field evidence, raw model attempts, immutable source files, and explicit review issues. Extraction results persist only after processing and are not seeded.
 - Datetime fix described in §7.
 
 The live co-pilot and spreadsheet import require a valid configured API credential and accessible model. Tests use isolated fakes for deterministic unit/API coverage; those fakes are not the runtime assistant.
 
 ## 6. Pending functionality
 
-No supplier-response extraction or sourcing-analysis capability is complete. Pending work includes:
+Phase 7 extraction is present but its release gate is not accepted. Remaining Phase 7 work includes the corrective actions in [the exit report](./docs/PHASE_7_EXIT_REPORT.md):
 
-- Supplier invitation/submission intake and safe original-file storage.
-- Real extraction for Excel, PDF, Word, image, and email, including questionnaire responses and supporting documents.
-- Evidence citations, extraction review/correction, revisions, and qualification decisions.
+- Complete a final five-supplier real API replay after provider rate limits reset; validate rate-limit retry with a live call.
+- Resolve/review the missing and ambiguous image rows and invalid source citations.
+- Run browser UAT against the frontend on port 5174.
+
+Future Phase 8 work includes:
+
+- Persisted buyer acceptance/correction of extraction values, revisions and qualification decisions.
 - Matching supplier lines to RFx lines; unit/currency/discount/freight normalization.
 - 30-line/five-vendor comparison and deterministic totals.
 - Real conversational analyst tools scoped to accepted event data.
@@ -139,7 +143,7 @@ README requires Windows PowerShell, Node.js 20.19+ or 22.12+, and Python 3.11+ 6
 - **Phase terminology conflict:** see §4. Align handover/roadmap wording when editing related docs.
 - **Product choices remain open:** FX rate/source/date, comparison basis (pre-tax vs landed), mandatory qualification evidence/rules, award objective/constraints, and simulated vs real RFx distribution. See “Decisions requiring product-owner review” in `docs/PRD.md`.
 - **Prototype limitations:** local, single-workspace setup; no production authentication/authorization or multi-tenancy; no real SMTP/enterprise integrations; no production hosting or security boundary.
-- **Coverage limitations:** no dedicated frontend test runner; live-model checks are narrow and network/account-dependent; no extraction, comparison, analyst, award, or export accuracy evidence.
+- **Coverage limitations:** no dedicated frontend test runner; live-model checks are network/account-dependent. Phase 7 has live evidence and a separate evaluation report, but the latest final replay was throttled and browser UAT remains outstanding. Comparison, analyst, award, and export accuracy are not implemented.
 - SQLite persistence is local-file based. Keep the existing database; `reset_demo --confirm` is destructive and must not be used on user data.
 
 ## 11. Product and architectural decisions to preserve
@@ -228,7 +232,7 @@ FastAPI routes currently present:
 - `POST /api/rfx/conversations/{conversation_id}/import` — `.xlsx` requirement import via real AI.
 - `POST /api/rfx/conversations/{conversation_id}/publish` — buyer-confirmed, validated version snapshot.
 
-The typed frontend client is `frontend/src/lib/api.ts`; Vite forwards `/api` to FastAPI. No supplier submission, quote extraction, comparison, analyst, award, or export endpoints exist yet.
+The typed frontend clients are `frontend/src/lib/api.ts` and `frontend/src/lib/distribution-api.ts`; Vite forwards `/api` to FastAPI. Phase 6 distribution/intake and Phase 7 extraction routes are implemented. Comparison, analyst, award and export endpoints are not implemented.
 
 ## 16. Phase-wise acceptance criteria
 
@@ -246,9 +250,9 @@ The datetime repair's test gate is separately verified: date-only `2026-12-10`; 
 
 ## 17. Next immediate tasks
 
-1. Review the current [Phase 5 checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) and the Golden RFQ reconciliation before approving any edits or dispatch.
-2. Obtain explicit approval for the [Phase 6 implementation plan](./docs/PHASE_6_IMPLEMENTATION_PLAN.md). Apply one tested slice at a time once approved.
-3. Preserve the original Golden RFQ, the SQLite backup, and the supplier originals. Keep ground truth test-only for later extraction and normalization work.
+1. Complete the Phase 7 release actions in [PHASE_7_EXIT_REPORT.md](./docs/PHASE_7_EXIT_REPORT.md): successful live retry after rate limiting, evidence/image review, and browser UAT on port 5174.
+2. Preserve the Golden RFQ, existing SQLite database, supplier originals and test-only ground truth. Do not begin Phase 8 until Phase 7 is explicitly accepted.
+3. Keep any comparison or award workflow on accepted buyer-reviewed data only; do not treat Phase 7 extraction candidates as accepted values.
 
 ## 18. Relevant documentation
 
@@ -263,6 +267,9 @@ The datetime repair's test gate is separately verified: date-only `2026-12-10`; 
 - UX guidance: [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)
 - Acceptance and regression tests: [docs/TEST_PLAN.md](./docs/TEST_PLAN.md)
 - Milestones: [docs/BUILD_PLAN.md](./docs/BUILD_PLAN.md)
+- Phase 7 exit status: [docs/PHASE_7_EXIT_REPORT.md](./docs/PHASE_7_EXIT_REPORT.md)
+- Phase 7 evaluation: [docs/qa/phase-7/AI_EXTRACTION_EVALUATION_REPORT.md](./docs/qa/phase-7/AI_EXTRACTION_EVALUATION_REPORT.md)
+- Phase 7D/7E/7F/7G reports: [7D](./docs/PHASE_7D_IMPLEMENTATION_REPORT.md), [7E](./docs/PHASE_7E_IMPLEMENTATION_REPORT.md), [7F](./docs/PHASE_7F_IMPLEMENTATION_REPORT.md), [7G](./docs/PHASE_7G_IMPLEMENTATION_REPORT.md)
 - Setup and demo runbook: [README.md](./README.md)
 - Permanent repository rules: [AGENTS.md](./AGENTS.md)
 
@@ -272,7 +279,7 @@ The datetime repair's test gate is separately verified: date-only `2026-12-10`; 
 - OpenAI access, model permissions, network, and billing are external prerequisites for live AI turns/imports. The key must remain server-only.
 - A date-only response deadline's 17:00 local time is a proposal requiring buyer confirmation, not a buyer-provided time.
 - SQLite's datetime storage does not preserve timezone metadata; application hydration interprets stored naive timestamp strings as UTC.
-- Synthetic quote documents and ground truth exist for future tests but are not parsed or used to pre-populate runtime quotation answers.
+- Synthetic quote documents are processed only when a supplier response is explicitly processed. Ground truth remains under backend tests and is not passed to runtime extraction.
 - Existing product decisions about FX, commercial comparison basis, qualification, award objective, and distribution remain unresolved.
 
 ## 20. Handover safety

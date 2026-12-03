@@ -36,11 +36,11 @@ export function SupplierInboxPage() {
   return <div className="space-y-5">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div><h1 className="text-2xl font-bold tracking-tight text-slate-900">Supplier responses</h1><p className="mt-1 text-sm text-slate-500">Incoming messages and original documents across sourcing events.</p></div>
-      <Button variant="outline" onClick={() => void openDemo()} disabled={opening}><Inbox size={16} /> Open seeded demo RFx</Button>
+      <Button variant="outline" onClick={() => void openDemo()} disabled={opening}><Inbox size={16} /> Open seeded demo draft</Button>
     </div>
     {error && <MailNotice text={error} error />}
     {page ? <>
-      <MessageTable messages={page.messages} empty="No supplier responses yet. Open a published RFx to record a response or run the seeded demo." />
+      <MessageTable messages={page.messages} empty="No supplier responses yet. The seeded demo opens as a draft: set and save a response deadline in Scope, then review and publish it. Next choose Distribute RFx, preview and confirm simulated invitations, and select Simulate all five responses." />
       {page.total > 0 && <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
         <span>{offset + 1}–{Math.min(offset + PAGE_SIZE, page.total)} of {page.total} responses</span>
         <div className="flex gap-2"><Button size="sm" variant="outline" disabled={!offset} onClick={() => setOffset(offset - PAGE_SIZE)}>Previous</Button><Button size="sm" variant="outline" disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>Next</Button></div>

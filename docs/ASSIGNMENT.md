@@ -1,9 +1,13 @@
 SourceIQ — Kill the Quote Spreadsheet
 Aerchain | Product Management Take-Home Assignment
-Document purpose: Product brief, implementation contract and demo acceptance criteria
-Status: Proposed prototype specification; not a claim of implemented functionality
+Document purpose: Master product requirements, implementation contract and demo acceptance criteria
+Status: Requirements and product contract. This document does not assert that any requirement is implemented or accepted; see [PROGRESS.md](PROGRESS.md) for delivery and verification status and [DECISIONS.md](DECISIONS.md) for recorded product and technical decisions.
 Source: Aerchain, Kill the Quote Spreadsheet, two-page confidential assignment brief (included with the assignment).
 Build the system that drafts an RFx, reads whatever vendors send back, and lets a buyer interrogate the result in plain language.
+
+## How to use this document
+
+Section 3 records the original Aerchain requirements. The remaining sections translate those requirements into proposed product behavior, acceptance criteria, implementation choices and evaluation gates. Proposed behavior is not evidence of delivery. A requirement is complete only when the corresponding implementation and verification are documented in [PROGRESS.md](PROGRESS.md) and supported by the linked test or UAT evidence.
 
 1. Problem statement
 A category buyer needs to procure 30 line items from five competing vendors. The buyer drafts an RFx, distributes it, and receives responses in inconsistent formats, currencies, units of measure and levels of completeness. Commercial terms may be hidden in footnotes, paragraphs, photographs or informal emails.

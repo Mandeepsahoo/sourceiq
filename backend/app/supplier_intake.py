@@ -72,6 +72,7 @@ class ExtractionDocument(BaseModel):
     media_type: str
     size_bytes: int
     sha256: str
+    role: str
 
 
 class ExtractionResponse(BaseModel):
@@ -260,4 +261,4 @@ def extraction_handoff(session: Session, event: SourcingEvent, response_id: UUID
                               supersedes_response_id=submission.supersedes_submission_id,
                               documents=[ExtractionDocument(id=attachment.id, original_filename=attachment.original_filename,
                                   storage_key=attachment.storage_path, media_type=attachment.media_type,
-                                  size_bytes=attachment.size_bytes, sha256=attachment.sha256) for attachment in attachments])
+                                  size_bytes=attachment.size_bytes, sha256=attachment.sha256, role=attachment.role) for attachment in attachments])

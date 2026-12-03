@@ -478,6 +478,22 @@ def _database_error_code(error: SQLAlchemyError) -> str:
     return str(code)[:80] if code else "unavailable"
 
 
+def _openai_failure_message(error: APIStatusError | APIConnectionError) -> str:
+    """Give buyers actionable, accurate feedback without exposing provider details."""
+    if isinstance(error, APIStatusError) and error.status_code == 429:
+        provider_code = getattr(error, "code", None)
+        if provider_code in {"insufficient_quota", "billing_hard_limit_reached", "credit_balance_exhausted"}:
+            return (
+                "The OpenAI project has no available API quota. Your message is saved. "
+                "Restore API credits or adjust the project's billing limit, then retry the saved message."
+            )
+        return (
+            "The OpenAI project is temporarily rate-limiting requests. Your message is saved. "
+            "Wait briefly, then retry the saved message. If it continues, check the project's rate limits."
+        )
+    return "The AI service could not complete this turn. Your message is saved. Retry the saved message."
+
+
 def _commit_or_raise(
     session: Session, stage: str, conversation_id: UUID | None = None
 ) -> None:
@@ -1230,7 +1246,7 @@ def _call_model(
         if not pending and not rejected:
             raise HTTPException(
                 status_code=502,
-                detail="The AI service could not complete this turn. Your message is saved. Retry the saved message.",
+                detail=_openai_failure_message(error),
             ) from error
         response = None
         reply_failure = "The AI service could not finish after processing the draft changes."

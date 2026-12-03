@@ -1,4 +1,4 @@
-import { ArrowLeft, FileText, Inbox, Mail, MailPlus, Send, Users } from "lucide-react";
+import { ArrowLeft, FileText, Inbox, Mail, MailPlus, Scale, Send, Users } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -6,11 +6,13 @@ import { Card } from "@/components/ui/card";
 import { fieldClass, MailBadge, MailNotice, messageUrl, MessageTable, statusLabel, timeLabel } from "@/components/supplier-mailbox";
 import { distributionApi, type DistributionWorkspace, type Invitation, type Preview, type Supplier, type VersionList } from "@/lib/distribution-api";
 import { cn } from "@/lib/cn";
+import { ComparisonWorkspace } from "@/components/comparison-workspace";
 
 const views = [
   { id: "invitations", title: "Invitations", icon: Users },
   { id: "outbox", title: "Outbox", icon: Send },
   { id: "inbox", title: "Responses", icon: Inbox },
+  { id: "comparison", title: "Comparison", icon: Scale },
   { id: "snapshot", title: "Published RFx", icon: FileText },
 ] as const;
 
@@ -175,9 +177,9 @@ export function RfxDistributionPage() {
 
         <Card className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Supplier tracking</h2>
-            {!workspace.fixture_issue && <Button variant="outline" size="sm" disabled={working || workspace.invitations.filter((invitation) => invitation.can_simulate).length < 5} onClick={() => simulate()}>Simulate all five responses</Button>}
+            <Button variant="outline" size="sm" disabled={working || workspace.invitations.filter((invitation) => invitation.can_simulate).length < 5} onClick={() => simulate()}>Simulate all five responses</Button>
           </div>
-          {workspace.fixture_issue && <p className="mt-2 text-sm text-slate-500">{workspace.fixture_issue}</p>}
+          {workspace.fixture_issue && <p role="note" className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Synthetic demo data:</strong> {workspace.fixture_issue}</p>}
           {!workspace.invitations.length ? <p className="mt-3 text-sm text-slate-500">No simulated invitations for this issued version.</p> : <ul className="mt-4 divide-y divide-slate-100">
             {workspace.invitations.map((invitation) => <li key={invitation.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
               <div className="min-w-44 grow"><div className="font-semibold text-slate-800">{invitation.supplier}</div><div className="text-xs text-slate-500">{invitation.response_count} responses · {timeLabel(invitation.simulated_sent_at)}</div></div>
@@ -188,13 +190,14 @@ export function RfxDistributionPage() {
                 <option value="awaiting_response">Awaiting response</option><option value="acknowledged">Acknowledged</option><option value="declined">Declined</option>
               </select>}
               {invitation.outbox_id && <Link className="text-xs font-semibold text-indigo-700 hover:underline" to={messageUrl(eventId, invitation.outbox_id)}>View invitation</Link>}
-              {!workspace.fixture_issue && invitation.can_simulate && <Button size="sm" variant="outline" disabled={working} onClick={() => simulate(invitation.vendor_id)}>Simulate reply<span className="sr-only"> from {invitation.supplier}</span></Button>}
+              {invitation.can_simulate && <Button size="sm" variant="outline" disabled={working} onClick={() => simulate(invitation.vendor_id)}>Simulate reply<span className="sr-only"> from {invitation.supplier}</span></Button>}
             </li>)}
           </ul>}
         </Card>
       </div>}
       {activeView === "outbox" && <MessageTable messages={workspace.messages.filter((message) => message.direction === "outbound")} empty="The simulated outbox is empty for this version." />}
       {activeView === "inbox" && <MessageTable messages={workspace.messages.filter((message) => message.direction === "inbound")} empty="No supplier replies have arrived for this version." />}
+      {activeView === "comparison" && <ComparisonWorkspace eventId={eventId} versionId={versionId} />}
       {activeView === "snapshot" && <div className="space-y-4">
         <Card className="space-y-4 p-5">
           <div className="flex flex-wrap justify-between gap-3"><h2 className="font-semibold">Published requirements</h2><span className="text-xs text-slate-500">Issued {timeLabel(requirements.published_at)}</span></div>

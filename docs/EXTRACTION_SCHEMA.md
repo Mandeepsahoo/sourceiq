@@ -1,6 +1,6 @@
 # SourceIQ common extraction schema
 
-Schema `7c.1` extends the Phase 7A/7B structure for supplier observations from one immutable document or captured email body. The Python types in [`extraction_schema.py`](../backend/app/extraction_schema.py) define the API contract sent to OpenAI and the structure validated before persistence. Older run snapshots remain readable.
+Schema `7g.1` extends the Phase 7A/7B/7C structure for supplier observations from one immutable document or captured email body. The Python types in [`extraction_schema.py`](../backend/app/extraction_schema.py) define the API contract sent to OpenAI and the structure validated before persistence. Older run snapshots remain readable.
 
 ## Extraction context
 
@@ -11,7 +11,9 @@ Schema `7c.1` extends the Phase 7A/7B structure for supplier observations from o
 | Source | Original document ID or mailbox message ID for its captured body, SHA-256, physical format, parsed segments and exact locations |
 | Classification | One or more business purposes, including `unknown`. Categories cover quotations and revisions, questionnaire responses, certificates, terms, proposals, datasheets and other supporting documents. |
 
-Physical classification recognizes XLSX, CSV, PDF, DOCX, JPEG, PNG, captured email body, TXT and other formats. Bounded UTF-8 text, the captured email body, XLSX and PDF have extraction adapters. An EML attachment and its captured body remain distinct records. The app processes the captured body without interpreting the MIME envelope a second time.
+Physical classification recognizes XLSX, CSV, PDF, DOCX, JPEG, PNG, captured email body, TXT and other formats. Bounded UTF-8 text, the captured email body, XLSX, PDF, DOCX, JPEG and PNG have extraction adapters. An EML attachment and its captured body remain distinct records; the captured body is extracted using envelope metadata from intake. A standalone `.eml` attachment is not parsed again as MIME.
+
+Source role is retained from intake metadata and included in response activity. It is distinct from physical format and model-classified business purpose. Only a source explicitly classified as a supplier questionnaire or captured email may establish questionnaire answers; other role outputs are withheld from that section with a visible issue. The original bytes and raw model attempt remain available for reclassification and reprocessing.
 
 ## Observation groups
 
@@ -35,7 +37,9 @@ The location type supports text line, worksheet, cell address and source range, 
 
 PDF parsing emits original page numbers, text-block or table-cell IDs and PyMuPDF bounding boxes only when the library establishes them. Field evidence records the immutable document ID, literal source excerpt, extraction method and citation status. A checked PDF citation requires the excerpt and stated value to match the parsed source, including line wraps. A visual-only page has an image and page reference, but no verified text excerpt or bounding box; its observations stay review required. Persisted page coverage distinguishes processed, visual review, partial and failed pages. The PDF page preview is a bounded server-rendered PNG; the original remains downloadable.
 
-The inbox shows AI extraction, checked evidence, review issues and pending buyer verification separately. Phase 7A creates no buyer-approved observations, final SKU mapping, normalized costs, qualified suppliers or award decisions. Later adapters and reconciliation can link multiple passages and separate observations from different documents without overwriting source runs.
+The inbox shows AI extraction, checked evidence, review issues and pending buyer verification separately. DOCX citations resolve to paragraph/table cell coordinates and heading context. Image-only evidence carries an image region but remains unavailable for text verification; candidate values therefore require visual buyer review. Captured email line recovery is bounded to four focused batches of four candidate rows and requires same-segment evidence for item identity and price. Group pricing, prior-period references and amendments have separate observation types and do not change current line prices.
+
+Phase 7 creates no buyer-approved observations, final SKU mapping, normalized costs, qualified suppliers or award decisions. Cross-document differences are observations marked review required, not a precedence decision. Reprocessing creates another source-run revision and does not overwrite the prior result.
 
 ## Storage and API
 

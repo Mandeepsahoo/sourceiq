@@ -1,6 +1,6 @@
 # SourceIQ Data Model
 
-**Status:** The logical schema is implemented in SQLModel. Buyer-created conversations and RFx drafts persist in SQLite. The synthetic demo seed still populates only buyer requirements, vendors, questionnaire definitions, and historical spend; supplier-response and analysis tables remain empty in the pre-response database.
+**Status:** SQLModel persists buyer RFx state, simulated supplier responses, original document metadata, extraction runs, parsed sources, typed candidate observations, evidence, raw provider attempts, Phase 8A mapping suggestions/buyer decisions, append-only Phase 8B normalization snapshots, Phase 8C buyer corrections and MOQ applications, Phase 8D qualification snapshots, Phase 9 comparison snapshots, and Phase 11 site quantity splits in SQLite. Raw extraction remains separate from buyer-confirmed mapping and calculated values.
 **Database:** SQLite through SQLModel. See [ARCHITECTURE.md](./ARCHITECTURE.md) and [BUSINESS_RULES.md](./BUSINESS_RULES.md).
 
 ## 1. Design principles
@@ -26,12 +26,18 @@ RFQVersion ──< Submission >── Vendor
                  ├─< ExtractionRun ──< ExtractedQuoteLine ──< QuoteTerm
                  │                    ├─< QuestionnaireResponse
                  │                    └─< ReviewIssue
+                    ├─< ExtractionSourceRun ──< QuoteLineMapping ──< QuoteLineMappingDecision
+                    │                                  ├─< QuoteNormalizationSnapshot
+                    │                                  └─< SupplierDeliveryCoverageDecision
+                    │
+                    └─< ComparisonSnapshot (pins published warehouse percentages)
                  └─< AuditEvent
 
 ExtractedQuoteLine ──< NormalizedQuoteLine >── RFQLine
 QuestionnaireResponse ──> QualificationDecision
 
 RFQVersion ──< AnalysisRun ──< AwardScenario ──< Allocation
+                                              └─< AllocationSiteQuantity
 ```
 
 `<` means “one record can have many of these.” Exact SQLModel class names and whether some records share a table are implementation choices, provided the behavior and history are preserved.
@@ -125,7 +131,17 @@ One processing attempt against a specific submission revision:
 
 An unsuccessful run remains visible and does not erase earlier evidence. Phase 7A reuses `ExtractionRun` and adds one `ExtractionSourceRun` row per document or captured email-body attempt. The added table stores source and configuration hashes, lease owner, predecessor run, parsed content, raw provider attempts, validated observations, issues, and field-level evidence. The published version and supplier follow from `Submission`. The source ID resolves to the original mailbox document or message. The SQLite active-run index prevents multiple active attempts for the same response source and configuration. Existing data and extraction run columns stay intact.
 
+`Attachment.role` retains the intake classification used for contextual validation. It is passed through the Phase 6 extraction handoff and exposed in response activity. Captured email bodies are separate mailbox-message sources from any attached `.eml`. Schema and persistence changes for Phase 7 are additive; no runtime database reset or ground-truth table is introduced.
+
 Phase 7A keeps the typed observations in a per-source snapshot. The downstream `ExtractedQuoteLine`, `QuoteTerm`, normalization and decision tables retain their separate roles and are not populated by the foundation. See the [common extraction schema](EXTRACTION_SCHEMA.md).
+
+### Phase 8A mapping decisions
+
+`QuoteLineMapping` is keyed by immutable source-run ID and source line index with a source-line fingerprint. It stores deterministic suggestions, candidate rationale and review status without changing raw observations. Buyer confirm/reject actions append `QuoteLineMappingDecision` and an `AuditEvent`; only `buyer_confirmed` represents a buyer-accepted mapping. A source revision or reprocess gets a new source-run ID and cannot overwrite earlier mapping decisions.
+
+### Phase 8B normalization snapshots
+
+`QuoteNormalizationSnapshot` stores the exact raw candidate inputs, buyer mapping ID, explicit FX assumption (including date and reason), deterministic result, blockers, exclusions, and calculation version. Snapshots are append-only and deduplicated by source run, source line and complete input fingerprint. A blocked result is retained for review; it is never converted to zero. `QuoteTermNormalizationApplication` links a checked, unconditional line percentage discount to its decision. `QuoteLineFreightApplication` links an exact source-stated per-unit freight amount, currency and buyer-line UOM to an accepted term decision; normalization converts it using the quote's FX assumption and reports it separately from material cost. It does not yet feed award selection. `QuoteLineMoqApplication` links an accepted, evidence-checked line MOQ to its decision and records the source-matched quantity and buyer-line UOM. MOQ does not change price normalization; comparison evaluates it against requested quantity and makes unresolved/excessive MOQ ineligible. Fixed/vendor/location freight, unsupported discounts and taxes remain excluded.
 
 ### ExtractedQuoteLine
 
@@ -143,6 +159,8 @@ An absent quote line is represented by no quote candidate plus a coverage status
 ### QuoteTerm
 
 Represents a commercial condition with its original wording, interpreted type/value, scope, applicability conditions, source reference, and review state. Examples include discount, freight, tax, MOQ, validity, lead time, and payment terms. Do not force prose into a numeric field if the meaning is unclear.
+
+`QuoteTermReviewDecision` records append-only buyer accept/reject/defer history. The linked application tables store only explicit typed effects: `QuoteTermNormalizationApplication` for line percentage discounts, `QuoteLineFreightApplication` for per-unit line freight, and `QuoteLineMoqApplication` for a validated procurement constraint that gates eligibility. Arbitrary prose is never interpreted as a formula or eligibility value.
 
 ### NormalizedQuoteLine and Conversion
 
@@ -172,6 +190,12 @@ Raw quote data remains unchanged if the FX assumption or conversion changes. Rec
 `AwardScenario` stores objective, constraints, eligibility policy, calculation version, completeness, totals, and approval state.
 
 `Allocation` links an award scenario to a requested RFQ line, vendor, accepted quote, quantity, calculated cost, and evidence reference. Unawarded lines must be represented explicitly in the scenario result.
+
+`ComparisonSnapshot` also pins the published `DeliveryAllocation` percentages, which are included in its fingerprint and used as the sole input to downstream site quantity splitting.
+
+`AllocationSiteQuantity` stores the deterministic split of a proposed SKU quantity across the published RFx delivery allocations. It is keyed to the proposal allocation, enforces one row per location, stores the exact percentage and reconciled quantity, and marks supplier site coverage separately as `not_assessed`. A proposal with location splits cannot be complete or approved until supplier coverage is assessed; the RFx quantity split alone is not evidence of supplier capability.
+
+`SupplierDeliveryCoverageDecision` stores an append-only buyer decision for one location, submission revision and extraction run. A positive or negative decision requires checked `commercial_terms.delivery_locations` text that names the RFx site and passes a conservative local wording check. Conflicting decisions from active source documents remain `review_required`; only the latest decision per source run is effective. Comparison snapshots pin coverage status, source wording, decision ID and source-run reference.
 
 ## 3.1 Seeded synthetic event
 

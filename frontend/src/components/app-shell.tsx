@@ -22,10 +22,10 @@ const mainNavigation = [
   { label: "Supplier responses", to: "/responses", icon: Files },
 ];
 
-const futureNavigation = [
-  { label: "Compare bids", icon: ChartNoAxesCombined },
-  { label: "Analyst", icon: Sparkles },
-  { label: "Award scenarios", icon: ShieldCheck },
+const workflowNavigation = [
+  { label: "Compare bids", to: "/workflow/comparison", icon: ChartNoAxesCombined },
+  { label: "Analyst", to: "/workflow/analyst", icon: Sparkles },
+  { label: "Award scenarios", to: "/workflow/awards", icon: ShieldCheck },
 ];
 
 function ConnectionStatus() {
@@ -58,7 +58,8 @@ function ConnectionStatus() {
 
 export function AppShell() {
   const location = useLocation();
-  const pageTitle = location.pathname.includes("/distribution") ? "RFx distribution"
+  const pageTitle = location.pathname.startsWith("/workflow/") ? "Sourcing workflow"
+    : location.pathname.includes("/distribution") ? "RFx distribution"
     : location.pathname.startsWith("/responses") ? "Supplier responses"
     : location.pathname.startsWith("/events/") ? "RFx co-pilot" : "Sourcing events";
 
@@ -109,16 +110,14 @@ export function AppShell() {
             Sourcing workflow
           </div>
           <nav aria-label="Sourcing workflow" className="space-y-1">
-            {futureNavigation.map(({ label, icon: Icon }) => (
-              <div
-                key={label}
-                aria-disabled="true"
-                title="Available in a later build phase"
-                className="flex h-10 cursor-not-allowed items-center gap-3 rounded-lg px-3 text-[13px] font-medium text-slate-400"
-              >
+            {workflowNavigation.map(({ label, to, icon: Icon }) => (
+              <NavLink key={label} to={to} className={({ isActive }) => cn(
+                "flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition",
+                isActive ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
+              )}>
                 <Icon size={17} strokeWidth={1.8} />
                 <span>{label}</span>
-              </div>
+              </NavLink>
             ))}
           </nav>
         </div>

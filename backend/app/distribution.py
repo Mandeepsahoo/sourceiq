@@ -343,10 +343,6 @@ def participation(event_id: UUID, version_id: UUID, invitation_id: UUID, payload
 def simulate(event_id: UUID, version_id: UUID, payload: SimulationRequest, request: Request):
     with _session(request, write=True) as session:
         version = issued_version(session, event_id, version_id)
-        event = _event(session, event_id)
-        mismatch = fixture_mismatch(issued_requirements(session, version), event.seed_key == DEMO_SEED_KEY)
-        if mismatch:
-            raise HTTPException(409, mismatch)
         invited = list(session.exec(select(Vendor).join(MailboxMessage, MailboxMessage.vendor_id == Vendor.id)
                        .where(MailboxMessage.version_id == version.id, MailboxMessage.direction == "outbound",
                               MailboxMessage.transport == provider.transport, Vendor.fictional.is_(True),

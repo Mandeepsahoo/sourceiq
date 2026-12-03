@@ -1,6 +1,6 @@
 # SourceIQ
 
-SourceIQ is an AI-native strategic sourcing platform prototype for corrugated packaging procurement. This repository is being built incrementally; it contains the product documentation, application foundation, conversational RFx creation workflow, database schema, and synthetic annual RFx reference dataset.
+SourceIQ is an AI-native strategic sourcing platform prototype for corrugated packaging procurement. It contains the application foundation, conversational RFx drafting and publication, simulated supplier response intake, and Phase 7 multi-format AI document extraction and review.
 
 ## Current implementation
 
@@ -11,19 +11,20 @@ SourceIQ is an AI-native strategic sourcing platform prototype for corrugated pa
 - OpenAI Responses API integration using structured output and schema-validated draft-update function calls; conversations and draft state persist in SQLite.
 - Buyer spreadsheet attachments (XLSX or UTF-8 CSV), source/assumption provenance, missing-field publication blocking, explicit buyer confirmation, and versioned published snapshots.
 - Buyer-side database records for one synthetic annual corrugated RFx, 30 line requirements, five fictional supplier profiles, 15 questionnaire definitions, and historical spend records.
-- Five actual synthetic supplier response source files plus questionnaire and supporting documents.
-- No extracted supplier quotations, seeded award results, AI extraction, or generated analyst answers are stored in the application database.
+- Five original synthetic supplier response sets, questionnaire documents and supporting documents.
+- Real OpenAI extraction for XLSX, PDF, DOCX, JPEG/PNG, captured email bodies and bounded text. Candidate outputs, evidence, issues and run history persist when a source is processed; they are not seeded as answers.
+- Phase 8A–8D mapping, normalization, buyer corrections and qualification review plus a Phase 9 comparative statement are in the working tree, with end-to-end release acceptance outstanding. Normalization is gated per field by buyer mapping and evidence; unresolved FX/unit basis remains blocked. Exact checked per-unit line freight is shown separately in the pre-tax landed rate; taxes and fixed/location freight remain excluded. Phase 9 uses persisted, fingerprinted comparison snapshots and snapshot-consistent CSV export. See `docs/PHASE_8_TO_15_EXECUTION_TRACKER.md` for current phase status and verified checks.
 
 Read [the product requirements](./docs/PRD.md), [architecture](./docs/ARCHITECTURE.md), [business rules](./docs/BUSINESS_RULES.md), and [phased build plan](./docs/BUILD_PLAN.md) before extending the application.
 
-Phase 5 has Product Manager UAT acceptance. The [engineering checkpoint](./docs/qa/phase-5/PHASE_5_CHECKPOINT.md) records the saved Golden RFQ reconciliation. Phase 6 adds versioned RFx publication, simulated supplier invitations and raw response intake. See the [implementation report](./PHASE_6_IMPLEMENTATION_REPORT.md) for verification and a manual walkthrough.
+Phase 5 received Product Manager UAT acceptance. Phase 6 adds versioned RFx publication, simulated supplier invitations and original response intake. Phase 7 adds source-backed multi-format AI extraction. **Phase 7 remains NO-GO:** a bounded live API check returned `credit_balance_exhausted`, image extraction/evidence findings remain review-required, and the active supplier inbox has no responses for full workflow UAT. Basic frontend/backend connectivity is verified. Phase 8A is now in progress under explicit user direction; its mapping API requires the backend service to reload before the running UI can use the new route. See the [Phase 7 exit report](./docs/PHASE_7_EXIT_REPORT.md), [Phase 8A report](./docs/PHASE_8A_IMPLEMENTATION_REPORT.md), [Phase 8–15 tracker](./docs/PHASE_8_TO_15_EXECUTION_TRACKER.md), [evaluation report](./docs/qa/phase-7/AI_EXTRACTION_EVALUATION_REPORT.md), and [Phase 8–15 plan](./docs/PHASE_8_TO_15_MASTER_EXECUTION_PLAN.md).
 
 ## Requirements
 
 - Windows 10/11 with PowerShell.
 - Node.js 20.19+ or 22.12+ and npm.
 - Python 3.11+ (64-bit).
-- An OpenAI API key and a model available to the account are needed for live co-pilot conversations and spreadsheet interpretation.
+- An OpenAI API key and a model available to the account are needed for live RFx drafting and supplier document extraction.
 - API credentials are server-side only; do not put them in frontend variables.
 
 ## Install dependencies (PowerShell)
@@ -186,3 +187,9 @@ Current datetime regression run: 31 backend tests passed (one existing Starlette
 - [Design system](./docs/DESIGN_SYSTEM.md)
 - [Test plan](./docs/TEST_PLAN.md)
 - [Build plan](./docs/BUILD_PLAN.md)
+
+## Phases 8–15 execution status — December 3, 2026
+
+Work has proceeded at the buyer's direction without waiting at phase approval gates. This does not mean the phases are accepted or release ready. Phase 8A–8D, 9–12 have implementation evidence in `docs/PHASE_8_TO_15_EXECUTION_TRACKER.md`; the latest full backend suite passed 177 tests and the frontend production build passed. Phase 14 screenshot UAT is blocked because the selected Chrome session and local dev services could not be reached. Phase 15 demo/submission notes are drafted, not complete. Release remains NO-GO due Phase 7 live extraction/evidence gaps, absent app authentication/tenant boundary, no final live analyst call, and no full golden journey.
+
+See `docs/PHASE_13_QA_REPORT.md`, `docs/PHASE_14_UX_AUDIT.md`, and `docs/PHASE_15_SUBMISSION_READINESS.md`.

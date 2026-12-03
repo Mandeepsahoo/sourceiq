@@ -224,7 +224,8 @@ def merge_pdf_batches(parsed: ParsedSource, results: list[tuple[dict, DocumentEx
     for batch, result in results:
         output.quotation_header = _merge_fields(output.quotation_header, result.quotation_header)
         output.commercial_terms = _merge_fields(output.commercial_terms, result.commercial_terms)
-        for field in ("business_purposes", "discounts", "document_notes", "questionnaire_answers", "supporting_document_facts"):
+        for field in ("business_purposes", "discounts", "document_notes", "questionnaire_answers", "supporting_document_facts",
+                      "group_pricing_observations", "historical_references", "amendment_observations"):
             _append_unique(getattr(output, field), getattr(result, field))
         for issue in result.issues:
             if batch["table"] is None and issue.code == "partial_extraction" and re.search(

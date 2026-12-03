@@ -118,6 +118,10 @@ def allocated_quantities(quantity: Decimal, allocations: list[DeliveryAllocation
         return []
     shares = [quantity * row.percent / 100 for row in allocations]
     if quantity != quantity.to_integral_value():
+        # Decimal context rounding can leave a tiny remainder for repeating
+        # percentages. Put the residual on the last stable location so the
+        # site quantities always reconcile exactly to the source quantity.
+        shares[-1] += quantity - sum(shares, Decimal("0"))
         return shares
     whole = [share.to_integral_value(rounding=ROUND_DOWN) for share in shares]
     order = sorted(range(len(shares)), key=lambda index: shares[index] - whole[index], reverse=True)

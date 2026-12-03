@@ -1,0 +1,59 @@
+{
+  "artifact": "docs\\qa\\phase-7\\live-cedar-final.json",
+  "truth_dataset": "corrugated-annual-demo-v1",
+  "method": "Exact coded-line and raw-price comparison against independent synthetic ground truth; no normalization.",
+  "totals": {
+    "expected_lines": 15,
+    "extracted_line_candidates": 15,
+    "price_candidates": 15,
+    "correct_price_values": 15,
+    "matched_prices": 15,
+    "correct_prices": 15,
+    "matched_currencies": 15,
+    "correct_currencies": 15,
+    "matched_units": 15,
+    "correct_units": 15,
+    "checked_evidence": 140,
+    "unavailable_evidence": 0,
+    "invalid_evidence": 17,
+    "expected_questionnaire_answers": 15,
+    "identified_questionnaire_answers": 15,
+    "exact_questionnaire_answers": 15,
+    "exact_source_code_matches": 15,
+    "source_codes_present": 15,
+    "line_count_precision": 100.0,
+    "line_count_recall": 100.0,
+    "price_accuracy": 100.0,
+    "currency_accuracy": 100.0,
+    "pricing_unit_accuracy": 100.0,
+    "questionnaire_code_coverage": 100.0,
+    "questionnaire_exact_answer_accuracy": 100.0
+  },
+  "suppliers": [
+    {
+      "supplier": "Cedar Bridge Packaging",
+      "source": "Original email body",
+      "expected_line_count": 15,
+      "extracted_line_candidates": 15,
+      "exact_source_codes_matched": 15,
+      "source_codes_present": 15,
+      "unmatched_expected_source_codes": [],
+      "false_positive_source_codes": [],
+      "price_value_multiset_exact": "15/15",
+      "currency_exact": "15/15",
+      "pricing_unit_exact": "15/15",
+      "evidence": {
+        "checked": 140,
+        "unavailable": 0,
+        "invalid": 17
+      },
+      "unidentified_line_candidates": 0,
+      "questionnaire_answers": {
+        "expected": 15,
+        "identified": 15,
+        "exact_text_match": 15,
+        "unmapped_or_missing_codes": []
+      }
+    }
+  ]
+}

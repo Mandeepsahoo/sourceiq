@@ -1,0 +1,1761 @@
+[
+  {
+    "supplier": "Cedar Bridge Packaging",
+    "revision": 1,
+    "response_status": "partially_extracted",
+    "sources": [
+      {
+        "name": "Original email body",
+        "format": "email_body",
+        "status": "failed",
+        "purposes": [],
+        "lines": [],
+        "questionnaire_answers": [],
+        "supporting_facts": [],
+        "group_pricing": [],
+        "historical_references": [],
+        "amendments": [],
+        "evidence": [],
+        "issues": [
+          {
+            "code": "processing_limitation",
+            "field_path": null,
+            "message": "The model returned an incomplete result. Retry or submit a shorter excerpt."
+          }
+        ]
+      },
+      {
+        "name": "SYN-05_DEMO_CERTIFICATE_NOT_VALID.pdf",
+        "format": "pdf",
+        "status": "partially_extracted",
+        "purposes": [
+          "supporting_document"
+        ],
+        "lines": [],
+        "questionnaire_answers": [
+          {
+            "candidate_code": "Q02",
+            "mapping_status": "exact_id",
+            "status": "not_applicable",
+            "question": "Q02",
+            "answer": null
+          },
+          {
+            "candidate_code": "Q05",
+            "mapping_status": "exact_id",
+            "status": "not_applicable",
+            "question": "Q05",
+            "answer": null
+          }
+        ],
+        "supporting_facts": [],
+        "group_pricing": [],
+        "historical_references": [],
+        "amendments": [],
+        "evidence": [
+          {
+            "field": "questionnaire_answers.0.question_reference",
+            "status": "invalid",
+            "segment": "P1B6",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.0.original_answer",
+            "status": "checked",
+            "segment": "P1B6",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                109.98,
+                395.0,
+                731.91,
+                412.86
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.0.documentary_evidence",
+            "status": "checked",
+            "segment": "P1B6",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                109.98,
+                395.0,
+                731.91,
+                412.86
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.question_reference",
+            "status": "invalid",
+            "segment": "P1B4",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.1.question_reference",
+            "status": "invalid",
+            "segment": "P1B5",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.1.original_answer",
+            "status": "checked",
+            "segment": "P1B4",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                104.12,
+                292.58,
+                737.77,
+                313.18
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.original_answer",
+            "status": "checked",
+            "segment": "P1B5",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                218.77,
+                315.15,
+                623.11,
+                335.76
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.documentary_evidence",
+            "status": "invalid",
+            "segment": "P1B4",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.1.documentary_evidence",
+            "status": "invalid",
+            "segment": "P1B5",
+            "location": null
+          },
+          {
+            "field": "document_notes.0",
+            "status": "checked",
+            "segment": "P1B1",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                54.75,
+                42.0,
+                787.13,
+                69.48
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.1",
+            "status": "checked",
+            "segment": "P1B2",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                154.12,
+                145.0,
+                687.77,
+                183.47
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.2",
+            "status": "checked",
+            "segment": "P1B3",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                252.55,
+                270.0,
+                589.33,
+                290.61
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.3",
+            "status": "checked",
+            "segment": "P1B7",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                371.1,
+                414.2,
+                470.79,
+                432.06
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          }
+        ],
+        "issues": [
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.0.question_reference",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.1.question_reference",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.1.documentary_evidence",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          }
+        ]
+      },
+      {
+        "name": "SYN-05_cedar_bridge_email.eml",
+        "format": "other",
+        "status": "received",
+        "purposes": [],
+        "lines": [],
+        "questionnaire_answers": [],
+        "supporting_facts": [],
+        "group_pricing": [],
+        "historical_references": [],
+        "amendments": [],
+        "evidence": [],
+        "issues": []
+      },
+      {
+        "name": "SYN-05_questionnaire_response.docx",
+        "format": "docx",
+        "status": "extracted",
+        "purposes": [
+          "questionnaire_response"
+        ],
+        "lines": [],
+        "questionnaire_answers": [
+          {
+            "candidate_code": "Q01",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q01: Do you maintain a documented quality-management process for corrugated packaging production?",
+            "answer": "We are preparing written procedures; a completed documented process is not available."
+          },
+          {
+            "candidate_code": "Q02",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q02: Do you hold a current third-party quality-management certificate? State issuer and validity if applicable.",
+            "answer": "No certificate supplied."
+          },
+          {
+            "candidate_code": "Q03",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q03: Can you provide traceability for paper grades and production batches?",
+            "answer": "Batch records are retained for 12 months; sample workflow is described in the attached synthetic capability statement."
+          },
+          {
+            "candidate_code": "Q04",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q04: What percentage of the supplied board content is recycled or recovered fiber?",
+            "answer": "39% by board mass; supplier self-reported."
+          },
+          {
+            "candidate_code": "Q05",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q05: Do you maintain an environmental management policy for the proposed facility?",
+            "answer": "Policy summary attached as a synthetic demonstration document; no independent audit is represented."
+          },
+          {
+            "candidate_code": "Q06",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q06: Which board-strength tests can you report for the offered cartons?",
+            "answer": "Bursting strength and edge-crush test reports can be provided for production lots; verify lot-specific evidence."
+          },
+          {
+            "candidate_code": "Q07",
+            "mapping_status": "semantic_candidate",
+            "status": "conditional",
+            "question": "Q07: Can you meet the RFQ dimensional tolerance of plus or minus 2 mm on finished cartons?",
+            "answer": "Yes, subject to approved drawing and first-article confirmation."
+          },
+          {
+            "candidate_code": "Q08",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q08: What annual carton capacity can you reserve for this event?",
+            "answer": "350,000 finished cartons per year (supplier profile statement; buyer review required)."
+          },
+          {
+            "candidate_code": "Q09",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q09: What peak monthly carton capacity can you support?",
+            "answer": "Up to 29,166 finished cartons per month; planning estimate."
+          },
+          {
+            "candidate_code": "Q10",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q10: What is your normal production lead time after approved artwork and purchase order?",
+            "answer": "9 calendar days after approved artwork and purchase order."
+          },
+          {
+            "candidate_code": "Q11",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q11: Which facilities would produce and dispatch the requested packaging?",
+            "answer": "Indore facility; dispatch to the buyer distribution hub is proposed."
+          },
+          {
+            "candidate_code": "Q12",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q12: Describe your continuity plan for paper supply or production interruptions.",
+            "answer": "Maintain a secondary paper-mill contact and weekly production planning; details are supplier-stated."
+          },
+          {
+            "candidate_code": "Q13",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q13: Will you permit a buyer quality audit at the producing facility with reasonable notice?",
+            "answer": "Yes, with reasonable notice and an agreed scope."
+          },
+          {
+            "candidate_code": "Q14",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q14: What payment terms are proposed for this event?",
+            "answer": "Net 30 days from accepted invoice; subject to contract review."
+          },
+          {
+            "candidate_code": "Q15",
+            "mapping_status": "semantic_candidate",
+            "status": "stated",
+            "question": "Q15: How long is this quotation valid from its issue date?",
+            "answer": "Valid for 30 calendar days from the date shown on the quotation."
+          }
+        ],
+        "supporting_facts": [],
+        "group_pricing": [],
+        "historical_references": [],
+        "amendments": [],
+        "evidence": [
+          {
+            "field": "commercial_terms.payment",
+            "status": "checked",
+            "segment": "W32",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 32,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q14: What payment terms are proposed for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "commercial_terms.delivery",
+            "status": "checked",
+            "segment": "W26",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 26,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q11: Which facilities would produce and dispatch the requested packaging?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "commercial_terms.delivery_locations",
+            "status": "checked",
+            "segment": "W26",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 26,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q11: Which facilities would produce and dispatch the requested packaging?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "commercial_terms.validity",
+            "status": "checked",
+            "segment": "W34",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 34,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q15: How long is this quotation valid from its issue date?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "commercial_terms.conditions",
+            "status": "checked",
+            "segment": "W30",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 30,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q13: Will you permit a buyer quality audit at the producing facility with reasonable notice?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.0.question_reference",
+            "status": "checked",
+            "segment": "W5",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 5,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q01: Do you maintain a documented quality-management process for corrugated packaging production?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.0.original_answer",
+            "status": "checked",
+            "segment": "W6",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 6,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q01: Do you maintain a documented quality-management process for corrugated packaging production?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.question_reference",
+            "status": "checked",
+            "segment": "W7",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 7,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q02: Do you hold a current third-party quality-management certificate? State issuer and validity if applicable.",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.original_answer",
+            "status": "checked",
+            "segment": "W8",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 8,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q02: Do you hold a current third-party quality-management certificate? State issuer and validity if applicable.",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.2.question_reference",
+            "status": "checked",
+            "segment": "W9",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 9,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q03: Can you provide traceability for paper grades and production batches?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.2.original_answer",
+            "status": "checked",
+            "segment": "W10",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 10,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q03: Can you provide traceability for paper grades and production batches?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.3.question_reference",
+            "status": "checked",
+            "segment": "W11",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 11,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q04: What percentage of the supplied board content is recycled or recovered fiber?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.3.original_answer",
+            "status": "checked",
+            "segment": "W12",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 12,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q04: What percentage of the supplied board content is recycled or recovered fiber?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.3.measurement_unit",
+            "status": "checked",
+            "segment": "W12",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 12,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q04: What percentage of the supplied board content is recycled or recovered fiber?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.4.question_reference",
+            "status": "checked",
+            "segment": "W13",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 13,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q05: Do you maintain an environmental management policy for the proposed facility?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.4.original_answer",
+            "status": "checked",
+            "segment": "W14",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 14,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q05: Do you maintain an environmental management policy for the proposed facility?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.5.question_reference",
+            "status": "checked",
+            "segment": "W15",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 15,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q06: Which board-strength tests can you report for the offered cartons?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.5.original_answer",
+            "status": "checked",
+            "segment": "W16",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 16,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q06: Which board-strength tests can you report for the offered cartons?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.6.question_reference",
+            "status": "checked",
+            "segment": "W17",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 17,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q07: Can you meet the RFQ dimensional tolerance of plus or minus 2 mm on finished cartons?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.6.original_answer",
+            "status": "checked",
+            "segment": "W18",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 18,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q07: Can you meet the RFQ dimensional tolerance of plus or minus 2 mm on finished cartons?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.7.question_reference",
+            "status": "checked",
+            "segment": "W19",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 19,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q08: What annual carton capacity can you reserve for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.7.original_answer",
+            "status": "checked",
+            "segment": "W20",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 20,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q08: What annual carton capacity can you reserve for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.7.measurement_unit",
+            "status": "checked",
+            "segment": "W20",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 20,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q08: What annual carton capacity can you reserve for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.8.question_reference",
+            "status": "checked",
+            "segment": "W21",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 21,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q09: What peak monthly carton capacity can you support?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.8.original_answer",
+            "status": "checked",
+            "segment": "W22",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 22,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q09: What peak monthly carton capacity can you support?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.8.measurement_unit",
+            "status": "checked",
+            "segment": "W22",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 22,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q09: What peak monthly carton capacity can you support?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.9.question_reference",
+            "status": "checked",
+            "segment": "W23",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 23,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q10: What is your normal production lead time after approved artwork and purchase order?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.9.original_answer",
+            "status": "checked",
+            "segment": "W24",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 24,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q10: What is your normal production lead time after approved artwork and purchase order?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.9.measurement_unit",
+            "status": "checked",
+            "segment": "W24",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 24,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q10: What is your normal production lead time after approved artwork and purchase order?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.10.question_reference",
+            "status": "checked",
+            "segment": "W25",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 25,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q11: Which facilities would produce and dispatch the requested packaging?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.10.original_answer",
+            "status": "checked",
+            "segment": "W26",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 26,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q11: Which facilities would produce and dispatch the requested packaging?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.11.question_reference",
+            "status": "checked",
+            "segment": "W27",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 27,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q12: Describe your continuity plan for paper supply or production interruptions.",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.11.original_answer",
+            "status": "checked",
+            "segment": "W28",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 28,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q12: Describe your continuity plan for paper supply or production interruptions.",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.12.question_reference",
+            "status": "checked",
+            "segment": "W29",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 29,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q13: Will you permit a buyer quality audit at the producing facility with reasonable notice?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.12.original_answer",
+            "status": "checked",
+            "segment": "W30",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 30,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q13: Will you permit a buyer quality audit at the producing facility with reasonable notice?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.13.question_reference",
+            "status": "checked",
+            "segment": "W31",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 31,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q14: What payment terms are proposed for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.13.original_answer",
+            "status": "checked",
+            "segment": "W32",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 32,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q14: What payment terms are proposed for this event?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.14.question_reference",
+            "status": "checked",
+            "segment": "W33",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 33,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q15: How long is this quotation valid from its issue date?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.14.original_answer",
+            "status": "checked",
+            "segment": "W34",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 34,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q15: How long is this quotation valid from its issue date?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.14.measurement_unit",
+            "status": "checked",
+            "segment": "W34",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 34,
+              "table": null,
+              "heading_level": 2,
+              "heading_text": "Q15: How long is this quotation valid from its issue date?",
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.0",
+            "status": "checked",
+            "segment": "W4",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": null,
+              "pdf_bbox": null,
+              "paragraph": 4,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          }
+        ],
+        "issues": []
+      },
+      {
+        "name": "SYN-05_synthetic_capability_statement.pdf",
+        "format": "pdf",
+        "status": "partially_extracted",
+        "purposes": [
+          "unknown"
+        ],
+        "lines": [],
+        "questionnaire_answers": [
+          {
+            "candidate_code": "Q08",
+            "mapping_status": "exact_id",
+            "status": "stated",
+            "question": "Q08",
+            "answer": "350,000 finished cartons per year"
+          },
+          {
+            "candidate_code": "Q15",
+            "mapping_status": "exact_id",
+            "status": "not_stated",
+            "question": "Q15",
+            "answer": "not stated"
+          }
+        ],
+        "supporting_facts": [],
+        "group_pricing": [],
+        "historical_references": [],
+        "amendments": [],
+        "evidence": [
+          {
+            "field": "questionnaire_answers.0.question_reference",
+            "status": "invalid",
+            "segment": "P1B6",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.0.original_answer",
+            "status": "checked",
+            "segment": "P1B6",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                55.0,
+                228.05,
+                416.51,
+                244.54
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.0.answer_scope",
+            "status": "invalid",
+            "segment": "P1B6",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.0.measurement_unit",
+            "status": "checked",
+            "segment": "P1B6",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                55.0,
+                228.05,
+                416.51,
+                244.54
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "questionnaire_answers.1.question_reference",
+            "status": "invalid",
+            "segment": "P1B7",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.1.original_answer",
+            "status": "invalid",
+            "segment": "P1B7",
+            "location": null
+          },
+          {
+            "field": "questionnaire_answers.1.answer_scope",
+            "status": "invalid",
+            "segment": "P1B7",
+            "location": null
+          },
+          {
+            "field": "document_notes.0",
+            "status": "checked",
+            "segment": "P1B1",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                50.0,
+                32.65,
+                469.09,
+                57.38
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.1",
+            "status": "checked",
+            "segment": "P1B2",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                50.0,
+                78.0,
+                405.4,
+                94.49
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.2",
+            "status": "checked",
+            "segment": "P1B3",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                55.0,
+                170.0,
+                337.76,
+                186.49
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.3",
+            "status": "checked",
+            "segment": "P1B4",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                55.0,
+                189.35,
+                177.05,
+                205.84
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.4",
+            "status": "checked",
+            "segment": "P1B5",
+            "location": {
+              "text_line": null,
+              "worksheet": null,
+              "cells": null,
+              "source_range": null,
+              "pdf_page": 1,
+              "pdf_bbox": [
+                55.0,
+                208.7,
+                296.43,
+                225.19
+              ],
+              "paragraph": null,
+              "table": null,
+              "heading_level": null,
+              "heading_text": null,
+              "image_region": null,
+              "email_message_reference": null
+            }
+          },
+          {
+            "field": "document_notes.5",
+            "status": "invalid",
+            "segment": "P1B7",
+            "location": null
+          },
+          {
+            "field": "document_notes.5",
+            "status": "invalid",
+            "segment": "P1B8",
+            "location": null
+          },
+          {
+            "field": "document_notes.5",
+            "status": "invalid",
+            "segment": "P1B9",
+            "location": null
+          }
+        ],
+        "issues": [
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q01",
+            "message": "No statement found for documented quality-management process."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q02",
+            "message": "No statement found for third-party quality-management certificate."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q03",
+            "message": "No statement found for traceability for paper grades and production batches."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q04",
+            "message": "No statement found for recycled or recovered fiber percentage."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q05",
+            "message": "No statement found for environmental management policy."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q06",
+            "message": "No statement found for board-strength tests."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q07",
+            "message": "No statement found for dimensional tolerance."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q09",
+            "message": "No statement found for peak monthly carton capacity."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q10",
+            "message": "No statement found for normal production lead time."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q11",
+            "message": "No statement found for producing/dispatching facilities."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q12",
+            "message": "No statement found for continuity plan."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q13",
+            "message": "No statement found for buyer quality audit permission."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q14",
+            "message": "No statement found for payment terms."
+          },
+          {
+            "code": "missing_information",
+            "field_path": "questionnaire_answers.Q15",
+            "message": "No statement found for quotation validity."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.0.question_reference",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.0.answer_scope",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.1.question_reference",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.1.original_answer",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "questionnaire_answers.1.answer_scope",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          },
+          {
+            "code": "invalid_source_reference",
+            "field_path": "document_notes.5",
+            "message": "The observation lacks matching evidence for its stated value or status. Review the original."
+          }
+        ]
+      }
+    ],
+    "line_count": 0,
+    "questionnaire_answer_count": 19,
+    "supporting_fact_count": 0,
+    "checked_evidence": 56,
+    "unavailable_evidence": 0,
+    "issues": [
+      {
+        "code": "processing_limitation",
+        "field_path": null
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.0.question_reference"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.1.question_reference"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.1.documentary_evidence"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q01"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q02"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q03"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q04"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q05"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q06"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q07"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q09"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q10"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q11"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q12"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q13"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q14"
+      },
+      {
+        "code": "missing_information",
+        "field_path": "questionnaire_answers.Q15"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.0.question_reference"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.0.answer_scope"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.1.question_reference"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.1.original_answer"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "questionnaire_answers.1.answer_scope"
+      },
+      {
+        "code": "invalid_source_reference",
+        "field_path": "document_notes.5"
+      }
+    ],
+    "attempts": [
+      {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "latency_ms": 26455,
+        "status": "incomplete",
+        "usage": {
+          "input_tokens": 5950,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2944,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 10000,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 15950
+        },
+        "failure_category": "incomplete_output"
+      },
+      {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "latency_ms": 4737,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 6327,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2944,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 749,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 7076
+        },
+        "failure_category": null
+      },
+      {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "latency_ms": 8609,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 5663,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2944,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 3074,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 8737
+        },
+        "failure_category": null
+      },
+      {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "latency_ms": 6824,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 6396,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2944,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 1225,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 7621
+        },
+        "failure_category": null
+      }
+    ]
+  },
+  {
+    "persisted_runs": 4,
+    "persisted_source_runs": 4
+  }
+]
